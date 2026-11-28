@@ -59,7 +59,7 @@ export function WebNav() {
           aria-label="Matinee home"
         >
           <TicketMark />
-          <span className="text-title tracking-tight">Matinee</span>
+          <span className="font-display text-[22px] leading-[1.2] font-bold">Matinee</span>
         </Link>
         {/* Labels never break ("Rush & Lottery" stays one line); when the bar
             runs out of room the nav scrolls sideways instead of wrapping. */}

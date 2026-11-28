@@ -49,7 +49,7 @@ Hex values are **pixel-sampled from the screenshots** (PIL, solid fill regions),
 
 ## 2. Typography
 
-iOS app uses SF Pro. Matinee uses **Schibsted Grotesk** with `-0.01em` tracking on headings. House Velvet adds a serif display tier in **both modes** (see §12): `display` and `title` use Bodoni Moda with tracking reset to 0; everything from `heading` down stays grotesque.
+iOS app uses SF Pro. Matinee uses **Schibsted Grotesk** with `-0.01em` tracking on headings. House Velvet adds two serif tiers in **both modes** (see §12): `display` (the big page titles) uses **Bodoni Moda**; `title`, show titles and section heads use **Fraunces** (`font-heading`), whose optical size keeps it solid at 20–26px where Bodoni's hairlines vanish (Charlie, 2026-11-28). Both have tracking reset to 0 and lining figures. Everything from `heading` down stays grotesque.
 
 | Style | Size / weight / line-height | Where seen |
 |---|---|---|
@@ -317,11 +317,12 @@ component; JS-side colors (shaders, share cards) use the same velvet hexes.
 | `gold` / `gold-ink` | `#F4AA1B` / `#8F6600` | `#C9A227` gilt / `#7D6415` |
 | `line` / `inset` / `blush` | cool-cream tints | ivory-warm tints (`#E6DECF` / `#ECE4D4` / `#F6E7E3`) |
 
-**Type:** a serif display tier in both modes — Bodoni Moda
-(`--font-display`, Didot fallback) on `.text-display` and `.text-title`
-with tracking reset to 0; everything else stays Schibsted Grotesk. Big moments serif,
-workaday UI grotesque. Arbitrary-size display text opts in with
-`font-display`.
+**Type:** two serif tiers in both modes. Bodoni Moda (`--font-display`,
+Didot fallback) on `.text-display`, the big page titles, and on the
+wordmark. Fraunces (`--font-heading`) on `.text-title`, show titles, section
+heads, the profile name and Discover's open count (`font-heading`): chosen
+2026-11-28 because Bodoni's hairlines vanish at row sizes. Tracking 0,
+lining figures. Everything else stays Schibsted Grotesk.
 
 **Kitsch guard:** red + gold turns discount-ticket fast. Ivory dominates;
 crimson obeys the one-accent rule; gilt is reserved for praise, light, and

@@ -159,7 +159,7 @@ export function ProfileHeader({
           )}
         </button>
         <div className="min-w-0">
-          <h1 className="truncate font-display text-[28px] font-bold tracking-normal">
+          <h1 className="truncate font-heading text-[28px] font-bold tracking-normal">
             {profile.name || (
               <button
                 type="button"
