@@ -31,18 +31,18 @@ publishes odds, and Matinee already has the substrate: the "I entered" and
 - **Privacy:** no identifiers, no IPs stored (the limiter already hashes
   them), and reports deleted after a season.
 
-**Status (2026-11-27): version 1 built on `get-users-1`, not deployed.**
+**Status (2026-11-28): version 1 shipped.** Charlie said yes on 2026-11-28
+(PR #5, release `142ddaf`).
 - **Where:** a "By show" section in the profile's Record tab.
 - **Code:** `src/lib/record.ts`, with unit tests and a Playwright journey.
 - **Entries not yet drawn wait:** an entry isn't counted as a loss until its
   drawing can have happened. That's today for daily lotteries, and the end
   of the window for weekly ones (Hamilton, the Friday Forty).
-- **To leave it out of the go-live,** revert its commit.
+- **To take it out,** revert its commit (`db2852a` on `main`, via PR #5).
 
 **Recommendation.** Ship version 1; it's local and safe. Decide on
 version 2 after launch, when there are enough users for the numbers to mean
 anything.
 
-**Status (2026-11-27): built (`8531ff7`) and tested, then reverted
-(`fdbb80d`) so it stays out of the push go-live until Charlie says yes. To
-ship it: `git revert fdbb80d`.
+**History:** built as `8531ff7`, reverted out of the push go-live as
+`fdbb80d`, and brought back on 2026-11-28 by reverting that revert.

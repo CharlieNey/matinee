@@ -36,13 +36,11 @@ open an account.
 **Smallest version.** That's it: one component, one sentence, one dashboard
 toggle. Under an hour.
 
-## Status (2026-11-28): prepared, waiting on one dashboard click
+## Status (2026-11-28): on
 
-Charlie said on 2026-11-28: prepare only, until he has turned on Web
-Analytics. The code is on the branch `ship/counting` (cut from `main` at
-`142ddaf`, draft PR), ready to merge. Nothing is enabled anywhere, and
-nothing of it is on `main`. (`ship/5-counting` is the older copy, cut
-before the UI pass; use `ship/counting`.)
+Charlie enabled Web Analytics on the `matinee` project in the Vercel
+dashboard on 2026-11-28, and this was merged and deployed the same day
+(PR #6). Counting runs only on production.
 
 **What's built:**
 - `@vercel/analytics@2.0.1`.
@@ -70,16 +68,10 @@ It rests on Vercel's docs
 ([privacy](https://vercel.com/docs/analytics/privacy-policy),
 [overview](https://vercel.com/docs/analytics)).
 
-**To switch it on, in this order:**
-1. **Charlie:** in the Vercel dashboard (personal account), open project
-   `matinee`, then Analytics, then Enable Web Analytics. It's free on Hobby,
-   up to 50,000 events a month.
-2. **Deploy:** merge the `ship/counting` PR into `main`; the push deploys
-   it. Then check that `/_vercel/insights/script.js` returns 200 on
-   matinee.nyc and that /about shows the paragraph under "What we count".
-
-The order matters: before step 1, the script path returns 404 and the
-browser logs "Be sure to enable Web Analytics…" on every page.
+**How it was switched on, in this order:** Charlie enabled Web Analytics in
+the dashboard, then PR #6 was merged; the deploy after enabling is what adds
+the `/_vercel/insights/*` routes. In the other order, the script path 404s
+and every page logs "Be sure to enable Web Analytics…".
 
 **To switch it off:** revert the commit and deploy, or disable Web
 Analytics in the dashboard.
