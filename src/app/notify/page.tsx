@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus, Trash2 } from "lucide-react";
 import { BackHeader } from "@/components/BackHeader";
+import { CalendarSubscribe } from "@/components/CalendarSubscribe";
 import { ProgramHead } from "@/components/ProgramHead";
 import { NotifyPushCard } from "@/components/NotifyPushCard";
 import { Poster } from "@/components/Poster";
@@ -179,6 +180,10 @@ export default function FollowingPage() {
         <Plus className="size-6" strokeWidth={2.2} />
         Follow a show
       </button>
+
+      <CalendarSubscribe
+        slugs={follows.filter((f) => f.enabled).map((f) => f.show.slug)}
+      />
 
       <Sheet
         open={addOpen}
