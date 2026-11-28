@@ -36,6 +36,9 @@ open an account.
 **Smallest version.** That's it: one component, one sentence, one dashboard
 toggle. Under an hour.
 
-**Status (2026-11-27): built (`d71c5ea`) and tested, then reverted
-(`6b2f8e5`) so it stays out of the push go-live until Charlie says yes. To
-ship it: `git revert 6b2f8e5`. Or, after the dashboard click, merge `ship/5-counting`.
+**Status (2026-11-28): prepared, not shipped.** Charlie said: prepare only,
+until he turns on Web Analytics. The code is in draft PR #6 (branch
+`ship/counting`, cut from `main` at `142ddaf`). To switch it on: (1) Charlie
+enables Web Analytics on the `matinee` project in the Vercel dashboard;
+(2) merge PR #6. In that order: before step 1 the script path 404s and every
+page logs a warning.
