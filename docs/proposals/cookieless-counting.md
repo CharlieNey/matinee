@@ -2,9 +2,9 @@
 
 **Why.** The research's launch test needs numbers: return visits on weekday
 mornings, taps out to official entry pages, push opt-ins. Matinee counts
-nothing today. /about promises no tracking unless analytics is switched on,
-and the CSP allows connections only to the site itself (`connect-src 'self'`,
-in `next.config.ts`).
+nothing today. /about says nothing about counting, because there is none.
+The CSP allows connections only to the site itself (`connect-src 'self'`, in
+`next.config.ts`).
 
 **Options, checked 2026-11-27.**
 
@@ -36,9 +36,43 @@ open an account.
 **Smallest version.** That's it: one component, one sentence, one dashboard
 toggle. Under an hour.
 
-**Status (2026-11-28): prepared, not shipped.** Charlie said: prepare only,
-until he turns on Web Analytics. The code is in draft PR #6 (branch
-`ship/counting`, cut from `main` at `142ddaf`). To switch it on: (1) Charlie
-enables Web Analytics on the `matinee` project in the Vercel dashboard;
-(2) merge PR #6. In that order: before step 1 the script path 404s and every
-page logs a warning.
+## Status (2026-11-28): on
+
+Charlie enabled Web Analytics on the `matinee` project in the Vercel
+dashboard on 2026-11-28, and this was merged and deployed the same day
+(PR #6). Counting runs only on production.
+
+**What's built:**
+- `@vercel/analytics@2.0.1`.
+- `src/components/PageCounter.tsx` in the root layout.
+- `src/lib/pageCounting.ts`, which turns counting on only in Vercel
+  production builds (`NEXT_PUBLIC_VERCEL_ENV`).
+- A filter that sends only the page's address, never a query or the `/p#`
+  diary fragment.
+
+**The CSP is unchanged.** Checked on 2026-11-27 with a production-flag
+build: the script loads from `/_vercel/insights/script.js` (same origin). A
+stand-in script at that path ran and sent its beacon to
+`/_vercel/insights/view` with no Content-Security-Policy violation.
+
+**The wording on /about** appears under "What we count" only when counting
+is on:
+
+> Matinee counts page views with Vercel Web Analytics. It uses no cookies:
+> Vercel recognizes a visit by a hash of the request that it resets every
+> day, so no one is followed from one day to the next. Only the page's
+> address is sent, never anything after it, so a shared diary link is never
+> counted with what is in it.
+
+It rests on Vercel's docs
+([privacy](https://vercel.com/docs/analytics/privacy-policy),
+[overview](https://vercel.com/docs/analytics)).
+
+**How it was switched on, in this order:** Charlie enabled Web Analytics in
+the dashboard, then PR #6 was merged; the deploy after enabling is what adds
+the `/_vercel/insights/*` routes. In the other order, the script path 404s
+and every page logs "Be sure to enable Web Analytics…".
+
+**To switch it off:** revert the commit and deploy, or disable Web
+Analytics in the dashboard.
+
