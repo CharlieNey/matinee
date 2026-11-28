@@ -67,15 +67,26 @@
   --text-label--font-weight: 500;
 
   --font-display: var(--font-bodoni), "Didot", "Bodoni 72", Georgia, serif;
+  --font-heading: var(--font-fraunces), Georgia, serif;
 }
 
 /* Velvet typography (DESIGN.md §12): the big moments go serif (program-book
-   display); the workaday UI stays grotesque. Didot-alikes want no negative
-   tracking. */
-.text-display,
-.text-title {
+   display); the workaday UI stays grotesque. Bodoni Moda on the big page
+   titles only; Fraunces, built for small sizes, on show titles, section heads
+   and the 22px titles. Serifs want no negative tracking, and figures in them
+   stay lining so a number in a title sits level with its letters. */
+.text-display {
   font-family: var(--font-display);
   letter-spacing: 0;
+}
+.text-title {
+  font-family: var(--font-heading);
+  letter-spacing: 0;
+}
+.text-display,
+.text-title,
+.font-heading {
+  font-variant-numeric: lining-nums;
 }
 
 /*

@@ -1,6 +1,6 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
-import { Bodoni_Moda, Schibsted_Grotesk } from "next/font/google";
+import { Bodoni_Moda, Fraunces, Schibsted_Grotesk } from "next/font/google";
 import { LayoutToggle } from "@/components/LayoutToggle";
 import { PageCounter } from "@/components/PageCounter";
 import { Providers } from "@/components/Providers";
@@ -15,6 +15,16 @@ const schibsted = Schibsted_Grotesk({
 /* House Velvet display face (web mode only — see globals.css §12 rules). */
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
+  subsets: ["latin"],
+  axes: ["opsz"],
+});
+
+/* Title face: show titles, section heads and the 22px titles. Its optical
+   size follows the font size, so it stays solid at 20-26px where Bodoni's
+   hairlines vanish (chosen by Charlie, 2026-11-28). Bodoni stays on the big
+   page titles. */
+const fraunces = Fraunces({
+  variable: "--font-fraunces",
   subsets: ["latin"],
   axes: ["opsz"],
 });
@@ -61,7 +71,7 @@ export default function RootLayout({
     // html before React hydrates, which React would otherwise flag.
     <html
       lang="en"
-      className={`${schibsted.variable} ${bodoni.variable} h-full antialiased`}
+      className={`${schibsted.variable} ${bodoni.variable} ${fraunces.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="min-h-full">

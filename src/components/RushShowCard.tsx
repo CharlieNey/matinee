@@ -22,7 +22,7 @@ export function RushShowCard({
         href={`/shows/${show.slug}`}
         className="flex items-baseline justify-between gap-3 transition-opacity duration-150 active:opacity-60"
       >
-        <span className="min-w-0 text-balance font-display text-[22px] font-bold leading-tight">
+        <span className="min-w-0 text-balance font-heading text-[22px] font-bold leading-tight">
           {show.title}
         </span>
         {show.tier !== "Broadway" && (
