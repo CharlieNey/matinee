@@ -318,9 +318,9 @@ component; JS-side colors (shaders, share cards) use the same velvet hexes.
 | `line` / `inset` / `blush` | cool-cream tints | ivory-warm tints (`#E6DECF` / `#ECE4D4` / `#F6E7E3`) |
 
 **Type:** two serif tiers in both modes. Bodoni Moda (`--font-display`,
-Didot fallback) on `.text-display`, the big page titles, plus the wordmark,
-the profile name and Discover's open count. Fraunces (`--font-heading`) on
-`.text-title`, show titles and section heads (`font-heading`): chosen
+Didot fallback) on `.text-display`, the big page titles, and on the
+wordmark. Fraunces (`--font-heading`) on `.text-title`, show titles, section
+heads, the profile name and Discover's open count (`font-heading`): chosen
 2026-11-28 because Bodoni's hairlines vanish at row sizes. Tracking 0,
 lining figures. Everything else stays Schibsted Grotesk.
 
