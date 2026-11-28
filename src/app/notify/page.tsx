@@ -172,10 +172,6 @@ export default function FollowingPage() {
         )}
       </div>
 
-      <CalendarSubscribe
-        slugs={follows.filter((f) => f.enabled).map((f) => f.show.slug)}
-      />
-
       <button
         type="button"
         onClick={() => setAddOpen(true)}
@@ -184,6 +180,10 @@ export default function FollowingPage() {
         <Plus className="size-6" strokeWidth={2.2} />
         Follow a show
       </button>
+
+      <CalendarSubscribe
+        slugs={follows.filter((f) => f.enabled).map((f) => f.show.slug)}
+      />
 
       <Sheet
         open={addOpen}
