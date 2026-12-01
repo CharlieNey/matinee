@@ -274,7 +274,7 @@ function LogEditor({
         show,
         loggedAt: new Date().toISOString(),
       });
-      toast({ message: "Published to your diary" });
+      toast({ message: "Saved on this device" });
     }
     router.push("/profile");
   };
@@ -297,7 +297,7 @@ function LogEditor({
           onClick={publish}
           className="-mr-1 px-1 text-heading text-vermilion transition-opacity active:opacity-60"
         >
-          {entryId ? "Save" : "Publish"}
+          Save
         </button>
       </header>
 
@@ -400,7 +400,7 @@ function LogEditor({
             value={thoughts}
             maxLength={TEXT_LIMITS.thoughts}
             onChange={(e) => setThoughts(e.target.value)}
-            aria-label="Public thoughts"
+            aria-label="Your thoughts"
             placeholder="Write something..."
             rows={5}
             className="w-full resize-none bg-transparent text-body text-ink outline-none placeholder:text-ink-faint"
@@ -505,7 +505,9 @@ function LogEditor({
             )}
           </div>
 
-          {/* Visibility */}
+          {/* Visibility. Nothing is posted anywhere: "shown" means these
+              thoughts appear on your own diary card and in any profile link
+              or image you choose to share. */}
           <button
             type="button"
             onClick={() =>
@@ -522,8 +524,14 @@ function LogEditor({
             ) : (
               <EyeOff className="size-[18px]" strokeWidth={2} />
             )}
-            {visibility === "public" ? "Public" : "Private"}
+            {visibility === "public"
+              ? "Shown on your profile"
+              : "Hidden on your profile"}
           </button>
+          <p className="mt-2 text-caption text-ink-faint">
+            Saved on this device. Others see your profile only through a link
+            you choose to share.
+          </p>
         </div>
       </section>
 

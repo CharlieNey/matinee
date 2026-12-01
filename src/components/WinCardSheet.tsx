@@ -6,7 +6,11 @@ import { ShareButton } from "@/components/ShareButton";
 import { Sheet } from "@/components/Sheet";
 import { useToast } from "@/components/Toast";
 import { renderWinCard, shareImage } from "@/lib/shareCards";
-import { Program, programKindLabel } from "@/lib/programs";
+import {
+  isProgramVouched,
+  Program,
+  programKindLabel,
+} from "@/lib/programs";
 import { Show } from "@/lib/shows";
 
 /** Confetti in the house palette — paper over the dimmed velvet. */
@@ -116,8 +120,8 @@ function ConfettiBurst() {
 
 /**
  * The win card (Phase 11): congratulations + a share image of the artifact
- * people already screenshot into group chats — poster, price vs face value,
- * date. Rendered client-side the moment the sheet opens.
+ * people already screenshot into group chats — poster, price, date. Rendered
+ * client-side the moment the sheet opens.
  */
 export function WinCardSheet({
   open,
@@ -144,6 +148,7 @@ export function WinCardSheet({
       show,
       kindLabel: programKindLabel(program.kind),
       price: program.price,
+      vouched: isProgramVouched(program, now),
       date: now ?? new Date(),
     })
       .then((rendered) => {
@@ -180,7 +185,8 @@ export function WinCardSheet({
           fires once per win; closing the sheet unmounts it mid-flight. */}
       <ConfettiBurst />
       <p className="mt-1 text-body text-ink-soft">
-        ${program.price} against a ${show.faceValue} face value. Claim it
+        ${program.price} a ticket
+        {!isProgramVouched(program, now) && " (unverified)"}. Claim it
         before the window closes — then brag properly.
       </p>
       <div className="mt-5 overflow-hidden rounded-card bg-cream">

@@ -11,9 +11,8 @@ import {
   onLotteryLogChange,
   readLotteryLog,
 } from "@/lib/entries";
-import { allPrograms, etDayKey, programKey } from "@/lib/programs";
+import { etDayKey } from "@/lib/programs";
 import { encodeSharedProfile } from "@/lib/shareProfile";
-import { getShow } from "@/lib/shows";
 import { useApp } from "@/lib/store";
 import { useNow } from "@/lib/useNow";
 
@@ -53,16 +52,8 @@ export function ProfileHeader({
     sync();
     return onLotteryLogChange(sync);
   }, []);
-  const programByKey = new Map(
-    allPrograms().map((program) => [programKey(program), program]),
-  );
+  // No "saved" total: it was measured against face values with no source.
   const wins = log.filter((entry) => entry.won);
-  const moneySaved = wins.reduce((sum, entry) => {
-    const program = programByKey.get(entry.key);
-    if (!program) return sum;
-    const face = getShow(program.showSlug)?.faceValue ?? 0;
-    return sum + Math.max(0, face - program.price);
-  }, 0);
   const streak = now ? entryStreak(log, now) : 0;
   const hasRecap = attended.length > 0 || log.length > 0;
 
@@ -197,11 +188,6 @@ export function ProfileHeader({
             <button key="wins" type="button" onClick={onRecord} className={link}>
               <b className={stat}>{wins.length}</b>{" "}
               {wins.length === 1 ? "win" : "wins"}
-            </button>
-          ),
-          moneySaved > 0 && (
-            <button key="saved" type="button" onClick={onRecord} className={link}>
-              <b className={stat}>${moneySaved}</b> saved
             </button>
           ),
           follows.length > 0 && (

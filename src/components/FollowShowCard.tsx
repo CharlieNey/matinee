@@ -87,7 +87,8 @@ export function FollowShowCard({ show }: { show: Show }) {
         );
       case "unsupported":
       case "not-configured":
-        return "This browser can’t receive alerts. The windows below stay live.";
+        // No direction word: the windows sit above this card on the page.
+        return "This browser can’t receive alerts. The windows on this page stay live.";
     }
     if (push.permission === "denied") {
       return "Notifications are blocked for this site in your browser settings.";

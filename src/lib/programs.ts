@@ -351,14 +351,45 @@ export function programsForShow(showSlug: string): readonly Program[] {
 }
 
 /**
- * Cheapest verified way in (Phase 14): the browse grid's answer line.
- * Deliberately schedule-agnostic — it says a $40 door exists; whether it's
- * open right now is /rush's job.
+ * Cheapest row of any status, unverified ones included. For a price a
+ * visitor reads, use wayInProgram, which prefers rows the app can vouch for.
  */
 export function cheapestProgram(showSlug: string): Program | null {
   const list = programsForShow(showSlug);
   if (list.length === 0) return null;
+  return cheapestOf(list);
+}
+
+function cheapestOf(list: readonly Program[]): Program {
   return list.reduce((min, item) => (item.price < min.price ? item : min));
+}
+
+/**
+ * Whether a row can be shown without the "Unverified" mark. `now` is null
+ * before the clock starts (server render, first paint): then only the
+ * source's verdict counts, and staleness is judged once the time is known,
+ * as on the board.
+ */
+export function isProgramVouched(item: Program, now: Date | null): boolean {
+  return now ? isProgramTrusted(item, now) : item.unverified === undefined;
+}
+
+/**
+ * The way in a show's card leads with (Phase 14): the cheapest row the app
+ * can vouch for, else the cheapest row at all, which callers mark
+ * "Unverified". Deliberately schedule-agnostic — it says a $40 door exists;
+ * whether it's open right now is /rush's job.
+ */
+export function wayInProgram(
+  showSlug: string,
+  now: Date | null,
+): { program: Program; vouched: boolean } | null {
+  const list = programsForShow(showSlug);
+  if (list.length === 0) return null;
+  const vouched = list.filter((item) => isProgramVouched(item, now));
+  return vouched.length > 0
+    ? { program: cheapestOf(vouched), vouched: true }
+    : { program: cheapestOf(list), vouched: false };
 }
 
 export function programKindLabel(kind: ProgramKind): string {

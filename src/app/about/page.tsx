@@ -1,11 +1,16 @@
 import Link from "next/link";
 import { BackHeader } from "@/components/BackHeader";
 import { analyticsEnabled } from "@/lib/analytics";
-import { CONTACT_EMAIL } from "@/lib/contact";
+import { CONTACT_EMAIL, formatCheckedLong } from "@/lib/contact";
 import { pageCountingEnabled } from "@/lib/pageCounting";
-import { allPrograms, cheapestProgram } from "@/lib/programs";
+import {
+  allPrograms,
+  programsLastVerified,
+  programsOldestVerified,
+  wayInProgram,
+} from "@/lib/programs";
 import { runningShows } from "@/lib/shows";
-import { allTheaters } from "@/lib/theaters";
+import { allTheaters, theatersLastVerified } from "@/lib/theaters";
 
 export const metadata = {
   title: "About",
@@ -43,18 +48,28 @@ function Endpoint({ path }: { path: string }) {
 }
 
 export default function AboutPage() {
-  const programCount = allPrograms().length;
-  const houseCount = allTheaters().length;
-  // Computed from the catalog so the claim is as fresh as the data.
-  const running = runningShows();
-  const under50 = running.filter(
-    (show) => (cheapestProgram(show.slug)?.price ?? Infinity) < 50,
+  // Every number here is computed from the catalog, so the claims stay as
+  // true as the data. "Checked" means confirmed on the show's own site.
+  const programs = allPrograms();
+  const programCount = programs.length;
+  const checkedCount = programs.filter(
+    (program) => program.unverified === undefined,
   ).length;
-  const faces = running
-    .map((show) => show.faceValue)
-    .filter((face) => face > 0)
-    .sort((a, b) => a - b);
-  const medianFace = faces[Math.floor(faces.length / 2)];
+  const unverifiedCount = programCount - checkedCount;
+  const oldestCheck = formatCheckedLong(programsOldestVerified());
+  const newestCheck = formatCheckedLong(programsLastVerified());
+  const checkedWhen =
+    oldestCheck === newestCheck
+      ? `on ${newestCheck}`
+      : `between ${oldestCheck} and ${newestCheck}`;
+  const houseCount = allTheaters().length;
+  const housesChecked = formatCheckedLong(theatersLastVerified());
+  const running = runningShows();
+  // Only rows confirmed on the show's own site count toward the claim.
+  const under50 = running.filter((show) => {
+    const wayIn = wayInProgram(show.slug, null);
+    return wayIn !== null && wayIn.vouched && wayIn.program.price < 50;
+  }).length;
 
   return (
     <main className="px-4 pb-12 web:mx-auto web:max-w-[640px]">
@@ -66,9 +81,9 @@ export default function AboutPage() {
             Of the {running.length} running shows Matinee tracks,{" "}
             <b className="font-semibold text-ink">
               {under50} have an official way in for under $50
-            </b>
-            : digital lotteries, box-office rush, standing room. The median
-            box-office face value across the same shows is ${medianFace}.
+            </b>{" "}
+            that the show&apos;s own site confirms: digital lotteries,
+            box-office rush, standing room.
           </p>
           <p>
             The catch is timing. Those programs live on four or five
@@ -84,15 +99,21 @@ export default function AboutPage() {
           <p>
             There is no API for any of this. We checked properly — the
             research is in the repo (RESEARCH.md). Every rush and lottery
-            program here ({programCount} of them) and every Broadway house
-            ({houseCount}) was entered by hand from the platforms&apos; own
-            pages and the standard editorial roundups — the same way the
-            incumbents actually maintain their data.
+            program here ({programCount} of them) was entered by hand and
+            checked against the show&apos;s own site {checkedWhen}.{" "}
+            <b className="font-semibold text-ink">
+              {checkedCount} are confirmed there. {unverifiedCount} are not
+            </b>
+            : the show&apos;s site doesn&apos;t state the price, the seller or
+            the hours, so the row is marked Unverified and says why. The{" "}
+            {houseCount} Broadway houses were entered by hand and checked
+            against Wikipedia&apos;s list of Broadway theatres on{" "}
+            {housesChecked}.
           </p>
           <p>
             That&apos;s a feature, not a fallback: the dataset is small,
             slow-moving, and legible. Every row shows the day it was last
-            checked and the official page it was checked against. A row we
+            checked and the page it was checked against. A row we
             couldn&apos;t confirm, or one not re-checked in two weeks, is
             marked unverified and never sends an alert. Every row has a link
             to report a wrong fact.
@@ -222,9 +243,11 @@ export default function AboutPage() {
             owner, and poster art belongs to its productions.
           </p>
           <p>
-            Matinee was built with AI coding tools (Claude Code); every
-            program fact is checked against the show&apos;s own site, and each
-            row says when and where.
+            Matinee was built with AI coding tools (Claude Code). Program
+            facts are checked against each show&apos;s own site:{" "}
+            {checkedCount} of {programCount} rows are confirmed there, the
+            other {unverifiedCount} are marked Unverified, and every row says
+            when it was checked and against which page.
           </p>
           <p>
             To have a poster or any other material taken down, email{" "}
