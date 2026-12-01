@@ -25,7 +25,7 @@ Supabase database exists only for web push.
 ## Data model
 
 **Show** (`src/lib/shows.ts`): slug, title, tier (Broadway or Off-Broadway),
-genre, venue, face value, poster palette, and `closedOn` once a production
+genre, venue, poster palette, and `closedOn` once a production
 closes. Closed shows stay in the catalog so diary entries and shared links
 keep resolving, but they leave the browse grid and lose their programs.
 
