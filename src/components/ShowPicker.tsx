@@ -50,7 +50,7 @@ export function ShowPicker({
       </div>
 
       {filtered.length > 0 ? (
-        <div className="mt-4 grid grid-cols-3 gap-x-2.5 gap-y-4">
+        <div className="mt-4 grid grid-cols-2 gap-x-2.5 gap-y-4 web:grid-cols-3">
           {filtered.map((show) => {
             const active = selected?.slug === show.slug;
             return (
@@ -72,8 +72,9 @@ export function ShowPicker({
                 >
                   <Poster
                     show={show}
+                    shape="wide"
                     className="w-full"
-                    sizes="(min-width: 1024px) 160px, 30vw"
+                    sizes="(min-width: 1024px) 160px, 50vw"
                   />
                 </span>
                 <span className="mt-1.5 block truncate text-caption font-medium text-ink">

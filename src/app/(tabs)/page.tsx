@@ -44,14 +44,15 @@ function PosterShelf({
         <Link
           key={show.slug}
           href={`/shows/${show.slug}`}
-          className="card-enter w-[104px] shrink-0 transition-transform duration-150 active:scale-[0.96]"
+          className="card-enter w-[168px] shrink-0 transition-transform duration-150 active:scale-[0.96]"
           style={{ "--stagger": `${Math.min(i * 30, 240)}ms` } as React.CSSProperties}
         >
           <Poster
             show={show}
-            className="w-full rounded-[4px]"
+            shape="wide"
+            className="w-full rounded-[3px]"
             name={claimName(show.slug)}
-            sizes="104px"
+            sizes="168px"
           />
           <p className="mt-1.5 truncate text-caption font-medium text-ink">
             {show.title}
@@ -212,7 +213,7 @@ export default function DiscoverPage() {
 
       {searching ? (
         searchResults.length > 0 ? (
-          <div className="mt-5 grid grid-cols-2 items-start gap-3 web:md:grid-cols-3 web:lg:grid-cols-4">
+          <div className="mt-3 grid grid-cols-1 items-start web:lg:grid-cols-2 web:gap-x-10">
             {searchResults.map((show) => (
               <ShowCard
                 key={show.slug}
@@ -303,7 +304,7 @@ export default function DiscoverPage() {
               />
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-2 items-start gap-3 web:md:grid-cols-3 web:lg:grid-cols-4">
+            <div className="mt-2 grid grid-cols-1 items-start web:lg:grid-cols-2 web:gap-x-10">
               <AnimatePresence mode="popLayout">
                 {filtered.map((show, i) => (
                   <motion.div

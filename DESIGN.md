@@ -44,6 +44,7 @@ Hex values are **pixel-sampled from the screenshots** (PIL, solid fill regions),
 - **Warm grays only.** Every neutral carries a brown/red cast. No cool grays, no blue-grays.
 - **Dark surfaces are brown, not black.** The profile header is *top-lit*: a vertical gradient from `espresso-glow #43230C` at the very top down to `espresso #220C06` where the light sheet begins — like stage lighting falling off. White text at 100%, secondary at 60% white.
 - **Poster art is the color system.** UI chrome stays quiet so show art (any palette) never clashes.
+- **Poster art is never cropped** (2026-12-01). Most art is a 1200x630 share image whose title spans the width, so a crop cuts the title. Every frame shows the whole image (`object-contain`) and paints any bare edge in that edge's own colour (`src/lib/posterArt.json`, from `scripts/poster-art.mjs`). Frames come in three shapes: **wide** (1.91:1; Discover rows and shelves, Trip, Log, the map sheet, the diary ticket), **square** (small fixed slots, share images) and **own** (the show page). A show without art gets its title in Fraunces on a flat colour from its palette.
 
 ---
 
@@ -117,12 +118,12 @@ White, `r-card`, 16–20px padding. Anatomy: poster thumb left (72px, `r-thumb`)
 iOS-style, 52×32px. On: `espresso` track, white thumb. Off: `#D9D4CF` track. Never vermilion — the accent is reserved for actions, not state.
 
 ### Catalog card (Discover browse grid)
-The big card the Marketplace grid pioneered, now answering with curated data (`ShowCard`, Phase 14): 2-col grid (web: 3 ≥768px, 4 ≥1024px), 12px gap. Square poster top with `r-card` upper corners (web hover: art zooms 1.03 inside its static frame); body on white: title 20/700 truncated, tier · genre 14 `ink-soft`, then the **answer row** — program kind 14 `ink-soft` + **$40** 24/700 (fallbacks: "face value **$119**", bold "Free") with a quiet right-aligned caption ("On TKTS today" / "+2 more ways"). Numbers stay grotesque — a serif-numerals experiment was tried and rejected (2026-07-17): Playfair digits read decorative where the answer row needs to read instant. The answer row is schedule-agnostic: whether a window is open lives on /rush and the show page, never here.
+A programme listing answering with curated data (`ShowCard`, Phase 14; rows since 2026-12-01): one show per row, hairline `line` under each, one column (web: two ≥1024px). The whole art on the left in a wide frame (148px; web 220px, hover zooms 1.03 inside its static frame), then the title (Fraunces 20/700, web 22, up to two lines) and the **answer row** — program kind 14 `ink-soft` + **$40** 19/700 (fallbacks: "face value **$119**", bold "Free") with a quiet right-aligned caption ("On TKTS today" / "+2"). Numbers stay grotesque — a serif-numerals experiment was tried and rejected (2026-07-17): Playfair digits read decorative where the answer row needs to read instant. The answer row is schedule-agnostic: whether a window is open lives on /rush and the show page, never here.
 
 > Retired with the marketplace (Phase 14, 2026-07-17): the listing card, the perforated ticket stub ("Below face" chip, sold scrims), the seller status pipeline, and the Orders accordion. Their specs live in this file's git history.
 
 ### Tab bar
-White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush, Profile. Log is an action that opens the diary show picker; the other three are destinations. All four are flush, with the same icon and label anatomy. Active destination: `ink`; inactive destinations and Log at rest: `ink-faint`. District and Trip remain prominent Discover quick links instead of permanent tabs. No badges.
+White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush, Profile. Log is an action that opens the diary show picker; the other three are destinations. All four are flush, with the same icon and label anatomy. Active destination: `ink`; inactive destinations and Log at rest: `ink-faint`. District and Trip remain Discover quick links instead of permanent tabs, in both layouts; About links Trip too. No badges.
 
 ### Banner (tinted info)
 `blush` fill, `r-card`, 20px padding: title 22/700 `ink`, sub 17/400 `ink-soft`. Informational only — whole banner may be tappable but contains no buttons.
@@ -137,7 +138,7 @@ Left rail: 10px dot + 1.5px vertical line in `line` color. Entries: date 20/700 
 Centered, upper-third: outline glyph 64px `ink-faint` → "Nothing here yet…" 20/400 `ink-faint` → underlined `ink` link to the escape action ("See today's windows"). No illustration sets, no mascots.
 
 ### Log screen (diary entry — from live app, July 2026)
-Back arrow left, **Publish** (or **Save** while editing) as bare vermilion text top-right. Stacked white cards with hairline-divided rows: what-you-saw (44px poster thumb + title + venue; editable performance date; optional seat/section). "Share your thoughts" contains the 3-option sentiment row, free text, outlined `# Tag` chips, photo upload, and Public/Private visibility. A separate Private note card stays local. Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
+Back arrow left, **Publish** (or **Save** while editing) as bare vermilion text top-right. Stacked white cards with hairline-divided rows: what-you-saw (88px wide poster + title + venue; editable performance date; optional seat/section). "Share your thoughts" contains the 3-option sentiment row, free text, outlined `# Tag` chips, photo upload, and Public/Private visibility. A separate Private note card stays local. Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
 
 ### Diary ticket (timeline entry — reshaped 2026-07-17)
 Diary-logged attendance renders as a **ticket**, not a card-in-a-card: white `r-card` with everything typeset flat on the paper. **Body**: poster, title, `Tier · Genre · Venue`, public thoughts, optional photo, and tags. **Tear line** (§13): the `.ticket-tear` strip is CSS-masked so its edge notches and punch holes reveal the page beneath. **Stub**: seat (or “Seat not recorded”), private note, then quiet Share / Edit / Delete actions. Delete is reversible through the toast Undo action. Sentiment remains on the “Marked as attended” line. Timeline order follows performance date rather than publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
@@ -255,8 +256,8 @@ The app has **two presentations**, switched by a visitor-facing toggle (floating
 - Started from the design-study screenshots and keeps that structural DNA, but evolves with the product.
 
 **Web mode** (the product):
-- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Trip / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
-- **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog grid steps 2 → 3 (≥768px) → 4 (≥1024px) columns, rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a poster hero (230px art + tier·genre·venue, display title, face value).
+- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
+- **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog list goes to two columns (≥1024px), rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a hero: the art at its own shape (440px wide; 300px high at most on a phone, where it sits above the title), then the display title and house.
 - **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the espresso header reads as a card, not a banner.
 - The rule of thumb when adding screens: *commerce breathes, identity stays intimate.*
 

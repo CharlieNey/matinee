@@ -82,7 +82,11 @@ function SlotRow({
       data-platform={program.platform}
       className={`flex items-center gap-3 rounded-card bg-paper p-3 transition-transform duration-150 active:scale-[0.985] ${closed ? "opacity-60" : ""}`}
     >
-      <Poster show={slot.show} className="size-12 shrink-0 rounded-thumb" />
+      <Poster
+        show={slot.show}
+        shape="wide"
+        className="w-[88px] shrink-0 rounded-[3px]"
+      />
       <span className="min-w-0 flex-1">
         <span className="flex min-w-0 items-center gap-1.5">
           <span className="truncate text-body font-semibold">
@@ -145,7 +149,11 @@ function PlanAction({
         <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-espresso text-caption font-semibold text-white">
           {index + 1}
         </span>
-        <Poster show={slot.show} className="size-12 shrink-0 rounded-thumb" />
+        <Poster
+          show={slot.show}
+          shape="wide"
+          className="w-[88px] shrink-0 rounded-[3px]"
+        />
         <span className="min-w-0 flex-1">
           <span className="flex items-center gap-1.5 text-label font-semibold text-ink-soft">
             {action} · {shortDay.format(day.date)} · {tripWindowLabel(slot)}

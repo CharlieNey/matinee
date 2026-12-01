@@ -91,7 +91,11 @@ function DiaryCard({ entry }: { entry: DiaryEntry }) {
           href={`/shows/${entry.show.slug}`}
           className="flex items-center gap-3.5 transition-opacity duration-150 active:opacity-70"
         >
-          <Poster show={entry.show} className="w-14 shrink-0 rounded-thumb" />
+          <Poster
+            show={entry.show}
+            shape="wide"
+            className="w-[96px] shrink-0 rounded-[3px]"
+          />
           <div className="min-w-0 flex-1">
             <p className="truncate text-body font-semibold">
               {entry.show.title}

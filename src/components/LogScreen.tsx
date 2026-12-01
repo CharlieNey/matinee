@@ -311,7 +311,7 @@ function LogEditor({
       {/* What you saw */}
       <section className={`${fieldCard} mt-2 divide-y divide-line px-4`}>
         <div className="flex items-center gap-4 py-4">
-          <Poster show={show} className="w-11 rounded-lg" />
+          <Poster show={show} shape="wide" className="w-[88px] rounded-[3px]" />
           <div className="min-w-0">
             <h1 className="truncate text-[20px] font-bold tracking-tight">
               {show.title}
