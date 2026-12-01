@@ -51,7 +51,7 @@ type AppState = {
   removeFollow: (id: string) => Follow | undefined;
   restoreFollow: (follow: Follow, index: number) => void;
 
-  /* Interested — the bookmark state, "Interested" everywhere in the UI */
+  /* Want to see — the bookmark state ("saved" in code and storage) */
   isSaved: (slug: string) => boolean;
   toggleSaved: (slug: string) => void;
   savedShows: Show[];
@@ -73,7 +73,7 @@ type AppState = {
   hydrated: boolean;
   persistenceError: boolean;
 
-  /* Attended — diary + directly-marked shows, deduped, minus anything
+  /* Seen — diary + directly-marked shows, deduped, minus anything
      removed on the Collection page */
   attended: Show[];
   addAttended: (slug: string) => void;

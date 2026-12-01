@@ -97,7 +97,7 @@ function SlotRow({
               className="size-3.5 shrink-0 text-gold-ink"
               fill="currentColor"
               strokeWidth={0}
-              aria-label="Interested"
+              aria-label="Want to see"
             />
           )}
         </span>
@@ -162,7 +162,7 @@ function PlanAction({
                 className="size-3 shrink-0 text-gold-ink"
                 fill="currentColor"
                 strokeWidth={0}
-                aria-label="Interested"
+                aria-label="Want to see"
               />
             )}
           </span>
@@ -305,12 +305,12 @@ export function TripPlanner() {
                 strokeWidth={0}
                 aria-hidden="true"
               />
-              Interested first
+              Want to see first
             </p>
           )}
         </div>
         <p className="mt-1 text-body text-ink-soft">
-          The best 3–5 moves for your dates, ranked so shows you’re interested in rise to the top.
+          The best 3–5 moves for your dates, ranked so shows you want to see rise to the top.
         </p>
 
         {recommendations.length > 0 ? (

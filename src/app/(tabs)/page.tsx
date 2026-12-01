@@ -254,7 +254,7 @@ export default function DiscoverPage() {
           {savedShows.length > 0 && (
             <>
               <SectionHead
-                title="Interested"
+                title="Want to see"
                 detail={`${savedShows.length} show${savedShows.length === 1 ? "" : "s"}`}
               />
               <PosterShelf shows={savedShows} claimName={claimFor(0)} />
@@ -330,8 +330,8 @@ export default function DiscoverPage() {
           {attended.length > 0 && (
             <>
               <SectionHead
-                title="Attended"
-                detail={`${attended.length} logged`}
+                title="Seen"
+                detail={`${attended.length} show${attended.length === 1 ? "" : "s"}`}
               />
               <PosterShelf shows={attended} claimName={claimFor(2)} />
             </>
@@ -341,8 +341,8 @@ export default function DiscoverPage() {
           {reason && (
             <p className="mt-1 text-caption text-ink-soft">
               {savedShows[0]
-                ? `Because you’re interested in ${reason.title}`
-                : `Because you attended ${reason.title}`}
+                ? `Because you want to see ${reason.title}`
+                : `Because you saw ${reason.title}`}
             </p>
           )}
           <PosterShelf shows={forYou} claimName={claimFor(3)} />

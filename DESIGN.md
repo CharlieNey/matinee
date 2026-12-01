@@ -1,6 +1,6 @@
 # Matinee Design Language
 
-Began in July 2026 as a UI clone of the Theatr iOS app, built from screenshots to learn how the app was designed (reference screenshots kept locally in `reference/theatr-screens/`, captured 2026-07-15). Within two days the resale marketplace was removed and the product rebuilt around official rush, lottery and cheap-seat programs; the design language has since diverged too, see §12.
+Matinee began in July 2026 as a design study of the Theatr iPhone app. Since then the product has been rebuilt around official cheap-seat programs and redesigned as a printed programme. Not affiliated with Theatr, the ticketing platforms or any theater owner.
 This file is the source of truth for every screen we build.
 
 **Essence in one line:** a warm, poster-forward interface that feels like a playbill, not a stock app —
@@ -26,7 +26,7 @@ Values live once in `globals.css` `@theme` as semantic roles (House Velvet, §12
 | `velvet-raised` | `#6B2A3A` | Buttons sitting on the dark identity surface |
 | `crimson` | `#A61E33` | THE accent: the primary action ("Log a show", "Follow a show") |
 | `blush` | `#F6E7E3` | Tinted info and warning panels |
-| `inset` | `#ECE4D4` | Quiet fills on paper (the active Interested state) |
+| `inset` | `#ECE4D4` | Quiet fills on paper (the active Want to see state) |
 | `gold` | `#C9A227` | Gilt: praise, stage light and live urgency — icons and fills only |
 | `gold-ink` | `#7D6415` | Gilt for **text** on light grounds (≥4.5:1) |
 | `sage` / `sage-ink` | `#DEE8DA` / `#3F5C46` | Quiet positive confirmation. Never an action |
@@ -135,14 +135,14 @@ Back arrow left, **Save** as bare crimson text top-right. Stacked white cards wi
 ### Diary ticket (timeline entry — reshaped 2026-07-17)
 Diary-logged attendance renders as a **ticket**, not a card-in-a-card: white `r-card` with everything typeset flat on the paper. **Body**: poster, title, `Tier · Genre · Venue`, public thoughts, optional photo, and tags. **Tear line** (§13): the `.ticket-tear` strip is CSS-masked so its edge notches and punch holes reveal the page beneath. **Stub**: seat (or “Seat not recorded”), private note, then quiet Share / Edit / Delete actions. Delete is reversible through the toast Undo action. Sentiment sits on the “Seen” line. Timeline order follows performance date rather than publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
 
-### Interested control (standardized 2026-07-17)
-One component (`InterestedButton`), one vocabulary: the state is **"Interested"** everywhere — button label, section heads, collection row, Trip toggle. The word "saved" is reserved for money ("saved $18 vs face"). Anatomy: Bookmark glyph, filled when active. Two placements: **pill** (show page — idle `velvet` fill/white text inviting the action, active quiet `inset`/`ink`, the follow button's grammar; never crimson) and **icon** (card action corner, `ink-soft`, fill = state). Counts read "N shows" (Interested) / "N logged" (Attended).
+### Want to see control (standardized 2026-07-17; renamed 2026-12-01)
+One component (`InterestedButton`; the stored key is still `saved`), one vocabulary: the state is **"Want to see"** everywhere — button label, section heads, collection row, Trip — and a show you've logged or added is **"Seen"**. The word "saved" is reserved for money ("saved $18 vs face"). Anatomy: Bookmark glyph, filled when active. Two placements: **pill** (show page — idle `velvet` fill/white text inviting the action, active quiet `inset`/`ink`, the follow button's grammar; never crimson) and **icon** (card action corner, `ink-soft`, fill = state). Counts read "N shows" for both.
 
 ### Share action (standardized 2026-07-17)
 One component (`ShareButton`): Forward glyph + a verb-first "Share …" label, always. **primary** = the full-width crimson CTA (Wrapped, win card); **quiet** = caption text action on keepsakes (diary stub); **icon** = top utility row, label becomes the aria-label.
 
 ### Collection tab (live data, 2026-07-17)
-The Collection tab is state-backed: **Your ranking** is user-curated (binary matchups place new shows, then drag handles fine-tune the order), **Interested** is the bookmark set, and **Attended** combines editable diary entries with pre-app history. Ranking persists as slugs. Wrapped lives in the profile header.
+The Collection tab is state-backed: **Your ranking** is user-curated (binary matchups place new shows, then drag handles fine-tune the order), **Want to see** is the bookmark set, and **Seen** combines editable diary entries with pre-app history. Ranking persists as slugs. Wrapped lives in the profile header.
 
 ---
 
