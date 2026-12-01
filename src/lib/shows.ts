@@ -144,6 +144,9 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Longacre Theatre',
+    // Broadway run ended 2026-11-29 (checked 2026-12-01: the show's site now
+    // lists only an Off-Broadway run at New World Stages from 2027-03-22).
+    closedOn: "2026-11-29",
     faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #ffffff 0%, #eef1f7 100%)",
@@ -666,6 +669,105 @@ const SHOWS: Show[] = [
   },
 
   /*
+   * Running Broadway shows the catalog was missing, added 2026-12-01 in order
+   * of first preview. Each house and run is confirmed on the show's own site
+   * (and shubert.nyc for the Shubert houses); TDF's show pages give first
+   * previews. faceValue is TDF's lowest full price, rounded down, as above.
+   */
+  {
+    slug: "downstate",
+    title: "Downstate",
+    tier: "Broadway",
+    genre: "Play",
+    venue: "Booth Theatre",
+    faceValue: 71,
+    poster: {
+      bg: "linear-gradient(180deg, #2b2f33 0%, #141719 100%)",
+      fg: "#ece6d8",
+      style: "condensed",
+      caption: "By Bruce Norris",
+      captionColor: "#9aa3a8",
+    },
+  },
+  {
+    slug: "the-fantasticks",
+    title: "The Fantasticks",
+    tier: "Broadway",
+    genre: "Musical",
+    venue: "Hayes Theater",
+    faceValue: 94,
+    poster: {
+      bg: "linear-gradient(180deg, #f4ecda 0%, #e3d4b3 100%)",
+      fg: "#7b2d26",
+      style: "serif",
+      caption: "By Tom Jones & Harvey Schmidt",
+      captionColor: "#8a6a45",
+    },
+  },
+  {
+    slug: "here-there-are-blueberries",
+    title: "Here There Are Blueberries",
+    tier: "Broadway",
+    genre: "Play",
+    venue: "Ethel Barrymore Theatre",
+    faceValue: 49,
+    poster: {
+      bg: "linear-gradient(180deg, #1d2433 0%, #0d111a 100%)",
+      fg: "#d3dbe8",
+      style: "serif",
+      caption: "By Moisés Kaufman & Amanda Gronich",
+      captionColor: "#7f8aa3",
+    },
+  },
+  {
+    slug: "its-a-wonderful-life",
+    title: "It's a Wonderful Life: A Live Radio Play",
+    tier: "Broadway",
+    genre: "Play",
+    venue: "Broadhurst Theatre",
+    faceValue: 58,
+    poster: {
+      bg: "linear-gradient(180deg, #7a1e22 0%, #3d0c10 100%)",
+      fg: "#f5e6c8",
+      style: "serif",
+      displayTitle: "It's a Wonderful Life",
+      caption: "A Live Radio Play",
+      captionColor: "#d8b07a",
+    },
+  },
+  {
+    slug: "now-you-see-me-live",
+    title: "Now You See Me Live",
+    tier: "Broadway",
+    genre: "Play",
+    venue: "Al Hirschfeld Theatre",
+    faceValue: 50,
+    poster: {
+      bg: "radial-gradient(120% 100% at 50% 20%, #262a33 0%, #0b0c10 70%)",
+      fg: "#ececef",
+      style: "sans",
+      caption: "Live Illusions from the Films",
+      captionColor: "#8d93a3",
+    },
+  },
+  {
+    slug: "blue-man-group-holiday",
+    title: "Blue Man Group: A New Holiday Surprise",
+    tier: "Broadway",
+    genre: "Play",
+    venue: "Lunt-Fontanne Theatre",
+    faceValue: 65,
+    poster: {
+      bg: "linear-gradient(180deg, #13398a 0%, #071a45 100%)",
+      fg: "#eef3ff",
+      style: "condensed",
+      displayTitle: "Blue Man Group",
+      caption: "A New Holiday Surprise",
+      captionColor: "#8fb4ff",
+    },
+  },
+
+  /*
    * Off-Broadway slate (Phase 12), verified against the July 2026 listings
    * (Playbill / NYTG / show sites, checked 2026-07-16). Long-runners first,
    * then that month's openings. Posters render as typographic tiles.
@@ -976,12 +1078,25 @@ const FINAL_PERFORMANCES: Record<string, { on: string; source: string }> = {
     source: "https://otherdesertcitiesbroadway.com/",
   },
   "paranormal-activity": { on: "2027-02-28", source: "https://paranormalbroadway.com/" },
+  // Added 2026-12-01 with the shows above.
+  "blue-man-group-holiday": {
+    on: "2027-01-03",
+    source: "https://www.blueman.com/usa/new-york/holiday-tour/buy-tickets",
+  },
+  downstate: { on: "2027-02-14", source: "https://www.downstateonbroadway.com/" },
+  "here-there-are-blueberries": {
+    on: "2027-01-10",
+    source: "https://www.herethereareblueberries.com/tickets",
+  },
+  "its-a-wonderful-life": { on: "2027-01-03", source: "https://wonderfulliferadioplay.com/" },
+  "now-you-see-me-live": { on: "2027-01-03", source: "https://broadway.nowyouseemelive.com/" },
+  // The site's calendar ends on Feb 7, 2027; TDF lists Feb 7 as the closing.
+  "the-fantasticks": { on: "2027-02-07", source: "https://2st.com/shows/the-fantasticks" },
   six: { on: "2027-01-03", source: "https://sixonbroadway.com/" },
   "stranger-things-first-shadow": {
     on: "2027-01-03",
     source: "https://broadway.strangerthingsonstage.com/ticket-info/",
   },
-  "two-strangers": { on: "2026-11-29", source: "https://twostrangersmusical.com/" },
 };
 
 /** A running show's announced final performance, with where it's stated. */

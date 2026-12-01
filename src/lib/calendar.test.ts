@@ -18,7 +18,7 @@ describe("calendar events", () => {
       [et("10:00", "2026-11-30").toISOString(), "Wicked rush opens at 10:00 AM"],
     ]);
     expect(first[0].url).toBe("https://lottery.broadwaydirect.com/show/wicked/");
-    expect(first[0].description).toContain("Checked Nov 27 against wickedthemusical.com");
+    expect(first[0].description).toContain("Checked Dec 1 against wickedthemusical.com");
   });
 
   it("announces a midnight lottery at 8 AM, like push", () => {
@@ -39,9 +39,9 @@ describe("calendar events", () => {
   });
 
   it("stops where the rows go stale, and never looks past two weeks", () => {
-    // Checked Nov 27, so stale from noon New York time on Dec 11.
-    const staleAt = et("12:00", "2026-12-11");
-    const events = calendarEvents(["wicked", "hamilton", "six"], et("10:30", "2026-12-01"));
+    // Checked Dec 1, so stale from noon New York time on Dec 15.
+    const staleAt = et("12:00", "2026-12-15");
+    const events = calendarEvents(["wicked", "hamilton", "six"], et("10:30", "2026-12-05"));
     expect(events.length).toBeGreaterThan(10);
     expect(events.every((e) => e.start < staleAt)).toBe(true);
     const fresh = calendarEvents(["wicked"], MONDAY_6AM);

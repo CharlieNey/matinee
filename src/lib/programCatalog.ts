@@ -14,10 +14,17 @@ import type {
 const TIMEZONE = "America/New_York" as const;
 
 /**
- * Date of the latest full catalog check. checked() and unverified() stamp it
- * on every row unless a row was checked on another day.
+ * Date of the latest full catalog check. checked() stamps it on every row an
+ * official page confirmed that day, unless a row was checked on another day.
  */
-export const LAST_VERIFIED = "2026-11-27";
+export const LAST_VERIFIED = "2026-12-01";
+/**
+ * The date unverified() stamps. Every unverified row was re-read on
+ * 2026-12-01 and still couldn't be confirmed, so it keeps the date of the
+ * check that last stood behind it. A row's date moves only when a source
+ * confirms it.
+ */
+const UNVERIFIED_AS_OF = "2026-11-27";
 const MONDAY_TO_FRIDAY: readonly Weekday[] = [1, 2, 3, 4, 5];
 const MONDAY_TO_SATURDAY: readonly Weekday[] = [1, 2, 3, 4, 5, 6];
 const TUESDAY_TO_SATURDAY: readonly Weekday[] = [2, 3, 4, 5, 6];
@@ -42,7 +49,7 @@ function unverified(
   source: string,
   why: string,
   draft: Draft,
-  on = LAST_VERIFIED,
+  on = UNVERIFIED_AS_OF,
 ): Program {
   return { ...draft, source, lastVerified: on, unverified: why };
 }
@@ -271,20 +278,20 @@ function todayTixRush(
 }
 
 /**
- * Checked 2026-11-27 against each show's official site: its tickets, lottery,
- * rush or FAQ page, which is each row's `source`. TDF's show pages were read
- * as a cross-check only; where TDF is a row's only source, the row is
- * unverified. Broadway Direct, Telecharge, Lucky Seat and TodayTix are linked
+ * Checked 2026-11-27 and again 2026-12-01 against each show's official site:
+ * its tickets, lottery, rush or FAQ page, which is each row's `source`
+ * (docs/data-check-2026-12-01.md has the Dec 1 results). TDF's show pages
+ * were read as a cross-check only; where TDF is a row's only source, the row
+ * is unverified. Broadway Direct, Telecharge, Lucky Seat and TodayTix are linked
  * to, never fetched, and playbill.com's robots.txt disallows Anthropic's
  * agents, so it isn't read.
  *
  * A row is checked() when the official page states its seller, price and
  * window. A ticket limit or claim time appears only where the page states
  * one. Anything short of that is unverified() with the reason, and sends no
- * alerts. Two Strangers (closing 2026-11-29, with a $48 lottery and $42 rush
- * on its site) is deliberately absent. Programs of closed shows are removed
- * rather than kept: the feed, banner, trip planner and push cron read every
- * program.
+ * alerts. Two Strangers closed on Broadway on 2026-11-29, so it has no rows.
+ * Programs of closed shows are removed rather than kept: the feed, banner,
+ * trip planner and push cron read every program.
  */
 export const PROGRAMS: readonly Program[] = [
   // billycrystal860.com FAQ: "$59 digital lottery tickets are available for
@@ -505,11 +512,46 @@ export const PROGRAMS: readonly Program[] = [
     ),
   ),
 
+  // downstateonbroadway.com (added 2026-12-01): lottery "$49 all-in through
+  // Telecharge Lottery + Rush. Lottery drawings will be held the day before
+  // each performance at 10:00 AM and 3:00 PM ET. Winners will have five hours
+  // to claim and purchase up to two tickets", with no time entries open. Rush
+  // "$49 all-in ... at the Booth Theatre box office ... beginning when the
+  // box office opens on the day of each performance. Limit two tickets per
+  // order ... guests must be 17 or older". Box office Tuesday–Saturday
+  // 10am–8pm, Sunday 12pm–6pm.
+  unverified(
+    "https://www.downstateonbroadway.com/",
+    "The show's site gives $49 on Telecharge, drawn at 10 AM and 3 PM the day before, but not when entries open.",
+    described(
+      telechargeLottery("downstate", 49, {
+        maxTickets: 2,
+        claimHours: 5,
+        notes: "Fees included. Winners are drawn at 10 AM and 3 PM.",
+      }),
+      "The day before a performance; entry opening time not published",
+    ),
+    LAST_VERIFIED,
+  ),
+  checked(
+    "https://www.downstateonbroadway.com/",
+    boxOfficeProgram(
+      "downstate",
+      "rush",
+      49,
+      "Booth Theatre",
+      2,
+      standardHours("tuesday"),
+      "Fees included. Ages 17 and up. Seats may be partial view.",
+    ),
+  ),
+
   // galileomusical.com/tickets: lottery "open at 12 AM ET one day prior ...
   // selected on the same day at 10 AM and 3 PM ET and will have five hours to
   // claim ... up to two tickets at $45"; rush $45 "when the box office opens",
-  // two per person. Box office "Monday - Saturday: 10:00 AM - 6:00 PM |
-  // Sunday: Closed", though the calendar has Sunday shows.
+  // two per person. Box office (changed by 2026-12-01; was Mon–Sat 10–6,
+  // closed Sunday): "Monday-Saturday: 10:00 AM-8:00 PM, Sunday: 12:00 PM-6:00
+  // PM".
   checked(
     "https://galileomusical.com/tickets",
     telechargeLottery("galileo", 45, { maxTickets: 2, claimHours: 5 }),
@@ -522,10 +564,7 @@ export const PROGRAMS: readonly Program[] = [
       45,
       "Shubert Theatre",
       2,
-      hours(
-        "From box-office opening until sold out; the site lists the box office as closed Sundays",
-        [MONDAY_TO_SATURDAY, "10:00", "18:00"],
-      ),
+      standardHours(),
       "First come, first served.",
     ),
   ),
@@ -654,6 +693,17 @@ export const PROGRAMS: readonly Program[] = [
     ),
   ),
 
+  // herethereareblueberries.com/tickets (added 2026-12-01): "Digital lottery
+  // entries start at 12 AM, one day before the performance, and winners are
+  // drawn the same day at 10 AM and 3 PM. Winners may purchase up to 2
+  // tickets at $49 each. Lottery seats may be partial view", linked to
+  // rush.telecharge.com. Its $10 student tickets are for listed performances
+  // only, bought at the box office, so they aren't a row.
+  checked(
+    "https://www.herethereareblueberries.com/tickets",
+    telechargeLottery("here-there-are-blueberries", 49, { maxTickets: 2 }),
+  ),
+
   // interaliabroadway.com/tickets: lottery "start at 12:00 AM ET, one day
   // before ... drawn the same day at 10:00 AM ET and 3:00 PM ET ... up to two
   // tickets at $45 each (inclusive of $5 service fee)"; rush "$45 ... when the
@@ -678,6 +728,64 @@ export const PROGRAMS: readonly Program[] = [
         "From box-office opening until sold out; the box office is closed Sundays",
         [MONDAY_TO_SATURDAY, "10:00", "20:00"],
       ),
+    ),
+  ),
+
+  // wonderfulliferadioplay.com/tickets (added 2026-12-01): lottery "$49 each
+  // (including fees), with a limit of 2 ... opens at 12am on the day before
+  // the performance and closes at 3pm the day before ... Winners are drawn at
+  // 10am and 3pm ... five hours to claim"; digital rush "$49 each (including
+  // fees), with a limit of 2 ... beginning at 11:00am on the day of the
+  // performance"; rush "$49 each (including fees), available when the box
+  // office opens on the day of the performance. Limit 2". Box office (/faq)
+  // Monday–Saturday 10 AM–8 PM, Sunday noon–6 PM. The holiday schedule
+  // shifts week to week: on the site's calendar (Dec 1–Jan 3) only Tuesday,
+  // Wednesday, Saturday and Sunday have a show every week, so the rows cover
+  // just those days (and the day before each, for the lottery).
+  checked(
+    "https://wonderfulliferadioplay.com/tickets",
+    program(
+      "its-a-wonderful-life",
+      "digital-lottery",
+      "telecharge",
+      49,
+      2,
+      "https://rush.telecharge.com/",
+      dailyWindow("Midnight–3 PM the day before a performance", "00:00", "15:00", [1, 2, 5, 6]),
+      {
+        notes: "Fees included. Winners are drawn at 10 AM and 3 PM.",
+        claimWindow: {
+          minutes: 5 * 60,
+          channel: "email",
+          notifiedAround: "shortly after the 10 AM and 3 PM drawings",
+        },
+        tips: [TELECHARGE_TIP],
+      },
+    ),
+  ),
+  checked(
+    "https://wonderfulliferadioplay.com/tickets",
+    program(
+      "its-a-wonderful-life",
+      "digital-rush",
+      "telecharge",
+      49,
+      2,
+      "https://rush.telecharge.com/",
+      dailyWindow("From 11 AM on the day of the performance", "11:00", "20:00", [0, 2, 3, 6], true),
+      { notes: "Fees included. Seats may be anywhere in the theater.", tips: [TELECHARGE_TIP] },
+    ),
+  ),
+  checked(
+    "https://wonderfulliferadioplay.com/tickets",
+    boxOfficeProgram(
+      "its-a-wonderful-life",
+      "rush",
+      49,
+      "Broadhurst Theatre",
+      2,
+      hours(UNTIL_SOLD_OUT, [[2, 3, 6], "10:00", "20:00"], [[0], "12:00", "18:00"]),
+      "Fees included. First come, first served.",
     ),
   ),
 
@@ -1117,14 +1225,14 @@ export const PROGRAMS: readonly Program[] = [
     ),
   ),
 
-  // wickedthemusical.com/faq: rush "$45 per ticket when the Gershwin Theatre
+  // wickedthemusical.com/faqs (was /faq): rush "$45 per ticket when the Gershwin Theatre
   // box office opens. The box office opens Monday through Saturday at 10am
   // and Sunday at 12pm. Maximum of two ... A $2 facility fee is included";
   // /tickets: "a digital lottery for select performances ... $55, including
   // all fees ... open the day before at 9am and close the day before at 3PM
   // ... 1 hour to purchase".
   checked(
-    "https://wickedthemusical.com/faq/",
+    "https://wickedthemusical.com/faqs/",
     boxOfficeProgram(
       "wicked",
       "rush",
