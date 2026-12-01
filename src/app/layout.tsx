@@ -1,10 +1,17 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { Bodoni_Moda, Fraunces, Schibsted_Grotesk } from "next/font/google";
 import { LayoutToggle } from "@/components/LayoutToggle";
 import { PageCounter } from "@/components/PageCounter";
+import { PosterOptionProvider } from "@/components/PosterOptionProvider";
 import { Providers } from "@/components/Providers";
 import { WebNav } from "@/components/WebNav";
+import {
+  parsePosterOption,
+  POSTER_OPTION_COOKIE,
+  POSTER_OPTION_SCRIPT,
+} from "@/lib/posterOption";
 import "./globals.css";
 
 const schibsted = Schibsted_Grotesk({
@@ -61,33 +68,42 @@ const LAYOUT_MODE_SCRIPT = `(function(){
   desktop.addEventListener("change", applyLayout);
 })()`;
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Poster comparison (branch posters-2 only): the cookie makes every page
+  // render per request, which is fine for a branch that never ships.
+  const posterOption = parsePosterOption(
+    (await cookies()).get(POSTER_OPTION_COOKIE)?.value,
+  );
   return (
     // suppressHydrationWarning: the pre-paint script stamps data-layout on
     // html before React hydrates, which React would otherwise flag.
     <html
       lang="en"
       className={`${schibsted.variable} ${bodoni.variable} ${fraunces.variable} h-full antialiased`}
+      data-poster={posterOption}
       suppressHydrationWarning
     >
       <body className="min-h-full">
         <script dangerouslySetInnerHTML={{ __html: LAYOUT_MODE_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: POSTER_OPTION_SCRIPT }} />
         <Providers>
-          <WebNav />
-          {/* Mobile mode: single centered phone column, hairline edges on
-              desktop. Web mode: pages set their own width (DESIGN.md §10).
-              ViewTransition: every navigation crossfades the page shell;
-              named posters morph above it (globals.css). */}
-          <ViewTransition default="page-cross">
-            <div className="relative mx-auto min-h-dvh max-w-[430px] sm:border-x sm:border-line web:max-w-none web:border-x-0">
-              {children}
-            </div>
-          </ViewTransition>
-          <LayoutToggle />
+          <PosterOptionProvider option={posterOption}>
+            <WebNav />
+            {/* Mobile mode: single centered phone column, hairline edges on
+                desktop. Web mode: pages set their own width (DESIGN.md §10).
+                ViewTransition: every navigation crossfades the page shell;
+                named posters morph above it (globals.css). */}
+            <ViewTransition default="page-cross">
+              <div className="relative mx-auto min-h-dvh max-w-[430px] sm:border-x sm:border-line web:max-w-none web:border-x-0">
+                {children}
+              </div>
+            </ViewTransition>
+            <LayoutToggle />
+          </PosterOptionProvider>
         </Providers>
         <PageCounter />
       </body>

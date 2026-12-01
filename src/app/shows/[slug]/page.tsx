@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { BackHeader } from "@/components/BackHeader";
 import { InterestedButton } from "@/components/InterestedButton";
 import { OfficialTicketsCard } from "@/components/OfficialTicketsCard";
-import { Poster } from "@/components/Poster";
+import { ShowPosterHeader } from "@/components/Poster";
 import { ProgramHead } from "@/components/ProgramHead";
 import { ShowPrograms } from "@/components/ShowPrograms";
 import { FollowShowCard } from "@/components/FollowShowCard";
@@ -120,39 +120,30 @@ export default async function ShowPage({
         </div>
         {/* The title block of a program page: poster, title, house. No
             backdrop card; the page itself is the paper. */}
-        <div className="mt-2 flex items-start gap-4 web:mt-6 web:gap-8">
-          <Poster
-            show={show}
-            className="w-[88px] shrink-0 rounded-[4px] web:w-[200px]"
-            name={`poster-${show.slug}`}
-            sizes="(min-width: 1024px) 200px, 88px"
-            priority
-          />
-          <div className="min-w-0">
-            <h1 className="text-display leading-[1.05] web:text-[48px]">
-              {show.title}
-            </h1>
-            <p className="mt-2 text-caption text-ink-soft web:text-body">
-              <Link
-                href="/district"
-                className="underline underline-offset-2 transition-opacity active:opacity-60"
-              >
-                {show.venue}
-              </Link>
-              {closed
-                ? ` · Closed ${closed}`
-                : final
-                  ? ` · Until ${final.label}`
-                  : ""}
-              {!closed && !officialTickets && show.faceValue > 0
-                ? ` · $${show.faceValue} at the box office`
+        <ShowPosterHeader show={show}>
+          <h1 className="text-display leading-[1.05] web:text-[48px]">
+            {show.title}
+          </h1>
+          <p className="mt-2 text-caption text-ink-soft web:text-body">
+            <Link
+              href="/district"
+              className="underline underline-offset-2 transition-opacity active:opacity-60"
+            >
+              {show.venue}
+            </Link>
+            {closed
+              ? ` · Closed ${closed}`
+              : final
+                ? ` · Until ${final.label}`
                 : ""}
-            </p>
-            <div className="mt-2">
-              <InterestedButton show={show} />
-            </div>
+            {!closed && !officialTickets && show.faceValue > 0
+              ? ` · $${show.faceValue} at the box office`
+              : ""}
+          </p>
+          <div className="mt-2">
+            <InterestedButton show={show} />
           </div>
-        </div>
+        </ShowPosterHeader>
       </div>
 
       {/* What people open this page for comes first: the ways in. Following

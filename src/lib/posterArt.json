@@ -1,0 +1,962 @@
+{
+  "the-outsiders": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#292a2c",
+      "spread": 23
+    },
+    "bottom": {
+      "color": "#121c1e",
+      "spread": 11
+    },
+    "left": {
+      "color": "#081a1e",
+      "spread": 0
+    },
+    "right": {
+      "color": "#2f2720",
+      "spread": 27
+    }
+  },
+  "heathers": {
+    "w": 1920,
+    "h": 1250,
+    "top": {
+      "color": "#000e30",
+      "spread": 8
+    },
+    "bottom": {
+      "color": "#00092a",
+      "spread": 0
+    },
+    "left": {
+      "color": "#00092a",
+      "spread": 1
+    },
+    "right": {
+      "color": "#00092a",
+      "spread": 0
+    }
+  },
+  "the-lost-boys": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#453e4c",
+      "spread": 53
+    },
+    "bottom": {
+      "color": "#0b145b",
+      "spread": 15
+    },
+    "left": {
+      "color": "#203e55",
+      "spread": 42
+    },
+    "right": {
+      "color": "#210402",
+      "spread": 20
+    }
+  },
+  "oh-mary": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#f4d636",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#f4d636",
+      "spread": 0
+    },
+    "left": {
+      "color": "#f4d636",
+      "spread": 0
+    },
+    "right": {
+      "color": "#f4d636",
+      "spread": 0
+    }
+  },
+  "the-book-of-mormon": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#010202",
+      "spread": 3
+    },
+    "bottom": {
+      "color": "#010101",
+      "spread": 2
+    },
+    "left": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "right": {
+      "color": "#000000",
+      "spread": 0
+    }
+  },
+  "chess": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#454545",
+      "spread": 62
+    },
+    "bottom": {
+      "color": "#060606",
+      "spread": 5
+    },
+    "left": {
+      "color": "#0b0b0b",
+      "spread": 3
+    },
+    "right": {
+      "color": "#080808",
+      "spread": 3
+    }
+  },
+  "two-strangers": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#0a1a39",
+      "spread": 15
+    },
+    "bottom": {
+      "color": "#222451",
+      "spread": 34
+    },
+    "left": {
+      "color": "#0a132c",
+      "spread": 8
+    },
+    "right": {
+      "color": "#504b6b",
+      "spread": 61
+    }
+  },
+  "maybe-happy-ending": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#446590",
+      "spread": 52
+    },
+    "bottom": {
+      "color": "#4d417c",
+      "spread": 60
+    },
+    "left": {
+      "color": "#05244a",
+      "spread": 25
+    },
+    "right": {
+      "color": "#0b5780",
+      "spread": 27
+    }
+  },
+  "death-of-a-salesman": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#ede7d2",
+      "spread": 6
+    },
+    "bottom": {
+      "color": "#f4eedf",
+      "spread": 13
+    },
+    "left": {
+      "color": "#eae5ce",
+      "spread": 6
+    },
+    "right": {
+      "color": "#c4bfb2",
+      "spread": 85
+    }
+  },
+  "the-great-gatsby": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#102316",
+      "spread": 15
+    },
+    "bottom": {
+      "color": "#176215",
+      "spread": 15
+    },
+    "left": {
+      "color": "#1f491b",
+      "spread": 38
+    },
+    "right": {
+      "color": "#20491b",
+      "spread": 38
+    }
+  },
+  "aladdin": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#562a75",
+      "spread": 38
+    },
+    "bottom": {
+      "color": "#1a0427",
+      "spread": 7
+    },
+    "left": {
+      "color": "#532970",
+      "spread": 53
+    },
+    "right": {
+      "color": "#491f66",
+      "spread": 38
+    }
+  },
+  "just-in-time": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#0314d2",
+      "spread": 3
+    },
+    "bottom": {
+      "color": "#0213ce",
+      "spread": 7
+    },
+    "left": {
+      "color": "#0110cb",
+      "spread": 0
+    },
+    "right": {
+      "color": "#020db7",
+      "spread": 8
+    }
+  },
+  "moulin-rouge": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "left": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "right": {
+      "color": "#000000",
+      "spread": 1
+    }
+  },
+  "the-lion-king": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#bb9c0a",
+      "spread": 68
+    },
+    "bottom": {
+      "color": "#ccaa0a",
+      "spread": 60
+    },
+    "left": {
+      "color": "#644e0a",
+      "spread": 74
+    },
+    "right": {
+      "color": "#f7bc08",
+      "spread": 6
+    }
+  },
+  "six": {
+    "w": 512,
+    "h": 512,
+    "top": {
+      "color": "#5b1282",
+      "spread": 20
+    },
+    "bottom": {
+      "color": "#68158f",
+      "spread": 13
+    },
+    "left": {
+      "color": "#4f1280",
+      "spread": 11
+    },
+    "right": {
+      "color": "#420d71",
+      "spread": 9
+    }
+  },
+  "wicked": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#010304",
+      "spread": 1
+    },
+    "bottom": {
+      "color": "#1c3c55",
+      "spread": 55
+    },
+    "left": {
+      "color": "#010810",
+      "spread": 6
+    },
+    "right": {
+      "color": "#01080e",
+      "spread": 6
+    }
+  },
+  "hadestown": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#1c1814",
+      "spread": 19
+    },
+    "bottom": {
+      "color": "#181512",
+      "spread": 21
+    },
+    "left": {
+      "color": "#151310",
+      "spread": 16
+    },
+    "right": {
+      "color": "#060505",
+      "spread": 15
+    }
+  },
+  "harry-potter-cursed-child": {
+    "w": 1400,
+    "h": 1050,
+    "top": {
+      "color": "#060411",
+      "spread": 7
+    },
+    "bottom": {
+      "color": "#373264",
+      "spread": 46
+    },
+    "left": {
+      "color": "#070208",
+      "spread": 6
+    },
+    "right": {
+      "color": "#070308",
+      "spread": 3
+    }
+  },
+  "cats-jellicle-ball": {
+    "w": 1400,
+    "h": 1050,
+    "top": {
+      "color": "#291375",
+      "spread": 41
+    },
+    "bottom": {
+      "color": "#1b0739",
+      "spread": 18
+    },
+    "left": {
+      "color": "#1a1198",
+      "spread": 48
+    },
+    "right": {
+      "color": "#14148f",
+      "spread": 51
+    }
+  },
+  "rocky-horror-show": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#c1c4bf",
+      "spread": 18
+    },
+    "bottom": {
+      "color": "#c9cdc8",
+      "spread": 19
+    },
+    "left": {
+      "color": "#dee4df",
+      "spread": 23
+    },
+    "right": {
+      "color": "#d4ddd6",
+      "spread": 19
+    }
+  },
+  "stranger-things-first-shadow": {
+    "w": 1400,
+    "h": 1050,
+    "top": {
+      "color": "#822f13",
+      "spread": 62
+    },
+    "bottom": {
+      "color": "#460101",
+      "spread": 7
+    },
+    "left": {
+      "color": "#730e04",
+      "spread": 34
+    },
+    "right": {
+      "color": "#2a0001",
+      "spread": 6
+    }
+  },
+  "mj-the-musical": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#f10700",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#f10700",
+      "spread": 0
+    },
+    "left": {
+      "color": "#f10700",
+      "spread": 0
+    },
+    "right": {
+      "color": "#f10700",
+      "spread": 0
+    }
+  },
+  "and-juliet": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#41230d",
+      "spread": 59
+    },
+    "bottom": {
+      "color": "#140304",
+      "spread": 30
+    },
+    "left": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "right": {
+      "color": "#000000",
+      "spread": 0
+    }
+  },
+  "schmigadoon": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#21aad2",
+      "spread": 25
+    },
+    "bottom": {
+      "color": "#4ea2ab",
+      "spread": 44
+    },
+    "left": {
+      "color": "#1d8fb5",
+      "spread": 31
+    },
+    "right": {
+      "color": "#38b6d7",
+      "spread": 39
+    }
+  },
+  "every-brilliant-thing": {
+    "w": 1400,
+    "h": 787,
+    "top": {
+      "color": "#535070",
+      "spread": 29
+    },
+    "bottom": {
+      "color": "#3d3c51",
+      "spread": 21
+    },
+    "left": {
+      "color": "#58596f",
+      "spread": 47
+    },
+    "right": {
+      "color": "#5e5061",
+      "spread": 42
+    }
+  },
+  "hamilton": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#d59721",
+      "spread": 16
+    },
+    "bottom": {
+      "color": "#874a10",
+      "spread": 17
+    },
+    "left": {
+      "color": "#ac6c16",
+      "spread": 27
+    },
+    "right": {
+      "color": "#ad6b16",
+      "spread": 24
+    }
+  },
+  "joe-turners-come-and-gone": {
+    "w": 1200,
+    "h": 626,
+    "top": {
+      "color": "#171310",
+      "spread": 15
+    },
+    "bottom": {
+      "color": "#93502c",
+      "spread": 65
+    },
+    "left": {
+      "color": "#1e1511",
+      "spread": 13
+    },
+    "right": {
+      "color": "#1e1714",
+      "spread": 8
+    }
+  },
+  "chicago": {
+    "w": 1200,
+    "h": 628,
+    "top": {
+      "color": "#0a0a0a",
+      "spread": 19
+    },
+    "bottom": {
+      "color": "#100f0f",
+      "spread": 23
+    },
+    "left": {
+      "color": "#0b0b0b",
+      "spread": 23
+    },
+    "right": {
+      "color": "#0d0d0d",
+      "spread": 23
+    }
+  },
+  "titanique": {
+    "w": 1200,
+    "h": 675,
+    "top": {
+      "color": "#78a8e3",
+      "spread": 5
+    },
+    "bottom": {
+      "color": "#f8e7cc",
+      "spread": 18
+    },
+    "left": {
+      "color": "#dcd4d3",
+      "spread": 34
+    },
+    "right": {
+      "color": "#dedfe7",
+      "spread": 34
+    }
+  },
+  "proof": {
+    "w": 1400,
+    "h": 1188,
+    "top": {
+      "color": "#5d5c60",
+      "spread": 49
+    },
+    "bottom": {
+      "color": "#140f0f",
+      "spread": 11
+    },
+    "left": {
+      "color": "#827e7a",
+      "spread": 66
+    },
+    "right": {
+      "color": "#342f35",
+      "spread": 34
+    }
+  },
+  "buena-vista-social-club": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#d26409",
+      "spread": 27
+    },
+    "bottom": {
+      "color": "#b05c14",
+      "spread": 53
+    },
+    "left": {
+      "color": "#bf4a18",
+      "spread": 44
+    },
+    "right": {
+      "color": "#ec7902",
+      "spread": 6
+    }
+  },
+  "little-shop-of-horrors": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#f6f3f3",
+      "spread": 13
+    },
+    "bottom": {
+      "color": "#eae6ea",
+      "spread": 23
+    },
+    "left": {
+      "color": "#ece6e7",
+      "spread": 31
+    },
+    "right": {
+      "color": "#e9d7db",
+      "spread": 50
+    }
+  },
+  "the-play-that-goes-wrong": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "left": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "right": {
+      "color": "#ffffff",
+      "spread": 0
+    }
+  },
+  "perfect-crime": {
+    "w": 1200,
+    "h": 675,
+    "top": {
+      "color": "#adaba9",
+      "spread": 76
+    },
+    "bottom": {
+      "color": "#1f1d1a",
+      "spread": 31
+    },
+    "left": {
+      "color": "#7c7c7c",
+      "spread": 64
+    },
+    "right": {
+      "color": "#141414",
+      "spread": 12
+    }
+  },
+  "spelling-bee": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#0d32a7",
+      "spread": 32
+    },
+    "bottom": {
+      "color": "#a6b5c6",
+      "spread": 55
+    },
+    "left": {
+      "color": "#3977dc",
+      "spread": 49
+    },
+    "right": {
+      "color": "#3b6fcf",
+      "spread": 55
+    }
+  },
+  "gazillion-bubble-show": {
+    "w": 1400,
+    "h": 933,
+    "top": {
+      "color": "#06080a",
+      "spread": 8
+    },
+    "bottom": {
+      "color": "#191e27",
+      "spread": 64
+    },
+    "left": {
+      "color": "#010101",
+      "spread": 0
+    },
+    "right": {
+      "color": "#536064",
+      "spread": 80
+    }
+  },
+  "drunk-shakespeare": {
+    "w": 1058,
+    "h": 1400,
+    "top": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#1d110a",
+      "spread": 21
+    },
+    "left": {
+      "color": "#3a2619",
+      "spread": 62
+    },
+    "right": {
+      "color": "#382925",
+      "spread": 61
+    }
+  },
+  "the-saviors": {
+    "w": 757,
+    "h": 1024,
+    "top": {
+      "color": "#2f1310",
+      "spread": 11
+    },
+    "bottom": {
+      "color": "#0f0e0c",
+      "spread": 12
+    },
+    "left": {
+      "color": "#341816",
+      "spread": 27
+    },
+    "right": {
+      "color": "#2e2929",
+      "spread": 25
+    }
+  },
+  "the-gin-game": {
+    "w": 940,
+    "h": 470,
+    "top": {
+      "color": "#fdfdfd",
+      "spread": 16
+    },
+    "bottom": {
+      "color": "#fefcfd",
+      "spread": 16
+    },
+    "left": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "right": {
+      "color": "#ffffff",
+      "spread": 0
+    }
+  },
+  "accomplice-the-show": {
+    "w": 1200,
+    "h": 800,
+    "top": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "left": {
+      "color": "#ffffff",
+      "spread": 0
+    },
+    "right": {
+      "color": "#ffffff",
+      "spread": 0
+    }
+  },
+  "shifters": {
+    "w": 1080,
+    "h": 1350,
+    "top": {
+      "color": "#a3535c",
+      "spread": 29
+    },
+    "bottom": {
+      "color": "#484142",
+      "spread": 37
+    },
+    "left": {
+      "color": "#7d6260",
+      "spread": 56
+    },
+    "right": {
+      "color": "#462e2e",
+      "spread": 34
+    }
+  },
+  "the-whoopi-monologues": {
+    "w": 285,
+    "h": 375,
+    "top": {
+      "color": "#f6aa21",
+      "spread": 14
+    },
+    "bottom": {
+      "color": "#a04814",
+      "spread": 36
+    },
+    "left": {
+      "color": "#cb662a",
+      "spread": 37
+    },
+    "right": {
+      "color": "#da6817",
+      "spread": 28
+    }
+  },
+  "broad-strokes": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#618969",
+      "spread": 60
+    },
+    "bottom": {
+      "color": "#51715b",
+      "spread": 71
+    },
+    "left": {
+      "color": "#436852",
+      "spread": 60
+    },
+    "right": {
+      "color": "#486957",
+      "spread": 65
+    }
+  },
+  "giulia-poison-queen": {
+    "w": 1400,
+    "h": 1050,
+    "top": {
+      "color": "#3b0406",
+      "spread": 8
+    },
+    "bottom": {
+      "color": "#453721",
+      "spread": 50
+    },
+    "left": {
+      "color": "#673721",
+      "spread": 63
+    },
+    "right": {
+      "color": "#412016",
+      "spread": 47
+    }
+  },
+  "a-walk-on-the-moon": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#111638",
+      "spread": 9
+    },
+    "bottom": {
+      "color": "#1d141c",
+      "spread": 22
+    },
+    "left": {
+      "color": "#332a43",
+      "spread": 28
+    },
+    "right": {
+      "color": "#4c3951",
+      "spread": 44
+    }
+  },
+  "the-winters-tale": {
+    "w": 1400,
+    "h": 1400,
+    "top": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "bottom": {
+      "color": "#000000",
+      "spread": 0
+    },
+    "left": {
+      "color": "#000000",
+      "spread": 6
+    },
+    "right": {
+      "color": "#010101",
+      "spread": 10
+    }
+  },
+  "the-potluck": {
+    "w": 704,
+    "h": 1400,
+    "top": {
+      "color": "#dfb068",
+      "spread": 3
+    },
+    "bottom": {
+      "color": "#dfb16c",
+      "spread": 3
+    },
+    "left": {
+      "color": "#dfb16f",
+      "spread": 4
+    },
+    "right": {
+      "color": "#deb26f",
+      "spread": 5
+    }
+  },
+  "disruption": {
+    "w": 1200,
+    "h": 630,
+    "top": {
+      "color": "#0b3428",
+      "spread": 18
+    },
+    "bottom": {
+      "color": "#0a2d23",
+      "spread": 21
+    },
+    "left": {
+      "color": "#122f22",
+      "spread": 49
+    },
+    "right": {
+      "color": "#155348",
+      "spread": 41
+    }
+  }
+}

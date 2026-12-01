@@ -12,9 +12,10 @@ import { FilterChip } from "@/components/FilterChip";
 import { ProgramHead } from "@/components/ProgramHead";
 import { OptionRow } from "@/components/OptionRow";
 import { Poster } from "@/components/Poster";
+import { usePosterOption } from "@/components/PosterOptionProvider";
 import { RushBanner } from "@/components/RushBanner";
 import { Sheet } from "@/components/Sheet";
-import { ShowCard } from "@/components/ShowCard";
+import { ShowCard, showGridClass } from "@/components/ShowCard";
 import { cheapestProgram } from "@/lib/programs";
 import { useApp } from "@/lib/store";
 import { allShows, runningShows, Show } from "@/lib/shows";
@@ -38,17 +39,21 @@ function PosterShelf({
   shows: Show[];
   claimName: (slug: string) => string | undefined;
 }) {
+  // A and D shelve landscape tiles (posters-2 comparison only).
+  const option = usePosterOption();
+  const width = option === "a" || option === "d" ? "w-[168px]" : "w-[104px]";
   return (
     <div className="-mx-4 mt-3 flex gap-2.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
       {shows.map((show, i) => (
         <Link
           key={show.slug}
           href={`/shows/${show.slug}`}
-          className="card-enter w-[104px] shrink-0 transition-transform duration-150 active:scale-[0.96]"
+          className={`card-enter ${width} shrink-0 transition-transform duration-150 active:scale-[0.96]`}
           style={{ "--stagger": `${Math.min(i * 30, 240)}ms` } as React.CSSProperties}
         >
           <Poster
             show={show}
+            variant="shelf"
             className="w-full rounded-[4px]"
             name={claimName(show.slug)}
             sizes="104px"
@@ -77,6 +82,7 @@ function SectionHead({ title, detail }: { title: string; detail?: string }) {
 export default function DiscoverPage() {
   const { savedShows, attended, follows } = useApp();
   const tkts = useTkts();
+  const gridClass = showGridClass(usePosterOption());
 
   const [query, setQuery] = useState("");
   const [circuit, setCircuit] = useState<CircuitFilter>("Broadway");
@@ -208,7 +214,7 @@ export default function DiscoverPage() {
 
       {searching ? (
         searchResults.length > 0 ? (
-          <div className="mt-5 grid grid-cols-2 items-start gap-3 web:md:grid-cols-3 web:lg:grid-cols-4">
+          <div className={`mt-5 ${gridClass}`}>
             {searchResults.map((show) => (
               <ShowCard
                 key={show.slug}
@@ -298,7 +304,7 @@ export default function DiscoverPage() {
               />
             </div>
           ) : (
-            <div className="mt-4 grid grid-cols-2 items-start gap-3 web:md:grid-cols-3 web:lg:grid-cols-4">
+            <div className={`mt-4 ${gridClass}`}>
               <AnimatePresence mode="popLayout">
                 {filtered.map((show, i) => (
                   <motion.div
