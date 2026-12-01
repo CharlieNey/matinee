@@ -195,7 +195,7 @@ export function ActivityTab() {
           {i < sorted.length - 1 && (
             <span className="absolute left-[4px] top-4 bottom-[-8px] w-[1.5px] bg-line" />
           )}
-          <span className="absolute left-0 top-1.5 size-2.5 rounded-full bg-espresso-raised" />
+          <span className="absolute left-0 top-1.5 size-2.5 rounded-full bg-velvet-raised" />
           <h2 className="text-heading">
             {performanceDate(entry.performanceDate).toLocaleDateString("en-US", {
               month: "short",

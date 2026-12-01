@@ -257,7 +257,7 @@ export function TktsShowRow({ slug }: { slug: string }) {
         data-platform="tkts"
         className="mt-3 flex items-center gap-3 rounded-card bg-paper p-3.5 transition-transform duration-150 active:scale-[0.985]"
       >
-        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-inset text-vermilion">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-inset text-crimson">
           <Ticket className="size-5" strokeWidth={1.9} aria-hidden="true" />
         </span>
         <span className="min-w-0 flex-1">

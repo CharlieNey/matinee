@@ -68,8 +68,8 @@ function broadwayX(y: number): number {
 }
 
 const TICKETER_COLORS: Record<Ticketer, string> = {
-  telecharge: "var(--color-espresso)",
-  "broadway-direct": "var(--color-vermilion)",
+  telecharge: "var(--color-velvet)",
+  "broadway-direct": "var(--color-crimson)",
   atg: "var(--color-gold)",
   own: "var(--color-sage-ink)",
 };
@@ -430,7 +430,7 @@ export function DistrictMap() {
                 width={w}
                 height={5}
                 rx={1.5}
-                fill="var(--color-vermilion)"
+                fill="var(--color-crimson)"
               />
             ))}
           </g>
@@ -463,7 +463,7 @@ export function DistrictMap() {
         </span>
         <span
           aria-hidden
-          className={`${MAP_LABEL} font-bold text-vermilion`}
+          className={`${MAP_LABEL} font-bold text-crimson`}
           style={{
             left: pct(TKTS_X + 24, VIEW_W),
             top: `calc(${pct(TKTS_Y, VIEW_H)} - 12px)`,
@@ -622,7 +622,7 @@ export function DistrictMap() {
 
                 <Link
                   href={`/shows/${selectedEntry.show.slug}`}
-                  className="mt-5 flex h-14 w-full items-center justify-center rounded-full bg-vermilion text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-vermilion-pressed"
+                  className="mt-5 flex h-14 w-full items-center justify-center rounded-full bg-crimson text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-crimson-pressed"
                 >
                   View show page
                 </Link>

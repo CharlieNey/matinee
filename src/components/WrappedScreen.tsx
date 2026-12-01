@@ -192,7 +192,7 @@ export function WrappedScreen() {
         className="relative mt-4 overflow-hidden rounded-card p-6 text-white"
         style={{
           background:
-            "linear-gradient(180deg, var(--color-espresso-glow) 0%, var(--color-espresso) 70%)",
+            "linear-gradient(180deg, var(--color-velvet-glow) 0%, var(--color-velvet) 70%)",
         }}
       >
         {/* House-curtain backdrop: a slow velvet swirl (fixed velvet hexes —

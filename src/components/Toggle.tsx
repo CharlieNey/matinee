@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { motion } from "motion/react";
 
-/** iOS-style switch. On = espresso track — never vermilion (DESIGN.md §5). */
+/** iOS-style switch. On = velvet track — never crimson (DESIGN.md §5). */
 export function Toggle({
   defaultOn = false,
   on: controlledOn,
@@ -32,7 +32,7 @@ export function Toggle({
       aria-label={label}
       onClick={handleClick}
       className={`relative h-8 w-[52px] shrink-0 rounded-full border transition-colors duration-150 after:absolute after:-inset-2 after:content-[''] ${
-        on ? "border-espresso bg-espresso" : "border-ink-faint/50 bg-toggle-off"
+        on ? "border-velvet bg-velvet" : "border-ink-faint/50 bg-toggle-off"
       }`}
     >
       <motion.span

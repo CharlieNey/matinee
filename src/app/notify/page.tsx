@@ -175,7 +175,7 @@ export default function FollowingPage() {
       <button
         type="button"
         onClick={() => setAddOpen(true)}
-        className="mt-7 flex h-14 w-full items-center justify-center gap-2.5 rounded-md bg-vermilion text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-vermilion-pressed"
+        className="mt-7 flex h-14 w-full items-center justify-center gap-2.5 rounded-md bg-crimson text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-crimson-pressed"
       >
         <Plus className="size-6" strokeWidth={2.2} />
         Follow a show

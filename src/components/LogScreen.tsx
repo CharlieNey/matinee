@@ -98,7 +98,7 @@ export function LogScreen({
         <button
           type="button"
           onClick={() => router.replace("/profile")}
-          className="mt-6 h-12 rounded-full bg-vermilion px-6 text-body font-semibold text-white"
+          className="mt-6 h-12 rounded-full bg-crimson px-6 text-body font-semibold text-white"
         >
           Back to profile
         </button>
@@ -232,7 +232,7 @@ function LogEditor({
         <button
           type="button"
           onClick={publish}
-          className="-mr-1 px-1 text-heading text-vermilion transition-opacity active:opacity-60"
+          className="-mr-1 px-1 text-heading text-crimson transition-opacity active:opacity-60"
         >
           Save
         </button>
@@ -279,7 +279,7 @@ function LogEditor({
           </span>
         </label>
         {dateError && (
-          <p id="performance-date-error" role="alert" className="py-3 text-caption text-vermilion">
+          <p id="performance-date-error" role="alert" className="py-3 text-caption text-crimson">
             {dateError}
           </p>
         )}
@@ -352,7 +352,7 @@ function LogEditor({
                   aria-pressed={selected}
                   className={`h-9 rounded-lg border px-3 text-body transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] ${
                     selected
-                      ? "border-espresso bg-espresso text-white"
+                      ? "border-velvet bg-velvet text-white"
                       : "border-line text-ink-faint"
                   }`}
                 >
@@ -403,7 +403,7 @@ function LogEditor({
                   type="button"
                   aria-label="Remove photo"
                   onClick={() => setPhoto(null)}
-                  className="absolute right-1.5 top-1.5 rounded-full bg-espresso/60 p-1 text-white transition-transform active:scale-90"
+                  className="absolute right-1.5 top-1.5 rounded-full bg-velvet/60 p-1 text-white transition-transform active:scale-90"
                 >
                   <X className="size-4" strokeWidth={2.4} />
                 </button>

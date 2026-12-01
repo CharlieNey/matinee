@@ -27,7 +27,7 @@ export function ShowPicker({
 
   return (
     <div>
-      <div className="flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-espresso/15">
+      <div className="flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-velvet/15">
         <Search className="size-5 shrink-0 text-ink-soft" strokeWidth={1.9} />
         <input
           type="search"
@@ -66,7 +66,7 @@ export function ShowPicker({
                 <span
                   className={`block overflow-hidden rounded-thumb ${
                     active
-                      ? "ring-[2.5px] ring-vermilion ring-offset-2 ring-offset-cream"
+                      ? "ring-[2.5px] ring-crimson ring-offset-2 ring-offset-cream"
                       : ""
                   }`}
                 >

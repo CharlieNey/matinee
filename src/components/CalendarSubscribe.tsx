@@ -50,7 +50,7 @@ export function CalendarSubscribe({ slugs }: { slugs: readonly string[] }) {
       <div className="mt-4 flex flex-wrap items-center gap-2.5">
         <a
           href={webcal}
-          className="flex h-11 items-center rounded-md bg-espresso px-4 text-caption font-semibold text-white transition-opacity duration-150 active:opacity-70"
+          className="flex h-11 items-center rounded-md bg-velvet px-4 text-caption font-semibold text-white transition-opacity duration-150 active:opacity-70"
         >
           Subscribe in your calendar
         </a>

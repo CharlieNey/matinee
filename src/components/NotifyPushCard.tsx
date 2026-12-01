@@ -119,7 +119,7 @@ export function NotifyPushCard() {
             type="button"
             onClick={() => void push.enable()}
             disabled={push.busy}
-            className="mt-3 h-10 rounded-md bg-espresso px-4 text-caption font-semibold text-white transition-transform active:scale-[0.97]"
+            className="mt-3 h-10 rounded-md bg-velvet px-4 text-caption font-semibold text-white transition-transform active:scale-[0.97]"
           >
             Try again
           </button>

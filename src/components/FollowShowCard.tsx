@@ -128,7 +128,7 @@ export function FollowShowCard({ show }: { show: Show }) {
         onClick={() => void onFollow()}
         disabled={push.busy}
         className={`h-10 shrink-0 rounded-md px-4 text-caption font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.96] disabled:opacity-60 ${
-          following && enabled ? "bg-inset text-ink" : "bg-espresso text-white"
+          following && enabled ? "bg-inset text-ink" : "bg-velvet text-white"
         }`}
       >
         {following ? (enabled ? "Following" : "Resume") : "Follow"}

@@ -70,7 +70,7 @@ export default function SharedProfilePage() {
         className="px-4 pb-8 pt-8 text-white web:mt-8 web:rounded-card"
         style={{
           background:
-            "linear-gradient(180deg, var(--color-espresso-glow) 0%, var(--color-espresso) 55%)",
+            "linear-gradient(180deg, var(--color-velvet-glow) 0%, var(--color-velvet) 55%)",
         }}
       >
         <p className="text-caption font-semibold uppercase tracking-wide text-white/50">

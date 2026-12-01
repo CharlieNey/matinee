@@ -6,7 +6,7 @@ import { ImageResponse } from "next/og";
  * The social card (og:image / twitter:image), generated at build time.
  * Deliberately typographic — no poster art, so nothing copyrighted ships in
  * link previews — and drawn from the DESIGN.md language: program-paper cream,
- * espresso ink, one vermilion accent, a gilt hairline inside the frame, House
+ * velvet ink, one crimson accent, a gilt hairline inside the frame, House
  * Velvet (Bodoni) for the wordmark. The TTFs in assets/ are vendored copies
  * of the app's two OFL-licensed faces, since next/og can't reach next/font's.
  */
@@ -18,8 +18,8 @@ export const contentType = "image/png";
 
 const CREAM = "#f5efe3";
 const INK_SOFT = "#8c7a7e";
-const ESPRESSO = "#3a0d19";
-const VERMILION = "#a61e33";
+const VELVET = "#3a0d19";
+const CRIMSON = "#a61e33";
 const GOLD = "#c9a227";
 
 export default async function Image() {
@@ -45,7 +45,7 @@ export default async function Image() {
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            border: `2px solid ${ESPRESSO}`,
+            border: `2px solid ${VELVET}`,
             borderRadius: 4,
             padding: 20,
           }}
@@ -80,7 +80,7 @@ export default async function Image() {
                   fontSize: 168,
                   fontWeight: 700,
                   lineHeight: 1,
-                  color: ESPRESSO,
+                  color: VELVET,
                 }}
               >
                 Matinee
@@ -115,7 +115,7 @@ export default async function Image() {
               <div style={{ display: "flex", color: INK_SOFT }}>
                 Rush · Lottery · TKTS · Trip mode
               </div>
-              <div style={{ display: "flex", color: VERMILION }}>
+              <div style={{ display: "flex", color: CRIMSON }}>
                 matinee.nyc
               </div>
             </div>
