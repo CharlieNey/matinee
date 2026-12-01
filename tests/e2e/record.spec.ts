@@ -27,9 +27,9 @@ test("Record: your own odds per show, from this device's taps", async ({ page })
     [WICKED, HAMILTON],
   );
   await page.goto("/profile");
-  await page.getByRole("tab", { name: "Record" }).click();
 
-  const byShow = page.locator("section", { hasText: "By show" });
+  // The lottery record is a section of the profile page, not a tab.
+  const byShow = page.getByRole("region", { name: "By show" });
   await expect(byShow).toContainText("Nothing is sent anywhere.");
   const wicked = byShow.getByRole("link", { name: /^Wicked/ });
   await expect(wicked).toContainText("1 win in 3 entries");

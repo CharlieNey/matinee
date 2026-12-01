@@ -74,7 +74,7 @@ type AppState = {
   persistenceError: boolean;
 
   /* Seen — diary + directly-marked shows, deduped, minus anything
-     removed on the Collection page */
+     removed on the profile page */
   attended: Show[];
   addAttended: (slug: string) => void;
   removeAttended: (slug: string) => void;
@@ -101,7 +101,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [profile, setProfile] = useState<ProfileInfo>(emptyProfile);
   const [diary, setDiary] = useState<DiaryEntry[]>([]);
   const [ranking, setRankingState] = useState<string[]>([]);
-  // Shows added to / removed from Attended via the Collection page, kept apart
+  // Shows added to / removed from Seen on the profile page, kept apart
   // from the diary so the rich log flow stays the source of truth for entries.
   const [attendedExtra, setAttendedExtra] = useState<Set<string>>(
     () => new Set(),

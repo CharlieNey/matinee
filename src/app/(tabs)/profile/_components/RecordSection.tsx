@@ -24,7 +24,7 @@ import { useNow } from "@/lib/useNow";
  *  entries, wins and streak. No "saved vs face": the face values have no
  *  per-show source (QA 2026-12-01). Numbers stay quiet ink on paper;
  *  never a colored chip (DESIGN.md §6). */
-export function RecordTab() {
+export function RecordSection() {
   const now = useNow();
   const [log, setLog] = useState<LotteryEntry[]>([]);
 
@@ -36,7 +36,7 @@ export function RecordTab() {
 
   if (log.length === 0) {
     return (
-      <div className="pt-10">
+      <div className="pt-6">
         <EmptyState
           text="Lotteries you tap “I entered” on are counted here."
           actionLabel="See today's windows"
@@ -57,24 +57,27 @@ export function RecordTab() {
   const byShow = now ? recordByShow(log, now) : [];
 
   return (
-    <div className="flex flex-col gap-7 pb-8 pt-6">
+    <div className="flex flex-col gap-8 pt-5">
       {now && <EntryHeatmap log={log} now={now} />}
 
       {byShow.length > 0 && (
         <section aria-labelledby="record-by-show">
-          <p id="record-by-show" className="eyebrow">
+          <h3
+            id="record-by-show"
+            className="font-heading text-[20px] font-bold leading-tight"
+          >
             By show
-          </p>
+          </h3>
           <p className="mt-1 text-caption text-ink-soft">
             Your own odds, from your &ldquo;I entered&rdquo; and &ldquo;I
             won&rdquo; taps on this device. Nothing is sent anywhere.
           </p>
-          <div className="mt-2.5 rounded-card bg-paper px-4">
+          <div className="mt-2">
             {byShow.map((record) => (
               <Link
                 key={record.slug}
                 href={`/shows/${record.slug}`}
-                className="block border-t border-line py-3 first:border-t-0 transition-opacity active:opacity-60"
+                className="block border-b border-line py-3 transition-opacity active:opacity-60"
               >
                 <span className="block truncate text-body font-semibold">
                   {record.title}
@@ -89,9 +92,17 @@ export function RecordTab() {
       )}
 
       {recentWins.length > 0 && (
-        <section>
-          <p className="eyebrow">Wins · {wins.length}</p>
-          <div className="mt-2.5 flex flex-col gap-2.5">
+        <section aria-labelledby="record-wins">
+          <h3
+            id="record-wins"
+            className="flex items-baseline justify-between gap-3 font-heading text-[20px] font-bold leading-tight"
+          >
+            Wins
+            <span className="font-sans text-caption font-normal text-ink-soft">
+              {wins.length}
+            </span>
+          </h3>
+          <div className="mt-2">
             {recentWins.map((entry) => {
               const program = programByKey.get(entry.key);
               const show = program ? getShow(program.showSlug) : undefined;
@@ -100,9 +111,13 @@ export function RecordTab() {
                 <Link
                   key={`${entry.key}-${entry.day}`}
                   href={`/shows/${show.slug}`}
-                  className="flex items-center gap-3.5 rounded-card bg-paper p-3.5 transition-transform duration-150 active:scale-[0.99]"
+                  className="flex items-center gap-3.5 border-b border-line py-3 transition-opacity active:opacity-60"
                 >
-                  <Poster show={show} className="w-14 rounded-thumb" />
+                  <Poster
+                    show={show}
+                    shape="wide"
+                    className="w-[88px] shrink-0 rounded-[3px]"
+                  />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-body font-semibold">
                       {show.title}

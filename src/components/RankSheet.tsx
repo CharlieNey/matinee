@@ -49,7 +49,7 @@ function AddRow({ show, onAdd }: { show: Show; onAdd: () => void }) {
     <button
       type="button"
       onClick={onAdd}
-      aria-label={`Add ${show.title} to your ranking`}
+      aria-label={`Add ${show.title} to your favourites`}
       className="flex items-center gap-3 rounded-card bg-paper p-3 text-left transition-transform duration-150 active:scale-[0.99]"
     >
       <Poster show={show} className="w-11 shrink-0 rounded-thumb" />
@@ -104,7 +104,7 @@ function RankRow({
       <button
         type="button"
         onClick={onRemove}
-        aria-label={`Remove ${show.title} from your ranking`}
+        aria-label={`Remove ${show.title} from your favourites`}
         className="-m-2 p-2 text-ink-soft transition-transform duration-150 active:scale-90"
       >
         <X className="size-5" strokeWidth={2} />
@@ -229,7 +229,7 @@ export function RankSheet({
 
   // ---- List / add view ----------------------------------------------------
   return (
-    <Sheet open={open} onClose={handleClose} title="Your ranking">
+    <Sheet open={open} onClose={handleClose} title="Favourites">
       <p className="mt-1 text-body text-ink-soft">
         Search a show you&apos;ve seen to add it — a few quick &ldquo;which did
         you like more?&rdquo; matchups slot it into place.

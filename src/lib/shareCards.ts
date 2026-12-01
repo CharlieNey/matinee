@@ -200,8 +200,9 @@ function cardBase(ctx: CanvasRenderingContext2D) {
   ctx.fill();
 }
 
-/* Ticket silhouette (DESIGN.md §13) at share-image scale — the in-app
-   `.ticket-tear` geometry ×~2.8 for the 1080px canvas. Exactly two states:
+/* Ticket silhouette (DESIGN.md §13), drawn only in share images: 12px edge
+   notches and a punch-hole perforation, ×~2.8 for the 1080px canvas.
+   Exactly two states:
    torn (notches + punch-hole perforation) = attended, the diary stub;
    untorn (side notches only) = a ticket in hand, the lottery win. */
 const TEAR_Y = 1128;
