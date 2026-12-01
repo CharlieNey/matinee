@@ -9,18 +9,20 @@ import {
   Eye,
   EyeOff,
   Plus,
-  Star,
-  ThumbsUp,
   X,
 } from "lucide-react";
 import { Poster } from "@/components/Poster";
 import { useToast } from "@/components/Toast";
 import { useApp } from "@/lib/store";
 import { Show } from "@/lib/shows";
-import { MAX_DIARY_TAGS, TEXT_LIMITS } from "@/lib/persistence";
+import {
+  MAX_DIARY_TAGS,
+  SENTIMENT_LABELS,
+  type Sentiment,
+  TEXT_LIMITS,
+} from "@/lib/persistence";
 import { localDay, performanceDateError } from "@/lib/performanceDate";
 
-type Sentiment = "recommend" | "mixed" | "disliked";
 
 const PRESET_TAGS = ["First Preview", "Preview", "Opening Night"];
 
@@ -60,72 +62,7 @@ function downscalePhoto(file: File): Promise<string | null> {
   });
 }
 
-/* Sentiment glyphs — gold thumbs-up with star; gray faces for the rest */
-function RecommendGlyph({ active }: { active: boolean }) {
-  return (
-    <span
-      className={`relative flex size-14 items-center justify-center transition-opacity duration-150 ${
-        active ? "" : "opacity-45 grayscale"
-      }`}
-    >
-      <ThumbsUp className="size-9 text-gold" fill="currentColor" strokeWidth={0} />
-      <Star
-        className="absolute right-1 top-0.5 size-4 text-gold"
-        fill="currentColor"
-        strokeWidth={0}
-      />
-    </span>
-  );
-}
-
-function FaceGlyph({
-  kind,
-  active,
-}: {
-  kind: "mixed" | "disliked";
-  active: boolean;
-}) {
-  return (
-    <span
-      className={`flex size-14 items-center justify-center transition-opacity duration-150 ${
-        active ? "" : "opacity-70"
-      }`}
-    >
-      <svg viewBox="0 0 48 48" className="size-12" aria-hidden>
-        <circle cx="24" cy="24" r="20" fill={active ? "#cfc9c4" : "#dedad6"} />
-        {kind === "mixed" ? (
-          <g
-            stroke="#6f6862"
-            strokeWidth="3"
-            strokeLinecap="round"
-            fill="none"
-          >
-            <path d="M15 21h6" />
-            <path d="M28 19.5h6" />
-            <path d="M18.5 30.5 29 28.5" />
-          </g>
-        ) : (
-          <g
-            stroke="#6f6862"
-            strokeWidth="3"
-            strokeLinecap="round"
-            fill="none"
-          >
-            <path d="M14.5 17.5 20 23M20 17.5 14.5 23" />
-            <path d="M28 17.5 33.5 23M33.5 17.5 28 23" />
-            <path d="M17 32.5c2.2-3 4.6-4.5 7-4.5s4.8 1.5 7 4.5" />
-          </g>
-        )}
-      </svg>
-    </span>
-  );
-}
-
-const SENTIMENTS: { key: Sentiment; label: string }[] = [
-  { key: "recommend", label: "Recommend it" },
-  { key: "mixed", label: "Mixed feelings" },
-  { key: "disliked", label: "Didn't like it" },
-];
+const SENTIMENTS: Sentiment[] = ["recommend", "mixed", "disliked"];
 
 export function LogScreen({
   show,
@@ -363,12 +300,16 @@ function LogEditor({
         </label>
       </section>
 
-      <h2 className="mt-8 text-title">Share your thoughts</h2>
+      <h2 className="mt-8 text-title">What you thought</h2>
 
       <section className={`${fieldCard} mt-4`}>
-        {/* Sentiment */}
-        <div className="grid grid-cols-3 border-b border-line px-2 py-5">
-          {SENTIMENTS.map(({ key, label }) => {
+        {/* Sentiment: three words, the chosen one in ink and underlined. */}
+        <div
+          role="group"
+          aria-label="How was it?"
+          className="flex justify-around border-b border-line px-2 py-4"
+        >
+          {SENTIMENTS.map((key) => {
             const active = sentiment === key;
             return (
               <button
@@ -376,20 +317,13 @@ function LogEditor({
                 type="button"
                 onClick={() => setSentiment(key)}
                 aria-pressed={active}
-                className="flex flex-col items-center gap-1.5 transition-transform duration-150 active:scale-[0.96]"
+                className={`min-h-11 whitespace-nowrap px-2 text-body underline-offset-[6px] transition-[color,transform] duration-150 active:scale-[0.96] ${
+                  active
+                    ? "font-semibold text-ink underline decoration-2"
+                    : "text-ink-soft"
+                }`}
               >
-                {key === "recommend" ? (
-                  <RecommendGlyph active={active} />
-                ) : (
-                  <FaceGlyph kind={key} active={active} />
-                )}
-                <span
-                  className={`whitespace-nowrap text-[15px] leading-tight ${
-                    active ? "font-semibold text-ink" : "text-ink-soft"
-                  }`}
-                >
-                  {label}
-                </span>
+                {SENTIMENT_LABELS[key]}
               </button>
             );
           })}

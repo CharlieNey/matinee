@@ -18,6 +18,16 @@ export const TEXT_LIMITS = {
 } as const;
 export const MAX_DIARY_TAGS = 12;
 
+/** How a show landed, as stored; the words are SENTIMENT_LABELS. */
+export type Sentiment = "recommend" | "mixed" | "disliked";
+
+/** What the diary says for each sentiment, everywhere it appears. */
+export const SENTIMENT_LABELS: Record<Sentiment, string> = {
+  recommend: "Loved it",
+  mixed: "It was fine",
+  disliked: "Not for me",
+};
+
 export type PersistedProfile = {
   name: string;
   handle: string;
@@ -30,7 +40,7 @@ export type PersistedDiaryEntry = {
   loggedAt: string;
   performanceDate: string;
   seat: string;
-  sentiment: "recommend" | "mixed" | "disliked";
+  sentiment: Sentiment;
   thoughts: string | null;
   tags: string[];
   visibility: "public" | "private";

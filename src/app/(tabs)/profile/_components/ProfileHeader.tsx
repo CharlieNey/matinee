@@ -230,7 +230,7 @@ export function ProfileHeader({
         onClick={onEdit}
         className="mt-4 block max-w-full text-left text-body text-white/60 [overflow-wrap:anywhere] transition-opacity active:opacity-70"
       >
-        {profile.bio ?? "Add a few words about yourself"}
+        {profile.bio ?? "What do you like to see?"}
       </button>
 
       {/* "Following" only when the stats line has no "N following" link to

@@ -190,7 +190,7 @@ export default function ProfilePage() {
           value={draftBio}
           maxLength={TEXT_LIMITS.bio}
           onChange={(e) => setDraftBio(e.target.value)}
-          placeholder="Add a few words about yourself"
+          placeholder="What do you like to see?"
           rows={3}
           className="w-full resize-none rounded-2xl bg-paper px-4 py-3 text-body text-ink outline-none transition-shadow placeholder:text-ink-faint focus:ring-2 focus:ring-espresso/15"
         />

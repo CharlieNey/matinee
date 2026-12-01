@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ThumbsUp } from "lucide-react";
 import { Poster } from "@/components/Poster";
+import { SENTIMENT_LABELS } from "@/lib/persistence";
 import { decodeSharedProfile, SharedProfile } from "@/lib/shareProfile";
 import { getShow } from "@/lib/shows";
 
@@ -118,13 +118,8 @@ export default function SharedProfilePage() {
                     </p>
                   </div>
                   {entry.sentiment === "recommend" && (
-                    <span className="flex shrink-0 items-center gap-1.5 text-caption font-semibold text-gold">
-                      <ThumbsUp
-                        className="size-4"
-                        strokeWidth={2}
-                        fill="currentColor"
-                      />
-                      Recommends
+                    <span className="shrink-0 text-caption font-semibold text-gold-ink">
+                      {SENTIMENT_LABELS.recommend}
                     </span>
                   )}
                 </div>
