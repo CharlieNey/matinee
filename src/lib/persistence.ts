@@ -5,7 +5,6 @@
  */
 
 export const STORAGE_KEY = "matinee-state-v1";
-export const LEGACY_STORAGE_KEY = "theatr-state-v1";
 export const PERSISTENCE_VERSION = 2 as const;
 export const BACKUP_FORMAT = "matinee-diary" as const;
 export const TEXT_LIMITS = {
@@ -223,12 +222,10 @@ export function createPersistedStateStorage(
 ) {
   let readSucceeded = false;
   const backedUp = new Map<string, string>();
-  const storedValue = () => {
-    const current = storage.getItem(STORAGE_KEY);
-    return current !== null
-      ? { key: STORAGE_KEY, raw: current }
-      : { key: LEGACY_STORAGE_KEY, raw: storage.getItem(LEGACY_STORAGE_KEY) };
-  };
+  const storedValue = () => ({
+    key: STORAGE_KEY,
+    raw: storage.getItem(STORAGE_KEY),
+  });
 
   return {
     read(): ParsedPersistedState | null {

@@ -316,8 +316,6 @@ To confirm a row:
   - **Undo:** `gh workflow enable <file>`.
 - **The domain:** matinee.nyc's auto-renew is off (expires 2027-07-17).
   Turning it on is a Vercel billing setting only Charlie can change.
-- **In 2027: remove the `theatr-*` storage fallbacks.** They only help
-  visitors from before July 17 who never came back.
 
 ## Whole-branch rollback
 
