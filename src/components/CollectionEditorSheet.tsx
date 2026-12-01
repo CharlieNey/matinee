@@ -7,7 +7,7 @@ import { Show } from "@/lib/shows";
 import { Poster } from "./Poster";
 import { Sheet } from "./Sheet";
 
-/** Search-and-add editor for a Collection list (Attended / Interested). With an
+/** Search-and-add editor for a Collection list (Seen / Want to see). With an
  *  empty query it shows the current members as a poster wall, each with a
  *  remove X; typing switches to add-rows drawn from `candidates` (the catalog
  *  minus what's already in the list). Writes straight through onAdd/onRemove —

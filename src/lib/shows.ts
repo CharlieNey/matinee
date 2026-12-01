@@ -15,14 +15,6 @@ export type Show = {
    * but they leave the browse grid and carry no programs.
    */
   closedOn?: string;
-  /**
-   * A typical full price, from the July 2026 seed data. NOT SHOWN to
-   * visitors since 2026-12-01: no row has a per-show source or check date
-   * (the fall 2026 batch below names TDF, but no page or date per show).
-   * Kept only so data branches merge cleanly; show it again only with a
-   * source per show.
-   */
-  faceValue: number;
   poster: {
     bg: string;
     fg: string;
@@ -42,7 +34,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Bernard B. Jacobs Theatre',
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #6e6a62 0%, #55524b 45%, #3e3b35 100%)",
       fg: "#d9b13b",
@@ -58,7 +49,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: 'New World Stages',
     closedOn: "2026-10-11",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(165deg, #22315c 0%, #131b3a 70%, #0c1229 100%)",
       fg: "#e63a2e",
@@ -73,7 +63,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Palace Theatre',
-    faceValue: 99,
     poster: {
       bg: "radial-gradient(120% 100% at 50% 20%, #4a1104 0%, #230703 55%, #0e0302 100%)",
       fg: "#ff8232",
@@ -88,7 +77,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: 'Lyceum Theatre',
-    faceValue: 99,
     poster: {
       bg: "#f3c50f",
       fg: "#191512",
@@ -104,7 +92,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Eugene O\'Neill Theatre',
-    faceValue: 119,
     poster: {
       bg: "linear-gradient(180deg, #f7f5f0 0%, #e8e4da 100%)",
       fg: "#17130f",
@@ -119,7 +106,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'John Golden Theatre',
-    faceValue: 94,
     poster: {
       bg: "#f0c419",
       fg: "#17130f",
@@ -135,7 +121,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: 'Imperial Theatre',
     closedOn: "2026-06-21",
-    faceValue: 129,
     poster: {
       bg: "linear-gradient(180deg, #1a1a1f 0%, #0b0b0e 100%)",
       fg: "#e754c4",
@@ -153,7 +138,6 @@ const SHOWS: Show[] = [
     // Broadway run ended 2026-11-29 (checked 2026-12-01: the show's site now
     // lists only an Off-Broadway run at New World Stages from 2027-03-22).
     closedOn: "2026-11-29",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #ffffff 0%, #eef1f7 100%)",
       fg: "#27356e",
@@ -168,7 +152,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Belasco Theatre',
-    faceValue: 119,
     poster: {
       bg: "linear-gradient(180deg, #452a78 0%, #241448 60%, #150c2e 100%)",
       fg: "#ffd9a0",
@@ -184,7 +167,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: 'Vivian Beaumont Theater',
     closedOn: "2026-08-16",
-    faceValue: 109,
     poster: {
       bg: "#c8102e",
       fg: "#ffffff",
@@ -200,7 +182,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: 'Winter Garden Theatre',
     closedOn: "2026-08-09",
-    faceValue: 139,
     poster: {
       bg: "#efe9dc",
       fg: "#b3261e",
@@ -215,7 +196,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Broadway Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(160deg, #063f46 0%, #06282e 100%)",
       fg: "#e8c66b",
@@ -230,7 +210,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "New Amsterdam Theatre",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #132d6b 0%, #09173e 100%)",
       fg: "#f4c34e",
@@ -245,7 +224,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Circle in the Square Theatre",
-    faceValue: 109,
     poster: {
       bg: "linear-gradient(160deg, #701d26 0%, #321016 100%)",
       fg: "#f7e7bd",
@@ -261,7 +239,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Al Hirschfeld Theatre",
     closedOn: "2026-08-30",
-    faceValue: 99,
     poster: {
       bg: "radial-gradient(circle at 50% 30%, #9d1923 0%, #2c0508 72%)",
       fg: "#f4d0a0",
@@ -276,7 +253,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Minskoff Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(180deg, #e7831c 0%, #9f310c 100%)",
       fg: "#19120d",
@@ -291,7 +267,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Lena Horne Theatre",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(145deg, #7b2e9e 0%, #e23d8f 100%)",
       fg: "#f7e34b",
@@ -306,7 +281,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Gershwin Theatre",
-    faceValue: 109,
     poster: {
       bg: "linear-gradient(145deg, #d8ead3 0%, #8db57e 100%)",
       fg: "#162219",
@@ -321,7 +295,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Walter Kerr Theatre",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #2a1710 0%, #100907 100%)",
       fg: "#d84b2f",
@@ -336,7 +309,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Lyric Theatre",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(180deg, #17191c 0%, #050607 100%)",
       fg: "#d7b15a",
@@ -352,7 +324,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Broadhurst Theatre",
     closedOn: "2026-08-08",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(145deg, #5e278b 0%, #171447 100%)",
       fg: "#ffb037",
@@ -367,7 +338,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Studio 54",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(160deg, #8f0717 0%, #190106 100%)",
       fg: "#ffffff",
@@ -382,7 +352,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Marquis Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(180deg, #151519 0%, #030304 100%)",
       fg: "#e52b2e",
@@ -397,7 +366,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Neil Simon Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(180deg, #232323 0%, #070707 100%)",
       fg: "#f2f2f2",
@@ -412,7 +380,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Stephen Sondheim Theatre",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(145deg, #ff7fae 0%, #7d49bd 100%)",
       fg: "#fff5d6",
@@ -427,7 +394,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Nederlander Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(160deg, #f0d863 0%, #8ac6d0 100%)",
       fg: "#523349",
@@ -443,7 +409,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Hudson Theatre",
     closedOn: "2026-08-09",
-    faceValue: 89,
     poster: {
       bg: "#f3db35",
       fg: "#1c1810",
@@ -458,7 +423,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Richard Rodgers Theatre",
-    faceValue: 139,
     poster: {
       bg: "linear-gradient(180deg, #e9d9aa 0%, #b99b5b 100%)",
       fg: "#17120c",
@@ -474,7 +438,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Ethel Barrymore Theatre",
     closedOn: "2026-07-26",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(160deg, #6d3f25 0%, #28180f 100%)",
       fg: "#f0d4a3",
@@ -489,7 +452,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Ambassador Theatre",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(180deg, #161616 0%, #030303 100%)",
       fg: "#e52c28",
@@ -505,7 +467,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "St. James Theatre",
     closedOn: "2026-09-20",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(180deg, #78b8d5 0%, #173d65 100%)",
       fg: "#f7f5eb",
@@ -521,7 +482,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Booth Theatre",
     closedOn: "2026-07-19",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #f1efe8 0%, #d3cec1 100%)",
       fg: "#1d1b19",
@@ -536,7 +496,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Gerald Schoenfeld Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(145deg, #bd6d27 0%, #3d5d3b 100%)",
       fg: "#f5dfad",
@@ -549,9 +508,7 @@ const SHOWS: Show[] = [
   /*
    * Fall 2026 Broadway arrivals in order of first preview, added 2026-11-11
    * from Playbill's rush and lottery roundup (2026-11-09), TDF listings and
-   * the shows' own sites.
-   * faceValue is TDF's lowest full price, a deliberately conservative anchor.
-   * Posters render as typographic tiles.
+   * the shows' own sites. Posters render as title tiles.
    */
   {
     slug: "paranormal-activity",
@@ -559,7 +516,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "August Wilson Theatre",
-    faceValue: 66,
     poster: {
       bg: "linear-gradient(180deg, #0f2326 0%, #050b0c 100%)",
       fg: "#ff3b2f",
@@ -574,7 +530,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Hudson Theatre",
-    faceValue: 110,
     poster: {
       bg: "linear-gradient(180deg, #2f7f86 0%, #1c4f57 100%)",
       fg: "#f6dcc0",
@@ -589,7 +544,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Imperial Theatre",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(180deg, #1b2a4a 0%, #0c1426 100%)",
       fg: "#f3e6c4",
@@ -604,7 +558,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Vivian Beaumont Theater",
-    faceValue: 58,
     poster: {
       bg: "linear-gradient(180deg, #1f2b22 0%, #0d140f 100%)",
       fg: "#f1ede2",
@@ -619,7 +572,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "James Earl Jones Theatre",
-    faceValue: 49,
     poster: {
       bg: "linear-gradient(170deg, #8a3a1c 0%, #3f170b 100%)",
       fg: "#f4dcae",
@@ -634,7 +586,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Winter Garden Theatre",
-    faceValue: 74,
     poster: {
       bg: "linear-gradient(160deg, #f6d1dc 0%, #e48aa7 100%)",
       fg: "#2a1020",
@@ -649,7 +600,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Shubert Theatre",
-    faceValue: 66,
     poster: {
       bg: "radial-gradient(120% 100% at 50% 15%, #2b2d6e 0%, #12123a 55%, #06061a 100%)",
       fg: "#f2c14e",
@@ -664,7 +614,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Music Box Theatre",
-    faceValue: 84,
     poster: {
       bg: "linear-gradient(180deg, #f2f0ea 0%, #d9d5ca 100%)",
       fg: "#7a1220",
@@ -678,7 +627,7 @@ const SHOWS: Show[] = [
    * Running Broadway shows the catalog was missing, added 2026-12-01 in order
    * of first preview. Each house and run is confirmed on the show's own site
    * (and shubert.nyc for the Shubert houses); TDF's show pages give first
-   * previews. faceValue is TDF's lowest full price, rounded down, as above.
+   * previews.
    */
   {
     slug: "downstate",
@@ -686,7 +635,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Booth Theatre",
-    faceValue: 71,
     poster: {
       bg: "linear-gradient(180deg, #2b2f33 0%, #141719 100%)",
       fg: "#ece6d8",
@@ -701,7 +649,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: "Hayes Theater",
-    faceValue: 94,
     poster: {
       bg: "linear-gradient(180deg, #f4ecda 0%, #e3d4b3 100%)",
       fg: "#7b2d26",
@@ -716,7 +663,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Ethel Barrymore Theatre",
-    faceValue: 49,
     poster: {
       bg: "linear-gradient(180deg, #1d2433 0%, #0d111a 100%)",
       fg: "#d3dbe8",
@@ -731,7 +677,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Broadhurst Theatre",
-    faceValue: 58,
     poster: {
       bg: "linear-gradient(180deg, #7a1e22 0%, #3d0c10 100%)",
       fg: "#f5e6c8",
@@ -747,7 +692,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Al Hirschfeld Theatre",
-    faceValue: 50,
     poster: {
       bg: "radial-gradient(120% 100% at 50% 20%, #262a33 0%, #0b0c10 70%)",
       fg: "#ececef",
@@ -762,7 +706,6 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Play",
     venue: "Lunt-Fontanne Theatre",
-    faceValue: 65,
     poster: {
       bg: "linear-gradient(180deg, #13398a 0%, #071a45 100%)",
       fg: "#eef3ff",
@@ -786,7 +729,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Musical",
     venue: "Westside Theatre",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #14401f 0%, #0a2412 100%)",
       fg: "#8fe06a",
@@ -801,7 +743,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Play",
     venue: "New World Stages",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(172deg, #7a1f1f 0%, #4a1010 100%)",
       fg: "#f3e3c2",
@@ -817,7 +758,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Play",
     venue: "The Theater Center",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(180deg, #1c1c22 0%, #0d0d12 100%)",
       fg: "#d43a3a",
@@ -833,7 +773,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "New World Stages — Stage 3",
     closedOn: "2026-10-11",
-    faceValue: 79,
     poster: {
       bg: "#f2d43c",
       fg: "#233a8f",
@@ -849,7 +788,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Play",
     venue: "New World Stages — Stage 2",
-    faceValue: 69,
     poster: {
       bg: "linear-gradient(200deg, #2a6db8 0%, #133a6e 100%)",
       fg: "#bfe6ff",
@@ -865,7 +803,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Housing Works Bookstore",
     closedOn: "2026-08-09",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #efe4cf 0%, #ddcba6 100%)",
       fg: "#7a2c1d",
@@ -880,7 +817,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Play",
     venue: "The Ruby Theatre",
-    faceValue: 69,
     poster: {
       bg: "linear-gradient(160deg, #4a1233 0%, #24081a 100%)",
       fg: "#e8b64c",
@@ -895,7 +831,6 @@ const SHOWS: Show[] = [
     tier: "Off-Broadway",
     genre: "Play",
     venue: "Greenwich Village (immersive)",
-    faceValue: 79,
     poster: {
       bg: "linear-gradient(180deg, #33402a 0%, #1b2416 100%)",
       fg: "#e3d9b8",
@@ -912,7 +847,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Cherry Lane Theatre",
     closedOn: "2026-09-20",
-    faceValue: 69,
     poster: {
       bg: "linear-gradient(180deg, #2c2440 0%, #191430 100%)",
       fg: "#f0a8c0",
@@ -928,7 +862,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Mitzi E. Newhouse Theater",
     closedOn: "2026-08-30",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(180deg, #46215c 0%, #2a1138 100%)",
       fg: "#f2c94c",
@@ -944,7 +877,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Lucille Lortel Theatre",
     closedOn: "2026-09-25",
-    faceValue: 89,
     poster: {
       bg: "#e9dcc8",
       fg: "#c2452e",
@@ -961,7 +893,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Linda Gross Theater",
     closedOn: "2026-08-15",
-    faceValue: 69,
     poster: {
       bg: "linear-gradient(180deg, #5b6770 0%, #333d44 100%)",
       fg: "#f4efe6",
@@ -977,7 +908,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Perelman Performing Arts Center",
     closedOn: "2026-08-02",
-    faceValue: 99,
     poster: {
       bg: "linear-gradient(170deg, #64152e 0%, #37081a 100%)",
       fg: "#e8c874",
@@ -994,7 +924,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Laura Pels Theatre",
     closedOn: "2026-08-22",
-    faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #1d2c5e 0%, #0e1636 100%)",
       fg: "#f4d98a",
@@ -1010,7 +939,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Delacorte Theater",
     closedOn: "2026-08-23",
-    faceValue: 0,
     poster: {
       bg: "linear-gradient(180deg, #1f4a33 0%, #0e2c1c 100%)",
       fg: "#efe7c8",
@@ -1026,7 +954,6 @@ const SHOWS: Show[] = [
     genre: "Musical",
     venue: "Playwrights Horizons",
     closedOn: "2026-08-09",
-    faceValue: 59,
     poster: {
       bg: "linear-gradient(160deg, #b8541f 0%, #7a2f12 100%)",
       fg: "#f7e6b8",
@@ -1043,7 +970,6 @@ const SHOWS: Show[] = [
     genre: "Play",
     venue: "Pershing Square Signature Center",
     closedOn: "2026-10-04",
-    faceValue: 59,
     poster: {
       bg: "#101418",
       fg: "#5fe0c8",

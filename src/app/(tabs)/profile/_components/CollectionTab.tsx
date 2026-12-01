@@ -67,7 +67,7 @@ function Gallery({
 
 /** Taste, from real state, filling the screen (DESIGN.md §151): the personal
  *  ranking as the hero — attended shows in your order, built by the matchup
- *  flow — then two dense walls, Seen (attended) and Interested (the bookmark
+ *  flow — then two dense walls, Seen and Want to see (the bookmark
  *  set). No empty room reserved for other lists; these three are the tab. */
 export function CollectionTab({
   openSheet,
@@ -124,20 +124,20 @@ export function CollectionTab({
         )}
       </section>
 
-      {/* 2 — Attended: everywhere you've been. */}
+      {/* 2 — Seen: everywhere you've been. */}
       <Gallery
-        label="Attended"
+        label="Seen"
         shows={attended}
         onOpen={() => openSheet("attended")}
         emptyText="Shows you log will collect here."
       />
 
-      {/* 3 — Interested: what's next. */}
+      {/* 3 — Want to see: what's next. */}
       <Gallery
-        label="Interested"
+        label="Want to see"
         shows={savedShows}
         onOpen={() => openSheet("interested")}
-        emptyText="Shows you mark Interested will collect here."
+        emptyText="Shows you mark Want to see collect here."
       />
     </div>
   );

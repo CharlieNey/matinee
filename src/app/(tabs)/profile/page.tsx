@@ -209,18 +209,18 @@ export default function ProfilePage() {
       <CollectionEditorSheet
         open={sheet === "interested"}
         onClose={() => setSheet(null)}
-        title="Interested"
+        title="Want to see"
         members={savedShows}
         candidates={interestedCandidates}
         onAdd={(show) => toggleSaved(show.slug)}
         onRemove={(show) => toggleSaved(show.slug)}
         searchPlaceholder="Search shows to add"
-        emptyText="Search a show to add it, or tap Interested anywhere in the app."
+        emptyText="Search a show to add it, or tap Want to see on any show."
       />
       <CollectionEditorSheet
         open={sheet === "attended"}
         onClose={() => setSheet(null)}
-        title="Attended"
+        title="Seen"
         members={attended}
         candidates={attendedCandidates}
         onAdd={(show) => addAttended(show.slug)}

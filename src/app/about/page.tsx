@@ -176,15 +176,9 @@ export default function AboutPage() {
             official seller — we are the index, never the checkout.
           </p>
           <p>
-            <b className="font-semibold text-ink">
-              No marketplace, in the end.
-            </b>{" "}
-            This app began as a study of a peer-to-peer ticket marketplace,
-            and for a while it carried a working replica. We retired it: a
-            demo marketplace can only ever be theater about theater — fake
-            listings, fake sales — while everything else here runs on real,
-            verifiable data. The app the reference marketplace still deserves
-            credit for is named below.
+            <b className="font-semibold text-ink">No marketplace.</b>{" "}
+            Matinee links out to the official sellers and never sells or
+            resells a ticket.
           </p>
         </Section>
 
@@ -244,13 +238,14 @@ export default function AboutPage() {
 
         <Section title="Colophon">
           <p>
-            Built with Next.js, React, Tailwind, and Motion. The visual
-            design began as a clone of the Theatr iOS app, built as a study.
-            The product is different: no resale, only the official sellers.
-            The design language is documented in DESIGN.md; the phased build
-            lives in PLAN.md. This is a personal portfolio project. It is not
-            affiliated with Theatr, the ticketing platforms, or any theater
-            owner, and poster art belongs to its productions.
+            Built with Next.js, React, Tailwind, and Motion. Matinee began in
+            July 2026 as a design study of the Theatr iPhone app. Since then
+            the product has been rebuilt around official cheap-seat programs
+            and redesigned as a printed programme. The design language is
+            documented in DESIGN.md; the phased build lives in PLAN.md. This
+            is a personal portfolio project. Not affiliated with Theatr, the
+            ticketing platforms or any theater owner; poster art belongs to
+            its productions.
           </p>
           <p>
             Matinee was built with AI coding tools (Claude Code). Program

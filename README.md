@@ -13,13 +13,12 @@ half a dozen platforms and box offices, and open and close at odd hours. Matinee
 them on one board with live countdowns in New York time, tells you which
 official seller each show uses, and links out to it. It never sells tickets.
 
-Matinee began in July 2026 as a UI clone of the Theatr iOS app, built from
-screenshots to learn how the app was designed. Within two days I removed the
-resale marketplace and rebuilt it around a different problem: a curated, live
-board of rush, lottery and cheap-seat programs that links out to official
-sellers. The original design language is still visible in `DESIGN.md`; the
-product is not the same. (The reference screenshots are Theatr's copyrighted
-material and are not distributed with this repo.)
+Matinee began in July 2026 as a design study of the Theatr iPhone app. Since
+then the product has been rebuilt around official cheap-seat programs and
+redesigned as a printed programme; `DESIGN.md` describes the design as it is
+now. Not affiliated with Theatr, the ticketing platforms or any theater owner.
+(The study's reference screenshots are Theatr's copyrighted material and were
+never part of this repo.)
 
 ## Screenshots
 
@@ -42,7 +41,7 @@ The phone layout. Screens 768px and wider get the web layout automatically.
 | `/district` | Every Broadway house on one map, colored by owner and ticketing platform, with live halos where a window is open |
 | `/trip` | Trip mode: a day-by-day plan of rush, lottery and TKTS moves for a visit |
 | `/notify` | Shows you follow, alerts on or off for this device, and a test push that sends the next real alert |
-| `/profile` | Diary timeline, lottery record (entries, wins, saved vs face value) and collection |
+| `/profile` | Your diary, lottery record (entries and wins), and the shows you want to see and have seen |
 | `/log/[slug]` | Log a show: date, seat, sentiment, thoughts, tags, photo |
 | `/wrapped` | A shareable season recap from the diary and lottery log |
 | `/about` | Why the data is hand-curated, who sells which theater, open data endpoints |

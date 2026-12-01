@@ -25,7 +25,7 @@ Supabase database exists only for web push.
 ## Data model
 
 **Show** (`src/lib/shows.ts`): slug, title, tier (Broadway or Off-Broadway),
-genre, venue, face value, poster palette, and `closedOn` once a production
+genre, venue, poster palette, and `closedOn` once a production
 closes. Closed shows stay in the catalog so diary entries and shared links
 keep resolving, but they leave the browse grid and lose their programs.
 
@@ -152,7 +152,7 @@ stale upstream board reads as stale.
 | Data | Where | Why |
 |---|---|---|
 | Catalog, programs, theaters | TypeScript modules, compiled in | Small, slow-moving, reviewed in diffs; 58 show pages prerender |
-| Diary, follows, Interested, ranking, profile | `localStorage` key `matinee-state-v1` | No accounts. A versioned, validated document (`src/lib/persistence.ts`); unreadable data is backed up, never overwritten |
+| Diary, follows, Want to see, ranking, profile | `localStorage` key `matinee-state-v1` | No accounts. A versioned, validated document (`src/lib/persistence.ts`); unreadable data is backed up, never overwritten |
 | Diary photos | IndexedDB `matinee-diary` | Too big for `localStorage`'s quota; downscaled to 900px JPEG first |
 | Lottery log ("I entered", "I won") | `localStorage` key `matinee-lottery-log-v1` | Feeds Record stats and Wrapped; synced to the push subscription for claim-window alerts |
 | Push subscriptions, delivery ledger, run heartbeat, rate limits | Supabase Postgres | The only state a server must hold |
