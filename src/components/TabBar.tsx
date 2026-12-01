@@ -97,7 +97,7 @@ export function TabBar() {
 
   return (
     <nav
-      className="fixed bottom-0 left-1/2 z-50 w-full max-w-[430px] -translate-x-1/2 web:hidden"
+      className="fixed inset-x-0 bottom-0 z-50 web:hidden"
       style={{ viewTransitionName: "tab-bar" }}
     >
       <div className="relative border-t border-line bg-paper pb-[max(env(safe-area-inset-bottom),8px)] pt-2 shadow-float">

@@ -349,9 +349,9 @@ export function DistrictMap() {
                 }}
               >
                 {/* No SVG <title> here: React 19 + WebKit disagree on how a
-                    title-in-SVG hydrates (Safari-only mismatch that knocks
-                    data-layout off <html>). The aria-label above carries the
-                    accessible name; hover detail lives in the HTML tip. */}
+                    title-in-SVG hydrates (a Safari-only hydration mismatch).
+                    The aria-label above carries the accessible name; hover
+                    detail lives in the HTML tip. */}
                 {/* generous hit area */}
                 <circle cx={cx} cy={cy} r={22} fill="transparent" />
                 {hasOpen && (

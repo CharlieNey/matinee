@@ -246,16 +246,15 @@ fontSize: {
 
 ---
 
-## 10. Layout modes
+## 10. Layouts
 
-The app has **two presentations**, switched by a visitor-facing toggle (floating Phone/Web pill, bottom-right, ≥1024px viewports only). A pre-paint script stamps `html[data-layout="mobile"|"web"]` — saved choice (`matinee-layout-v1`, with a legacy `theatr-layout-v1` fallback) or default: web on ≥1024px viewports, mobile otherwise. All mode styling hangs off the `web:`/`mobile:` Tailwind variants (see `globals.css`); components, tokens, and theme are shared — **the toggle switches layout only**.
+The app has **two layouts, chosen by the screen width alone**: the phone layout below 768px, the web layout from 768px up. The `web:` and `mobile:` Tailwind variants in `globals.css` are media queries, so the choice is pure CSS: nothing runs before paint, nothing flashes, and resizing across 768px swaps the layout live. Behaviour that must branch in JavaScript (the `Sheet`) reads the same query through `useLayoutMode()` (`src/lib/useLayoutMode.ts`). There is no Phone/Web switch (removed 2026-12-01) and no stored choice. 768px is the narrowest width where the web layout's top bar and the show page's art-beside-title hero both fit, so tablets in portrait get the web layout.
 
-**Mobile mode** (the product, phone-sized):
-- Centered 430px column on `cream`, hairline side borders; design mobile-first at 390px.
-- Floating four-slot tab bar with a flush Log action (§5); `BackHeader` on detail screens; compact poster hero on show pages.
-- Started from the design-study screenshots and keeps that structural DNA, but evolves with the product.
+**Phone layout** (below 768px):
+- Fills the screen width; design mobile-first at 390px.
+- Four-slot tab bar along the bottom with a flush Log action (§5); `BackHeader` on detail screens; the show's art above its title on show pages.
 
-**Web mode** (the product):
+**Web layout** (768px and up):
 - Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
 - **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog list goes to two columns (≥1024px), rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a hero: the art at its own shape (440px wide; 300px high at most on a phone, where it sits above the title), then the display title and house.
 - **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the espresso header reads as a card, not a banner.

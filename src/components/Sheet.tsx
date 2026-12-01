@@ -192,7 +192,7 @@ export function Sheet({
               aria-labelledby={title ? titleId : undefined}
               aria-label={title ? undefined : "Dialog"}
               tabIndex={-1}
-              className="fixed inset-x-0 bottom-0 z-[61] mx-auto w-full max-w-[430px] rounded-t-sheet bg-cream"
+              className="fixed inset-x-0 bottom-0 z-[61] w-full rounded-t-sheet bg-cream"
               drag="y"
               dragListener={false}
               dragControls={dragControls}

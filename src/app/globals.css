@@ -1,12 +1,22 @@
 @import "tailwindcss";
 
 /*
- * Layout modes (DESIGN.md §10): a pre-paint script stamps
- * html[data-layout="mobile"|"web"]; these variants let components style per
- * mode (`web:grid-cols-4`) without any hydration dance.
+ * Layouts (DESIGN.md §10) follow the screen: the phone layout below 768px,
+ * the web layout (top bar, wider pages) from 768px up. Pure CSS, so there is
+ * nothing to decide before paint and nothing to flash. 768px is the narrowest
+ * width where the web layout's top bar and the show page's art-beside-title
+ * hero both fit; keep it in step with WEB_LAYOUT_QUERY (src/lib/useLayoutMode.ts).
  */
-@custom-variant web (&:where([data-layout="web"] *));
-@custom-variant mobile (&:where([data-layout="mobile"] *));
+@custom-variant web {
+  @media (min-width: 768px) {
+    @slot;
+  }
+}
+@custom-variant mobile {
+  @media (max-width: 767.98px) {
+    @slot;
+  }
+}
 
 /* Matinee design tokens — see DESIGN.md (source of truth).
  * Values are House Velvet (§12) in BOTH layout modes (unified 2026-07-16;

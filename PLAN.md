@@ -80,7 +80,7 @@ Free-tier findings (verified 2026-07-16):
 
 *Decided 2026-07-15: not a one-way web rework — an explicit **layout toggle** so visitors can explore both presentations.*
 
-**Built 2026-07-16.** Pre-paint `html[data-layout]` script + `web:`/`mobile:` Tailwind variants; WebNav top bar; floating Phone/Web pill (≥1024px); inventory pages wide (1160px, grids 2→4 col), identity pages narrow (560px). DESIGN.md §10 defines both modes. Gotcha for posterity: Turbopack's persistent cache served stale Tailwind output after `@custom-variant` was added — `rm -rf .next` fixed it.
+**Built 2026-07-16; the switch was removed 2026-12-01, and the layout now follows the screen width (DESIGN.md §10).** Pre-paint `html[data-layout]` script + `web:`/`mobile:` Tailwind variants; WebNav top bar; floating Phone/Web pill (≥1024px); inventory pages wide (1160px, grids 2→4 col), identity pages narrow (560px). DESIGN.md §10 defines both modes. Gotcha for posterity: Turbopack's persistent cache served stale Tailwind output after `@custom-variant` was added — `rm -rf .next` fixed it.
 
 - **Mobile mode**: the current experience — centered 430px phone column, floating tab bar. Stays pixel-faithful to the reference screenshots.
 - **Web mode**: a real responsive web app — nav rail/top bar, multi-column feeds, poster-hero show pages.
