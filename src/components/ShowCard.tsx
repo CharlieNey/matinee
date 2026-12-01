@@ -1,8 +1,8 @@
 import Link from "next/link";
 import {
-  cheapestProgram,
   programKindShortLabel,
   programsForShow,
+  wayInProgram,
 } from "@/lib/programs";
 import { closingLabel, Show } from "@/lib/shows";
 import { Poster } from "./Poster";
@@ -17,6 +17,7 @@ export function ShowCard({
   posterName,
   onTktsToday = false,
   priority = false,
+  now = null,
 }: {
   show: Show;
   /** Shared-element morph name — callers dedupe per page (see Discover). */
@@ -25,9 +26,12 @@ export function ShowCard({
   onTktsToday?: boolean;
   /** Eager-load the poster: set for cards in the first visible row (LCP). */
   priority?: boolean;
+  /** The clock (useNow): a row past its re-check date reads "Unverified". */
+  now?: Date | null;
 }) {
   const closed = closingLabel(show);
-  const program = cheapestProgram(show.slug);
+  const wayIn = wayInProgram(show.slug, now);
+  const program = wayIn?.program ?? null;
   const otherWays = programsForShow(show.slug).length - 1;
 
   return (
@@ -92,6 +96,10 @@ export function ShowCard({
             )}
           </span>
         </p>
+        {/* The board's mark, for a price no checked row backs up. */}
+        {!closed && wayIn && !wayIn.vouched && (
+          <p className="mt-0.5 text-caption text-ink-soft">Unverified</p>
+        )}
       </div>
     </Link>
   );

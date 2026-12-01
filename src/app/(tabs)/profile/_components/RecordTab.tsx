@@ -10,7 +10,12 @@ import {
   onLotteryLogChange,
   readLotteryLog,
 } from "@/lib/entries";
-import { allPrograms, programKey, programKindLabel } from "@/lib/programs";
+import {
+  allPrograms,
+  isProgramVouched,
+  programKey,
+  programKindLabel,
+} from "@/lib/programs";
 import { recordByShow, recordLine } from "@/lib/record";
 import { getShow } from "@/lib/shows";
 import { useNow } from "@/lib/useNow";
@@ -117,7 +122,8 @@ export function RecordTab() {
                       {show.title}
                     </p>
                     <p className="mt-0.5 text-caption text-ink-soft">
-                      {programKindLabel(program.kind)} · ${program.price} ·{" "}
+                      {programKindLabel(program.kind)} · ${program.price}
+                      {!isProgramVouched(program, now) && " · Unverified"} ·{" "}
                       {new Date(entry.at).toLocaleDateString("en-US", {
                         month: "short",
                         day: "numeric",

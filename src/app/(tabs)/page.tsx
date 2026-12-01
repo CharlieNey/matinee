@@ -15,18 +15,19 @@ import { Poster } from "@/components/Poster";
 import { RushBanner } from "@/components/RushBanner";
 import { Sheet } from "@/components/Sheet";
 import { ShowCard } from "@/components/ShowCard";
-import { cheapestProgram } from "@/lib/programs";
+import { cheapestProgram, wayInProgram } from "@/lib/programs";
 import { useApp } from "@/lib/store";
 import { allShows, runningShows, Show } from "@/lib/shows";
 import { boardIsToday } from "@/lib/tkts";
+import { useNow } from "@/lib/useNow";
 import { useTkts } from "@/lib/useTkts";
 
 const CIRCUIT_OPTIONS = ["All shows", "Broadway", "Off-Broadway"] as const;
 type CircuitFilter = (typeof CIRCUIT_OPTIONS)[number];
 
-/** Sort key for the Cheapest toggle — the cheapest verified way in. */
-function wayInPrice(show: Show): number {
-  const program = cheapestProgram(show.slug);
+/** Sort key for the Cheapest toggle — the price the card leads with. */
+function wayInPrice(show: Show, now: Date | null): number {
+  const program = wayInProgram(show.slug, now)?.program;
   if (program) return program.price;
   return show.faceValue > 0 ? show.faceValue : 0;
 }
@@ -77,6 +78,8 @@ function SectionHead({ title, detail }: { title: string; detail?: string }) {
 export default function DiscoverPage() {
   const { savedShows, attended, follows } = useApp();
   const tkts = useTkts();
+  // Staleness moves by the day: an hourly tick is plenty for the cards.
+  const now = useNow(3_600_000);
 
   const [query, setQuery] = useState("");
   const [circuit, setCircuit] = useState<CircuitFilter>("Broadway");
@@ -129,9 +132,11 @@ export default function DiscoverPage() {
       result = result.filter((s) => cheapestProgram(s.slug) !== null);
     if (tktsOnly) result = result.filter((s) => tktsToday.has(s.slug));
     if (cheapest)
-      result = [...result].sort((a, b) => wayInPrice(a) - wayInPrice(b));
+      result = [...result].sort(
+        (a, b) => wayInPrice(a, now) - wayInPrice(b, now),
+      );
     return result;
-  }, [nowPlaying, circuit, rushOnly, tktsOnly, cheapest, tktsToday]);
+  }, [nowPlaying, circuit, rushOnly, tktsOnly, cheapest, tktsToday, now]);
 
   // Faceted counts: the circuit sheet shows results with the other filters on.
   const circuitCounts = useMemo(() => {
@@ -215,6 +220,7 @@ export default function DiscoverPage() {
                 show={show}
                 posterName={`poster-${show.slug}`}
                 onTktsToday={tktsToday.has(show.slug)}
+                now={now}
               />
             ))}
           </div>
@@ -314,6 +320,7 @@ export default function DiscoverPage() {
                       posterName={claimFor(1)(show.slug)}
                       onTktsToday={tktsToday.has(show.slug)}
                       priority={i < 2}
+                      now={now}
                     />
                   </motion.div>
                 ))}

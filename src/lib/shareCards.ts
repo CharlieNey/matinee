@@ -205,9 +205,11 @@ export function renderWinCard(options: {
   show: Show;
   kindLabel: string;
   price: number;
+  /** False when the row is unverified: the card says so under the price. */
+  vouched: boolean;
   date: Date;
 }): Promise<Blob> {
-  const { show, kindLabel, price, date } = options;
+  const { show, kindLabel, price, vouched, date } = options;
   return renderToBlob(async (ctx) => {
     // Untorn ticket: notches mark where the tear will go — you hold this
     // one, you haven't used it yet.
@@ -227,7 +229,11 @@ export function renderWinCard(options: {
     ctx.fillText(`$${price}`, W / 2, 1010);
     ctx.fillStyle = INK_SOFT;
     ctx.font = font(400, 40);
-    ctx.fillText(`face value $${show.faceValue}`, W / 2, 1068);
+    ctx.fillText(
+      vouched ? `face value $${show.faceValue}` : "unverified price",
+      W / 2,
+      1068,
+    );
 
     ctx.font = font(400, 34);
     ctx.fillText(shareDate.format(date), W / 2, 1190);
