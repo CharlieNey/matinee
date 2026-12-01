@@ -1,8 +1,12 @@
 import { ExternalLink } from "lucide-react";
-import { allInForProvider, allInLabel } from "@/lib/fees";
 import { OfficialTicketLink } from "@/lib/officialTickets";
 import { Show } from "@/lib/shows";
 
+/**
+ * The official seller for full-price seats. No price here: the catalog's
+ * face values have no per-show source (QA 2026-12-01), and the seller's own
+ * page has the real prices, by seat and date.
+ */
 export function OfficialTicketsCard({
   show,
   ticketLink,
@@ -10,7 +14,6 @@ export function OfficialTicketsCard({
   show: Show;
   ticketLink: OfficialTicketLink;
 }) {
-  const allIn = allInForProvider(show.faceValue, ticketLink.provider);
   return (
     <a
       href={ticketLink.url}
@@ -27,8 +30,7 @@ export function OfficialTicketsCard({
           <b className="font-semibold">{ticketLink.provider}</b>
         </span>
         <span className="mt-0.5 block text-caption text-ink-soft">
-          ${show.faceValue} face
-          {allIn ? ` · ${allInLabel(allIn)}` : ""}
+          Prices and fees on the seller&apos;s site
         </span>
       </span>
       <ExternalLink

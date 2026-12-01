@@ -25,11 +25,10 @@ import { useTkts } from "@/lib/useTkts";
 const CIRCUIT_OPTIONS = ["All shows", "Broadway", "Off-Broadway"] as const;
 type CircuitFilter = (typeof CIRCUIT_OPTIONS)[number];
 
-/** Sort key for the Cheapest toggle — the price the card leads with. */
+/** Sort key for the Cheapest toggle — the price the card leads with. Shows
+ *  with no rush or lottery sort last. */
 function wayInPrice(show: Show, now: Date | null): number {
-  const program = wayInProgram(show.slug, now)?.program;
-  if (program) return program.price;
-  return show.faceValue > 0 ? show.faceValue : 0;
+  return wayInProgram(show.slug, now)?.program.price ?? Infinity;
 }
 
 function PosterShelf({

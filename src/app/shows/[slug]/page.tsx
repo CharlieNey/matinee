@@ -144,9 +144,6 @@ export default async function ShowPage({
                 : final
                   ? ` · Until ${final.label}`
                   : ""}
-              {!closed && !officialTickets && show.faceValue > 0
-                ? ` · $${show.faceValue} at the box office`
-                : ""}
             </p>
             <div className="mt-2">
               <InterestedButton show={show} />

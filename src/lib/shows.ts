@@ -15,7 +15,13 @@ export type Show = {
    * but they leave the browse grid and carry no programs.
    */
   closedOn?: string;
-  /** Typical box-office price — the savings anchor for rush/lottery math. */
+  /**
+   * A typical full price, from the clone-era seed data. NOT SHOWN to
+   * visitors since 2026-12-01: no row has a per-show source or check date
+   * (the fall 2026 batch below names TDF, but no page or date per show).
+   * Kept only so data branches merge cleanly; show it again only with a
+   * source per show.
+   */
   faceValue: number;
   poster: {
     bg: string;

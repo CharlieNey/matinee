@@ -50,11 +50,6 @@ export default function AboutPage() {
   const under50 = running.filter(
     (show) => (cheapestProgram(show.slug)?.price ?? Infinity) < 50,
   ).length;
-  const faces = running
-    .map((show) => show.faceValue)
-    .filter((face) => face > 0)
-    .sort((a, b) => a - b);
-  const medianFace = faces[Math.floor(faces.length / 2)];
 
   return (
     <main className="px-4 pb-12 web:mx-auto web:max-w-[640px]">
@@ -67,8 +62,7 @@ export default function AboutPage() {
             <b className="font-semibold text-ink">
               {under50} have an official way in for under $50
             </b>
-            : digital lotteries, box-office rush, standing room. The median
-            box-office face value across the same shows is ${medianFace}.
+            : digital lotteries, box-office rush, standing room.
           </p>
           <p>
             The catch is timing. Those programs live on four or five

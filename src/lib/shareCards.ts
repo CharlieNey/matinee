@@ -229,11 +229,8 @@ export function renderWinCard(options: {
     ctx.fillText(`$${price}`, W / 2, 1010);
     ctx.fillStyle = INK_SOFT;
     ctx.font = font(400, 40);
-    ctx.fillText(
-      vouched ? `face value $${show.faceValue}` : "unverified price",
-      W / 2,
-      1068,
-    );
+    // No face value: the catalog has no per-show source for it.
+    if (!vouched) ctx.fillText("unverified price", W / 2, 1068);
 
     ctx.font = font(400, 34);
     ctx.fillText(shareDate.format(date), W / 2, 1190);

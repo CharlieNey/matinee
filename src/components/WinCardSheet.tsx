@@ -120,8 +120,8 @@ function ConfettiBurst() {
 
 /**
  * The win card (Phase 11): congratulations + a share image of the artifact
- * people already screenshot into group chats — poster, price vs face value,
- * date. Rendered client-side the moment the sheet opens.
+ * people already screenshot into group chats — poster, price, date. Rendered
+ * client-side the moment the sheet opens.
  */
 export function WinCardSheet({
   open,
@@ -185,9 +185,8 @@ export function WinCardSheet({
           fires once per win; closing the sheet unmounts it mid-flight. */}
       <ConfettiBurst />
       <p className="mt-1 text-body text-ink-soft">
-        ${program.price}
-        {!isProgramVouched(program, now) && " (unverified)"} against a $
-        {show.faceValue} face value. Claim it
+        ${program.price} a ticket
+        {!isProgramVouched(program, now) && " (unverified)"}. Claim it
         before the window closes — then brag properly.
       </p>
       <div className="mt-5 overflow-hidden rounded-card bg-cream">

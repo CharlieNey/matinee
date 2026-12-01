@@ -67,16 +67,10 @@ export function ShowCard({
                 {program.price > 0 ? `$${program.price}` : "Free"}
               </span>
             </>
-          ) : show.faceValue > 0 ? (
-            <>
-              <span className="text-caption text-ink-soft">face value</span>
-              <span className="text-[19px] font-bold leading-none tracking-tight">
-                ${show.faceValue}
-              </span>
-            </>
           ) : (
-            <span className="text-[19px] font-bold leading-none tracking-tight">
-              Free
+            // No face value here: the catalog has no per-show source for it.
+            <span className="truncate text-caption text-ink-soft">
+              No rush or lottery
             </span>
           )}
           {/* "+1", not "+1 more": the longer form cut "Lottery" to "Lott…". */}

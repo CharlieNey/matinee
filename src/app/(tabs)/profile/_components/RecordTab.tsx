@@ -21,7 +21,8 @@ import { getShow } from "@/lib/shows";
 import { useNow } from "@/lib/useNow";
 
 /** The lottery record (Phase 14): the "I entered" log as a stats view —
- *  entries, wins, streak, saved vs face. Numbers stay quiet ink on paper;
+ *  entries, wins and streak. No "saved vs face": the face values have no
+ *  per-show source (QA 2026-12-01). Numbers stay quiet ink on paper;
  *  never a colored chip (DESIGN.md §6). */
 export function RecordTab() {
   const now = useNow();
@@ -49,12 +50,6 @@ export function RecordTab() {
     allPrograms().map((program) => [programKey(program), program]),
   );
   const wins = log.filter((e) => e.won);
-  const saved = wins.reduce((sum, entry) => {
-    const program = programByKey.get(entry.key);
-    if (!program) return sum;
-    const face = getShow(program.showSlug)?.faceValue ?? 0;
-    return sum + Math.max(0, face - program.price);
-  }, 0);
   const recentWins = [...wins]
     .sort((a, b) => b.at.localeCompare(a.at))
     .slice(0, 12);
@@ -95,21 +90,12 @@ export function RecordTab() {
 
       {recentWins.length > 0 && (
         <section>
-          <div className="flex items-baseline justify-between gap-4">
-            <p className="eyebrow">Wins · {wins.length}</p>
-            {saved > 0 && (
-              <p className="text-caption text-ink-soft">
-                saved <b className="font-semibold text-ink">${saved}</b> vs
-                face
-              </p>
-            )}
-          </div>
+          <p className="eyebrow">Wins · {wins.length}</p>
           <div className="mt-2.5 flex flex-col gap-2.5">
             {recentWins.map((entry) => {
               const program = programByKey.get(entry.key);
               const show = program ? getShow(program.showSlug) : undefined;
               if (!program || !show) return null;
-              const savedHere = Math.max(0, show.faceValue - program.price);
               return (
                 <Link
                   key={`${entry.key}-${entry.day}`}
@@ -130,11 +116,6 @@ export function RecordTab() {
                       })}
                     </p>
                   </div>
-                  {savedHere > 0 && (
-                    <p className="text-body font-semibold">
-                      saved ${savedHere}
-                    </p>
-                  )}
                 </Link>
               );
             })}

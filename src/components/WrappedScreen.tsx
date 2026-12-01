@@ -96,12 +96,6 @@ export function WrappedScreen() {
     const seasonFloor = now ? `${seasonStartYear(now)}-06-01` : "";
     const seasonLog = log.filter((entry) => entry.day >= seasonFloor);
     const wins = seasonLog.filter((entry) => entry.won);
-    const saved = wins.reduce((sum, entry) => {
-      const program = programByKey.get(entry.key);
-      if (!program) return sum;
-      const face = getShow(program.showSlug)?.faceValue ?? 0;
-      return sum + Math.max(0, face - program.price);
-    }, 0);
 
     // The one attended list (store) — diary + pre-app history, deduped.
     const showsSeen = attended.length;
@@ -137,9 +131,6 @@ export function WrappedScreen() {
       { label: "Wins", value: String(wins.length) },
       ...(streak > 1
         ? [{ label: "Longest entry streak", value: `${streak} days` }]
-        : []),
-      ...(saved > 0
-        ? [{ label: "Saved vs face value", value: `$${saved}` }]
         : []),
       ...(topEnteredShow && topEntered && topEntered[1] >= 3
         ? [{ label: "Most-entered show", value: topEnteredShow.title }]
