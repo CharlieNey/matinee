@@ -144,6 +144,9 @@ const SHOWS: Show[] = [
     tier: "Broadway",
     genre: "Musical",
     venue: 'Longacre Theatre',
+    // Broadway run ended 2026-11-29 (checked 2026-12-01: the show's site now
+    // lists only an Off-Broadway run at New World Stages from 2027-03-22).
+    closedOn: "2026-11-29",
     faceValue: 89,
     poster: {
       bg: "linear-gradient(180deg, #ffffff 0%, #eef1f7 100%)",
@@ -981,7 +984,6 @@ const FINAL_PERFORMANCES: Record<string, { on: string; source: string }> = {
     on: "2027-01-03",
     source: "https://broadway.strangerthingsonstage.com/ticket-info/",
   },
-  "two-strangers": { on: "2026-11-29", source: "https://twostrangersmusical.com/" },
 };
 
 /** A running show's announced final performance, with where it's stated. */
