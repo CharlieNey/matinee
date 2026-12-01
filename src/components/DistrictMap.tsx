@@ -33,12 +33,30 @@ import { useNow } from "@/lib/useNow";
  */
 
 const VIEW_W = 1000;
-const VIEW_H = 1150;
+const VIEW_H = 1280;
 const Y_TOP = 60;
 const ROW = 76;
 const AVE_8 = 110;
 const AVE_7 = 560;
 const AVE_6 = 920;
+
+const STREETS = Array.from({ length: 14 }, (_, i) => 54 - i);
+const AVENUES = [
+  { x: AVE_8, label: "8th Ave" },
+  { x: AVE_7, label: "7th Ave" },
+  { x: AVE_6, label: "6th Ave" },
+];
+
+/* Map labels are HTML at a fixed 12px over the scaled SVG, not SVG text:
+   on a phone the map draws at about a third of its size, so 13-unit SVG
+   text came out about 5px tall. In-map labels sit where they clear every
+   dot even at phone scale. */
+const MAP_LABEL =
+  "pointer-events-none absolute whitespace-nowrap text-[12px] leading-[14px]";
+
+function pct(value: number, total: number): string {
+  return `${(value / total) * 100}%`;
+}
 
 function streetY(street: number): number {
   return Y_TOP + (54 - street) * ROW;
@@ -63,14 +81,21 @@ const LEGEND: { ticketer: Ticketer; label: string }[] = [
   { ticketer: "own", label: "Nonprofits → own box office" },
 ];
 
-const INSET = { x: 700, y: 952, w: 250, h: 128 };
+/* Lincoln Center (W 65th) is off the grid: a band under W 41st, below a
+   dashed rule, with its label beside the dot. */
+const BAND_Y = 1112;
+const INSET_DOT = { cx: AVE_8, cy: 1196 };
 
 const TKTS_Y = streetY(47);
 const TKTS_X = broadwayX(TKTS_Y);
 
+/* Where the Broadway label starts: between the Broadway Theatre (W 53rd)
+   and the Winter Garden (W 50th), the one stretch with no dots beside it. */
+const BROADWAY_LABEL_Y = 165;
+
 function dotXY(theater: Theater): { cx: number; cy: number } {
   return theater.inset
-    ? { cx: INSET.x + 40, cy: INSET.y + 88 }
+    ? INSET_DOT
     : { cx: theater.x, cy: streetY(theater.street) };
 }
 
@@ -208,7 +233,32 @@ export function DistrictMap() {
       </p>
 
       <div className="mt-4 rounded-card bg-paper p-3 web:p-5">
-        <div className="relative">
+        {/* Avenue names, above the map (ml-8 = the street column) */}
+        <div aria-hidden className="relative ml-8 h-5">
+          {AVENUES.map(({ x, label }) => (
+            <span
+              key={label}
+              className={`${MAP_LABEL} top-0 -translate-x-1/2 font-semibold text-ink-soft`}
+              style={{ left: pct(x, VIEW_W) }}
+            >
+              {label}
+            </span>
+          ))}
+        </div>
+        <div className="flex">
+        {/* Street names, in a column beside the map */}
+        <div aria-hidden className="relative w-8 shrink-0">
+          {STREETS.map((street) => (
+            <span
+              key={street}
+              className={`${MAP_LABEL} left-0 -translate-y-1/2 text-ink-faint`}
+              style={{ top: pct(streetY(street), VIEW_H) }}
+            >
+              W {street}
+            </span>
+          ))}
+        </div>
+        <div className="relative min-w-0 flex-1">
         <svg
           viewBox={`0 0 ${VIEW_W} ${VIEW_H}`}
           role="group"
@@ -216,54 +266,29 @@ export function DistrictMap() {
           className="w-full"
         >
           {/* Streets */}
-          {Array.from({ length: 14 }, (_, i) => 41 + i).map((street) => (
-            <g key={street}>
-              <line
-                x1={64}
-                y1={streetY(street)}
-                x2={950}
-                y2={streetY(street)}
-                stroke="var(--color-line)"
-                strokeWidth={1.5}
-              />
-              <text
-                x={10}
-                y={streetY(street) + 4}
-                fontSize={13}
-                fontWeight={500}
-                fill="var(--color-ink-faint)"
-              >
-                W {street}
-              </text>
-            </g>
+          {STREETS.map((street) => (
+            <line
+              key={street}
+              x1={24}
+              y1={streetY(street)}
+              x2={950}
+              y2={streetY(street)}
+              stroke="var(--color-line)"
+              strokeWidth={1.5}
+            />
           ))}
 
           {/* Avenues */}
-          {[
-            { x: AVE_8, label: "8th Ave" },
-            { x: AVE_7, label: "7th Ave" },
-            { x: AVE_6, label: "6th Ave" },
-          ].map(({ x, label }) => (
-            <g key={label}>
-              <line
-                x1={x}
-                y1={30}
-                x2={x}
-                y2={1085}
-                stroke="var(--color-line)"
-                strokeWidth={2.5}
-              />
-              <text
-                x={x}
-                y={20}
-                fontSize={13}
-                fontWeight={600}
-                fill="var(--color-ink-soft)"
-                textAnchor="middle"
-              >
-                {label}
-              </text>
-            </g>
+          {AVENUES.map(({ x, label }) => (
+            <line
+              key={label}
+              x1={x}
+              y1={30}
+              x2={x}
+              y2={1085}
+              stroke="var(--color-line)"
+              strokeWidth={2.5}
+            />
           ))}
 
           {/* Broadway */}
@@ -275,53 +300,17 @@ export function DistrictMap() {
             stroke="var(--color-ink-faint)"
             strokeWidth={2.5}
           />
-          <text
-            fontSize={13}
-            fontWeight={600}
-            fill="var(--color-ink-soft)"
-            transform={`translate(${broadwayX(210) + 14} 210) rotate(74)`}
-          >
-            Broadway
-          </text>
-          <text
-            x={AVE_7 + 14}
-            y={streetY(45) - 30}
-            fontSize={12}
-            fill="var(--color-ink-faint)"
-          >
-            Times Sq
-          </text>
 
-          {/* Lincoln Center inset */}
-          <g>
-            <rect
-              x={INSET.x}
-              y={INSET.y}
-              width={INSET.w}
-              height={INSET.h}
-              rx={16}
-              fill="var(--color-cream)"
-              stroke="var(--color-line)"
-              strokeWidth={1.5}
-            />
-            <text
-              x={INSET.x + 18}
-              y={INSET.y + 30}
-              fontSize={13}
-              fontWeight={600}
-              fill="var(--color-ink-soft)"
-            >
-              Lincoln Center
-            </text>
-            <text
-              x={INSET.x + 18}
-              y={INSET.y + 50}
-              fontSize={12}
-              fill="var(--color-ink-faint)"
-            >
-              W 65th St · off-grid
-            </text>
-          </g>
+          {/* Lincoln Center: off the grid, below the rule */}
+          <line
+            x1={24}
+            y1={BAND_Y}
+            x2={950}
+            y2={BAND_Y}
+            stroke="var(--color-line)"
+            strokeWidth={1.5}
+            strokeDasharray="8 8"
+          />
 
           {/* Theaters */}
           {entries.map(({ theater, show, hasOpen }) => {
@@ -395,17 +384,6 @@ export function DistrictMap() {
                   strokeWidth={isSelected ? 3 : 2}
                   style={{ transition: "r 150ms ease-out" }}
                 />
-                {theater.inset && (
-                  <text
-                    x={cx + 22}
-                    y={cy + 5}
-                    fontSize={13}
-                    fontWeight={600}
-                    fill="var(--color-ink)"
-                  >
-                    Vivian Beaumont
-                  </text>
-                )}
               </g>
             );
           })}
@@ -455,17 +433,58 @@ export function DistrictMap() {
                 fill="var(--color-vermilion)"
               />
             ))}
-            <text
-              x={TKTS_X + 24}
-              y={TKTS_Y - 2}
-              fontSize={12}
-              fontWeight={700}
-              fill="var(--color-vermilion)"
-            >
-              TKTS
-            </text>
           </g>
         </svg>
+
+        {/* In-map labels (HTML, 12px). Each spot clears the dots at phone
+            scale: checked against every theater's position. */}
+        <span
+          aria-hidden
+          className={`${MAP_LABEL} font-semibold text-ink-soft`}
+          style={{
+            // 30 units off the line, so its end clears the Winter Garden dot.
+            left: pct(broadwayX(BROADWAY_LABEL_Y) + 30, VIEW_W),
+            top: `calc(${pct(BROADWAY_LABEL_Y, VIEW_H)} - 14px)`,
+            transform: "rotate(74deg)",
+            transformOrigin: "0 14px",
+          }}
+        >
+          Broadway
+        </span>
+        <span
+          aria-hidden
+          className={`${MAP_LABEL} text-ink-faint`}
+          style={{
+            left: pct(AVE_7 + 14, VIEW_W),
+            top: pct(streetY(45) - 64, VIEW_H),
+          }}
+        >
+          Times Sq
+        </span>
+        <span
+          aria-hidden
+          className={`${MAP_LABEL} font-bold text-vermilion`}
+          style={{
+            left: pct(TKTS_X + 24, VIEW_W),
+            top: `calc(${pct(TKTS_Y, VIEW_H)} - 12px)`,
+            opacity: filter !== null ? 0.18 : 1,
+          }}
+        >
+          TKTS
+        </span>
+        <span
+          aria-hidden
+          className={`${MAP_LABEL} flex flex-col`}
+          style={{
+            left: pct(INSET_DOT.cx + 26, VIEW_W),
+            top: `calc(${pct(INSET_DOT.cy, VIEW_H)} - 14px)`,
+          }}
+        >
+          <b className="font-semibold text-ink">Vivian Beaumont</b>
+          <span className="text-ink-faint">
+            Lincoln Center, W 65th St · off the grid
+          </span>
+        </span>
 
         {/* Hover tip — HTML, not SVG text, so it renders at native size on
             top of the scaled map. Hidden in mobile mode (touch has no hover;
@@ -501,6 +520,7 @@ export function DistrictMap() {
             )}
           </div>
         )}
+        </div>
         </div>
       </div>
 
