@@ -78,6 +78,16 @@ export default function AboutPage() {
             every seller. Matinee is that board, plus a push when a window
             you follow opens, plus the map.
           </p>
+          <p>
+            In town for a few days?{" "}
+            <Link
+              href="/trip"
+              className="font-semibold text-ink underline underline-offset-2"
+            >
+              Trip mode
+            </Link>{" "}
+            lays out what to enter on each day of your visit.
+          </p>
         </Section>
 
         <Section title="Why the data is curated by hand">
