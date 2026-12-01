@@ -281,10 +281,9 @@ function todayTixRush(
  * A row is checked() when the official page states its seller, price and
  * window. A ticket limit or claim time appears only where the page states
  * one. Anything short of that is unverified() with the reason, and sends no
- * alerts. Two Strangers (closing 2026-11-29, with a $48 lottery and $42 rush
- * on its site) is deliberately absent. Programs of closed shows are removed
- * rather than kept: the feed, banner, trip planner and push cron read every
- * program.
+ * alerts. Two Strangers closed on Broadway on 2026-11-29, so it has no rows.
+ * Programs of closed shows are removed rather than kept: the feed, banner,
+ * trip planner and push cron read every program.
  */
 export const PROGRAMS: readonly Program[] = [
   // billycrystal860.com FAQ: "$59 digital lottery tickets are available for
