@@ -507,8 +507,9 @@ export const PROGRAMS: readonly Program[] = [
   // galileomusical.com/tickets: lottery "open at 12 AM ET one day prior ...
   // selected on the same day at 10 AM and 3 PM ET and will have five hours to
   // claim ... up to two tickets at $45"; rush $45 "when the box office opens",
-  // two per person. Box office "Monday - Saturday: 10:00 AM - 6:00 PM |
-  // Sunday: Closed", though the calendar has Sunday shows.
+  // two per person. Box office (changed by 2026-12-01; was Mon–Sat 10–6,
+  // closed Sunday): "Monday-Saturday: 10:00 AM-8:00 PM, Sunday: 12:00 PM-6:00
+  // PM".
   checked(
     "https://galileomusical.com/tickets",
     telechargeLottery("galileo", 45, { maxTickets: 2, claimHours: 5 }),
@@ -521,10 +522,7 @@ export const PROGRAMS: readonly Program[] = [
       45,
       "Shubert Theatre",
       2,
-      hours(
-        "From box-office opening until sold out; the site lists the box office as closed Sundays",
-        [MONDAY_TO_SATURDAY, "10:00", "18:00"],
-      ),
+      standardHours(),
       "First come, first served.",
     ),
   ),
