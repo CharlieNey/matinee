@@ -1,11 +1,10 @@
 # Matinee Design Language
 
 Began in July 2026 as a UI clone of the Theatr iOS app, built from screenshots to learn how the app was designed (reference screenshots kept locally in `reference/theatr-screens/`, captured 2026-07-15). Within two days the resale marketplace was removed and the product rebuilt around official rush, lottery and cheap-seat programs; the design language has since diverged too, see §12.
-This file is the source of truth for every screen we build. When in doubt, match the screenshots;
-when the screenshots are silent, follow the rules here.
+This file is the source of truth for every screen we build.
 
 **Essence in one line:** a warm, poster-forward interface that feels like a playbill, not a stock app —
-cream paper, espresso ink, one loud vermilion, and show art doing all the decorating.
+ivory paper, wine ink, one crimson accent, and show art doing all the decorating.
 
 ---
 
@@ -13,36 +12,31 @@ cream paper, espresso ink, one loud vermilion, and show art doing all the decora
 
 ### Core palette
 
-Hex values are **pixel-sampled from the screenshots** (PIL, solid fill regions), not estimates.
-
-> **Theme note (2026-07-16):** these espresso values are the *reference* palette
-> from the iOS screenshots. The live app now wears **House Velvet in both layout
-> modes** (§12) — the tokens below are semantic roles, and their current values
-> are the velvet column of §12's table. The study palette is retired.
+Values live once in `globals.css` `@theme` as semantic roles (House Velvet, §12). Never hardcode a theme hex in a component.
 
 | Token | Hex | Usage |
 |---|---|---|
-| `cream` | `#F4F3F2` | App background (light surfaces). Never pure white page bg |
-| `paper` | `#FFFFFF` | Cards, sheets, tab bar, filter pills — anything that "sits on" cream |
-| `ink` | `#200604` | Primary text, active icons, toggle-on track. A near-black espresso red — never `#000` |
-| `ink-soft` | `#8A8380` | Secondary text: criteria lines, timestamps, "Broadway · Musical" |
-| `ink-faint` | `#B9B4B1` | Placeholders, disabled, empty-state text |
-| `espresso` | `#220C06` | Dark surface base (profile header); pairs with `espresso-glow` gradient |
-| `espresso-glow` | `#43230C` | Top of the profile-header gradient (see rule below) |
-| `espresso-raised` | `#4E3D38` | Pills/buttons sitting on the dark identity surface |
-| `vermilion` | `#D7492B` | THE accent. Primary CTA fill, Sell button. Measured identical on both |
-| `blush` | `#F7EAE7` | Tinted info banner bg ("Your Notify Matches") |
-| `card-inset` | `#E9E6E6` | Inset cards on white (show rows inside timeline cards) |
-| `gold` | `#F4AA1B` | Praise/recommend accents ("Recommend it" 👍), ratings — icons & fills only |
-| `gold-ink` | `#8F6600` | Gold for **text** on light grounds (gold itself is ~2:1 there; gold-ink holds ≥4.5:1) |
-| `sage` / `sage-ink` | `#DEE8DA` / `#3F5C46` | Positive/quiet-confirmation tint: "Public" visibility pill (log screen), "Below face" price chips. Never a CTA |
-| `line` | `#E7E4E3` | Hairline dividers on light; use `#FFFFFF14` on espresso |
+| `cream` | `#F5EFE3` | Ivory page: the programme paper. Never pure white page bg |
+| `paper` | `#FFFFFF` | Sheets, the tab bar, anything that "sits on" the page |
+| `ink` | `#241418` | Primary text, active icons. A wine-cast near-black — never `#000` |
+| `ink-soft` | `#746267` | Secondary text: program details, checked dates, "Broadway · Musical" |
+| `ink-faint` | `#78676B` | Placeholders, disabled text, inactive tabs |
+| `velvet` | `#3A0D19` | The dark identity surface (profile header); pairs with `velvet-glow` |
+| `velvet-glow` | `#5A1A2A` | Top of the profile-header gradient (see rule below) |
+| `velvet-raised` | `#6B2A3A` | Buttons sitting on the dark identity surface |
+| `crimson` | `#A61E33` | THE accent: the primary action ("Log a show", "Follow a show") |
+| `blush` | `#F6E7E3` | Tinted info and warning panels |
+| `inset` | `#ECE4D4` | Quiet fills on paper (the active Interested state) |
+| `gold` | `#C9A227` | Gilt: praise, stage light and live urgency — icons and fills only |
+| `gold-ink` | `#7D6415` | Gilt for **text** on light grounds (≥4.5:1) |
+| `sage` / `sage-ink` | `#DEE8DA` / `#3F5C46` | Quiet positive confirmation. Never an action |
+| `line` | `#E6DECF` | Hairline rules on ivory; use `#FFFFFF14` on velvet |
 
 ### Rules
 
-- **One accent.** Vermilion appears at most twice per screen (usually one primary CTA plus one urgent state). Everything else earns attention through type weight and poster art.
+- **One accent.** Crimson appears at most twice per screen (usually one primary CTA plus one urgent state). Everything else earns attention through type weight and poster art.
 - **Warm grays only.** Every neutral carries a brown/red cast. No cool grays, no blue-grays.
-- **Dark surfaces are brown, not black.** The profile header is *top-lit*: a vertical gradient from `espresso-glow #43230C` at the very top down to `espresso #220C06` where the light sheet begins — like stage lighting falling off. White text at 100%, secondary at 60% white.
+- **Dark surfaces are wine, not black.** The profile header is *top-lit*: a vertical gradient from `velvet-glow` at the very top down to `velvet` where the light sheet begins — like stage lighting falling off. White text at 100%, secondary at 60% white.
 - **Poster art is the color system.** UI chrome stays quiet so show art (any palette) never clashes.
 - **Poster art is never cropped** (2026-12-01). Most art is a 1200x630 share image whose title spans the width, so a crop cuts the title. Every frame shows the whole image (`object-contain`) and paints any bare edge in that edge's own colour (`src/lib/posterArt.json`, from `scripts/poster-art.mjs`). Frames come in three shapes: **wide** (1.91:1; Discover rows and shelves, Trip, Log, the map sheet, the diary ticket), **square** (small fixed slots, share images) and **own** (the show page). A show without art gets its title in Fraunces on a flat colour from its palette.
 
@@ -50,29 +44,26 @@ Hex values are **pixel-sampled from the screenshots** (PIL, solid fill regions),
 
 ## 2. Typography
 
-iOS app uses SF Pro. Matinee uses **Schibsted Grotesk** with `-0.01em` tracking on headings. House Velvet adds two serif tiers in **both modes** (see §12): `display` (the big page titles) uses **Bodoni Moda**; `title`, show titles and section heads use **Fraunces** (`font-heading`), whose optical size keeps it solid at 20–26px where Bodoni's hairlines vanish (Charlie, 2026-11-28). Both have tracking reset to 0 and lining figures. Everything from `heading` down stays grotesque.
+Matinee uses **Schibsted Grotesk** with `-0.01em` tracking on headings. House Velvet adds two serif tiers in **both modes** (see §12): `display` (the big page titles) uses **Bodoni Moda**; `title`, show titles and section heads use **Fraunces** (`font-heading`), whose optical size keeps it solid at 20–26px where Bodoni's hairlines vanish (Charlie, 2026-11-28). Both have tracking reset to 0 and lining figures. Everything from `heading` down stays grotesque.
 
 | Style | Size / weight / line-height | Where seen |
 |---|---|---|
-| `display` | 34px / 800 / 1.1 | Page-level toggles ("Buy" on Orders), profile name |
-| `title` | 22px / 700 / 1.2 | Card titles ("The Lost Boys"), section heads ("Notify Alerts") |
-| `heading` | 20px / 700 / 1.25 | Screen titles ("Your Notify"), date markers ("Dec 30") |
-| `body` | 17px / 400 / 1.4 | Criteria lines, descriptions |
+| `display` | 34px / 800 / 1.1 | Page titles ("Discover", "Rush & Lottery") |
+| `title` | 22px / 700 / 1.2 | Show titles, section heads ("Ways to save") |
+| `heading` | 20px / 700 / 1.25 | Back-header titles ("Trip mode"), diary date markers |
+| `body` | 17px / 400 / 1.4 | Program details, descriptions |
 | `body-strong` | 17px / 600 / 1.4 | Prices ("$49"), stat numbers, tab labels |
-| `caption` | 14px / 400 / 1.35 | Timestamps ("1h ago"), "each", helper text |
+| `caption` | 14px / 400 / 1.35 | Checked dates, helper text |
 | `label` | 12px / 500 / 1.2 | Tab-bar labels, badges |
 
 Rules:
-- Numbers get emphasis, words around them don't: **$49** each · **16** matches · **1** Following.
-- Inactive siblings of an active element drop to `ink-soft` at the *same* size/weight-1 (see Buy/Sell, Activity/Listing/Collection) — selection is shown by color + underline, not size change.
+- Numbers get emphasis, words around them don't: lottery **$49** · **29** open now.
+- Inactive siblings of an active element drop to `ink-soft` at the *same* size/weight-1 (see the profile tabs and the filter words) — selection is shown by color + underline, not size change.
 - Sentence case everywhere. No ALL-CAPS labels anywhere in the app — with
   **one exception** (added 2026-07-17): the `.eyebrow` section introducer
   (§13), the printed program's tracked small-caps section head. Eyebrows are
   for content-section heads on browse/editorial surfaces only; buttons,
-  tabs, badges, and page titles stay sentence case. This deliberately
-  amends the rule inherited from the reference iOS app — the caps ban was
-  stock-app DNA, and the program-page convention is the identity we
-  actually want.
+  tabs, badges, and page titles stay sentence case.
 
 ---
 
@@ -85,7 +76,7 @@ Rules:
 | `r-thumb` | 12px | Poster thumbnails |
 | `r-card` | 20px | Cards, banners, list containers |
 | `r-pill` | 999px | Buttons, filter chips, toggles, Edit Profile |
-| `r-sheet` | 24px top corners | Light sheet sliding over espresso header |
+| `r-sheet` | 24px top corners | Bottom sheets, and the light sheet over the velvet header |
 
 Elevation: essentially **flat**. Cards separate from cream by being white, not by shadow. Max allowed: `0 1px 3px rgb(43 29 22 / 0.06)` on floating navigation and dialogs. Never stack shadows.
 
@@ -95,27 +86,28 @@ Elevation: essentially **flat**. Cards separate from cream by being white, not b
 
 - Outline style, ~1.8px stroke, rounded caps — **Lucide** matches well on web.
 - 24px default, 20px inside pills, 28px in tab bar.
-- Icons always accompany their label in pills/CTAs (calendar + "Date & Time", plus + "Add Notify Alert"); icons stand alone only in the top utility row (mail, gear, share) and card action corners (trash, pencil, bookmark).
-- Ticket motif is the brand's recurring glyph: empty states, the wordmark, Orders tab.
+- Icons always accompany their label in buttons (plus + "Follow a show"); icons stand alone only in the top utility row (gear, share) and card action corners (trash, pencil, bookmark).
+- The phone tab bar is one outline set (theatre masks, notebook, bolt, person); the active tab draws a heavier stroke.
+- The ticket is the brand's glyph: the wordmark and the diary ticket.
 
 ---
 
 ## 5. Core components
 
-### Primary CTA ("Add Notify Alert")
-Full-width pill. `vermilion` fill, white 17px/600 text, leading icon, 56px tall, 16px side margins. One per screen, pinned near the thumb zone. Press state: darken 8%, scale 0.98.
+### Primary CTA ("Follow a show")
+Full-width pill. `crimson` fill, white 17px/600 text, leading icon, 56px tall, 16px side margins. One per screen, pinned near the thumb zone. Press state: darken 8%, scale 0.98.
 
-### Filter chip ("Date & Time ▾")
+### Filter chip
 White pill on cream, 48px tall, 16px side padding, `ink` 17px/600, leading icon + trailing chevron. No border; separation from bg is the white fill alone. Horizontal row, 8–10px gaps, scrolls if overflowing.
 
-### Card (Notify alert, listing)
+### Card (a followed show)
 White, `r-card`, 16–20px padding. Anatomy: poster thumb left (72px, `r-thumb`) → text block (title 22/700, meta 17/400 `ink-soft`, max 2 lines, ellipsis) → control right (toggle, top-aligned). Card-level actions (trash, pencil) sit bottom-right *below* a full-width hairline `line`, 24px icons in `ink-soft`, 24px apart.
 
 ### Inset row (show inside a timeline/list)
 `card-inset` fill, `r-card` 16px, poster thumb 56px, title 17/600, meta 14 `ink-soft` ("Broadway · Musical" — always `Venue-tier · Genre` with a middot), bookmark icon right in `ink-soft`.
 
 ### Toggle
-iOS-style, 52×32px. On: `espresso` track, white thumb. Off: `#D9D4CF` track. Never vermilion — the accent is reserved for actions, not state.
+iOS-style, 52×32px. On: `velvet` track, white thumb. Off: `#D9D4CF` track. Never crimson — the accent is reserved for actions, not state.
 
 ### Catalog card (Discover browse grid)
 A programme listing answering with curated data (`ShowCard`, Phase 14; rows since 2026-12-01): one show per row, hairline `line` under each, one column (web: two ≥1024px). The whole art on the left in a wide frame (148px; web 220px, hover zooms 1.03 inside its static frame), then the title (Fraunces 20/700, web 22, up to two lines) and the **answer row** — program kind 14 `ink-soft` + **$40** 19/700 (fallbacks: "face value **$119**", bold "Free") with a quiet right-aligned caption ("On TKTS today" / "+2"). Numbers stay grotesque — a serif-numerals experiment was tried and rejected (2026-07-17): Playfair digits read decorative where the answer row needs to read instant. The answer row is schedule-agnostic: whether a window is open lives on /rush and the show page, never here.
@@ -132,22 +124,22 @@ White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush
 17/600, active `ink` with 2px `ink` underline sitting on the container's hairline; inactive `ink-soft`. 32px gaps, left-aligned.
 
 ### Timeline (activity feed)
-Left rail: 10px dot + 1.5px vertical line in `line` color. Entries: date 20/700 → action line ("Marked as attended" 17 `ink-soft`, optional gold suffix chip "👍 Recommend it" 15/600 `gold`) → inset row(s). Year marker 17 `ink-faint` when it changes. Milestones close the rail: "First day on Matinee! 🎉".
+Left rail: 10px dot + 1.5px vertical line in `line` color. Entries: date 20/700 → action line ("Seen · Loved it" 17 `ink-soft`; the sentiment word in `gold-ink` when it's praise) → the diary ticket. Year marker 17 `ink-faint` when it changes.
 
 ### Empty state
-Centered, upper-third: outline glyph 64px `ink-faint` → "Nothing here yet…" 20/400 `ink-faint` → underlined `ink` link to the escape action ("See today's windows"). No illustration sets, no mascots.
+A plain line in `ink-soft` (default "Nothing to show.") and one underlined `ink` way forward ("Find a show"). No default icon, no ellipsis, no illustrations or mascots.
 
-### Log screen (diary entry — from live app, July 2026)
-Back arrow left, **Publish** (or **Save** while editing) as bare vermilion text top-right. Stacked white cards with hairline-divided rows: what-you-saw (88px wide poster + title + venue; editable performance date; optional seat/section). "Share your thoughts" contains the 3-option sentiment row, free text, outlined `# Tag` chips, photo upload, and Public/Private visibility. A separate Private note card stays local. Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
+### Log screen (diary entry)
+Back arrow left, **Save** as bare crimson text top-right. Stacked white cards with hairline-divided rows: what-you-saw (88px wide poster + title + venue; editable performance date; optional seat/section). "What you thought" holds the sentiment (three words, Loved it / It was fine / Not for me, the chosen one underlined in ink), free text, outlined `# Tag` chips, photo upload, and whether the thoughts show on your profile. A separate Private note card stays local. Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
 
 ### Diary ticket (timeline entry — reshaped 2026-07-17)
-Diary-logged attendance renders as a **ticket**, not a card-in-a-card: white `r-card` with everything typeset flat on the paper. **Body**: poster, title, `Tier · Genre · Venue`, public thoughts, optional photo, and tags. **Tear line** (§13): the `.ticket-tear` strip is CSS-masked so its edge notches and punch holes reveal the page beneath. **Stub**: seat (or “Seat not recorded”), private note, then quiet Share / Edit / Delete actions. Delete is reversible through the toast Undo action. Sentiment remains on the “Marked as attended” line. Timeline order follows performance date rather than publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
+Diary-logged attendance renders as a **ticket**, not a card-in-a-card: white `r-card` with everything typeset flat on the paper. **Body**: poster, title, `Tier · Genre · Venue`, public thoughts, optional photo, and tags. **Tear line** (§13): the `.ticket-tear` strip is CSS-masked so its edge notches and punch holes reveal the page beneath. **Stub**: seat (or “Seat not recorded”), private note, then quiet Share / Edit / Delete actions. Delete is reversible through the toast Undo action. Sentiment sits on the “Seen” line. Timeline order follows performance date rather than publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
 
 ### Interested control (standardized 2026-07-17)
-One component (`InterestedButton`), one vocabulary: the state is **"Interested"** everywhere — button label, section heads, collection row, Trip toggle, the feed's "Marked interested". The word "saved" is reserved for money ("saved $18 vs face"). Anatomy: Bookmark glyph, filled when active. Two placements: **pill** (show page — idle `espresso` fill/white text inviting the action, active quiet `inset`/`ink`, the follow button's grammar; never vermilion) and **icon** (card action corner, `ink-soft`, fill = state). Counts read "N shows" (Interested) / "N logged" (Attended).
+One component (`InterestedButton`), one vocabulary: the state is **"Interested"** everywhere — button label, section heads, collection row, Trip toggle. The word "saved" is reserved for money ("saved $18 vs face"). Anatomy: Bookmark glyph, filled when active. Two placements: **pill** (show page — idle `velvet` fill/white text inviting the action, active quiet `inset`/`ink`, the follow button's grammar; never crimson) and **icon** (card action corner, `ink-soft`, fill = state). Counts read "N shows" (Interested) / "N logged" (Attended).
 
 ### Share action (standardized 2026-07-17)
-One component (`ShareButton`): Forward glyph + a verb-first "Share …" label, always. **primary** = the full-width vermilion CTA (Wrapped, win card); **quiet** = caption text action on keepsakes (diary stub); **icon** = top utility row, label becomes the aria-label.
+One component (`ShareButton`): Forward glyph + a verb-first "Share …" label, always. **primary** = the full-width crimson CTA (Wrapped, win card); **quiet** = caption text action on keepsakes (diary stub); **icon** = top utility row, label becomes the aria-label.
 
 ### Collection tab (live data, 2026-07-17)
 The Collection tab is state-backed: **Your ranking** is user-curated (binary matchups place new shows, then drag handles fine-tune the order), **Interested** is the bookmark set, and **Attended** combines editable diary entries with pre-app history. Ranking persists as slugs. Wrapped lives in the profile header.
@@ -158,24 +150,24 @@ The Collection tab is state-backed: **Your ranking** is user-curated (binary mat
 
 1. **Poster-first.** Every show reference carries its art. Text-only show mentions are a bug.
 2. **Outcomes as overlay.** State stamps itself on art (the Collection's bookmark/star covers, the win card's price-vs-face) — the app brags in place, not in copy.
-3. **Warm authority, light celebration.** Copy is plain and warm ("Nothing here yet…", "First day on Matinee! 🎉"). Exactly one emoji allowed per screen, only for milestones.
-4. **Dark = identity, light = commerce.** Espresso surfaces frame *you* (profile); cream/white frames *inventory*. Keep that split when inventing screens.
+3. **Warm authority, light celebration.** Copy is plain and warm ("Nothing to show.", "Seen · Loved it"). At most one emoji per screen, and only for a won lottery.
+4. **Dark = identity, light = commerce.** Velvet surfaces frame *you* (profile); cream/white frames *inventory*. Keep that split when inventing screens.
 5. **Controls are pills, content is cards.** If it's tappable chrome it's a pill; if it's a thing it's a rounded card.
-6. **One thumb, one action.** A screen gets at most one full-width vermilion CTA, always reachable one-handed.
+6. **One thumb, one action.** A screen gets at most one full-width crimson CTA, always reachable one-handed.
 7. **State lives in color, not layout.** Active/inactive never reflows — only ink shifts (see tabs, filter chips).
 
 ---
 
 ## 7. Motion
 
-Nothing in the screenshots suggests exuberant motion; keep it iOS-quiet:
+Motion stays quiet:
 - Standard transitions 200–250ms, `ease-out`; sheet slide-ups 300ms.
 - Toggle thumb 150ms; press states scale 0.98.
 - Count-ups, where used, run once on first render (400ms), never loop.
 - Respect `prefers-reduced-motion`: swap movement for opacity fades.
 - **The win burst** — the one sanctioned loud moment: a lottery win fires a
   one-shot confetti popper over the win sheet (~2s, two poppers from the
-  bottom corners, paper strips in vermilion/gold/cream). Runs once per open,
+  bottom corners, paper strips in crimson/gold/cream). Runs once per open,
   never loops, skipped entirely under `prefers-reduced-motion`. Celebration
   is reserved for a won lottery; nothing else earns confetti.
 
@@ -210,10 +202,10 @@ Route changes use the View Transitions API (React `<ViewTransition>`,
 
 ## 8. Accessibility
 
-- `ink` on `cream` = ~13:1 ✓. `ink-soft` on `cream` = ~4.6:1 — body-size only, never under 14px. Exception: the `.eyebrow` (§13) runs 13px in `ink-soft` — 600-weight tracked caps have the apparent size of 15px+ text, and 4.6:1 still clears WCAG AA's 4.5:1 for normal text.
-- Never set text over poster art without the 35% espresso scrim.
+- `ink` on `cream` = 15.4:1 ✓. `ink-soft` on `cream` = 5.0:1 — body-size only, never under 14px. Exception: the `.eyebrow` (§13) runs 13px in `ink-soft` — 600-weight tracked caps have the apparent size of 15px+ text, and 4.6:1 still clears WCAG AA's 4.5:1 for normal text.
+- Never set text over poster art without the 35% velvet scrim.
 - Touch targets ≥ 44px; pills already comply (48–56px).
-- White on vermilion `#D7492B` = ~3.9:1 — fine for 17px/600 button text + icon, don't use vermilion for small body text.
+- White on crimson `#A61E33` = 7.4:1 ✓ at every size.
 - Toggle state must not rely on color alone (thumb position carries it) ✓.
 
 ---
@@ -225,8 +217,8 @@ Route changes use the View Transitions API (React `<ViewTransition>`,
 colors: {
   cream: '#F5EFE3',
   ink: { DEFAULT: '#241418', soft: '#746267', faint: '#78676B' },
-  espresso: { DEFAULT: '#3A0D19', glow: '#5A1A2A', raised: '#6B2A3A' },
-  vermilion: { DEFAULT: '#A61E33', pressed: '#8C1729' },
+  velvet: { DEFAULT: '#3A0D19', glow: '#5A1A2A', raised: '#6B2A3A' },
+  crimson: { DEFAULT: '#A61E33', pressed: '#8C1729' },
   blush: '#F6E7E3',
   inset: '#ECE4D4',
   gold: '#C9A227',
@@ -255,9 +247,9 @@ The app has **two layouts, chosen by the screen width alone**: the phone layout 
 - Four-slot tab bar along the bottom with a flush Log action (§5); `BackHeader` on detail screens; the show's art above its title on show pages.
 
 **Web layout** (768px and up):
-- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
+- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a crimson "Log a show" action.
 - **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog list goes to two columns (≥1024px), rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a hero: the art at its own shape (440px wide; 300px high at most on a phone, where it sits above the title), then the display title and house.
-- **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the espresso header reads as a card, not a banner.
+- **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the velvet header reads as a card, not a banner.
 - The rule of thumb when adding screens: *commerce breathes, identity stays intimate.*
 
 ---
@@ -273,7 +265,7 @@ gradient / plain cream) when WebGL is missing. Library:
 | Surface | Treatment | Component |
 |---|---|---|
 | Show hero (web) | Show's key art behind fluted glass; palette mesh for typographic tiles; cream wash keeps ink readable | `HeroBackdrop` |
-| Profile espresso header | **Follow spot**: elliptical tungsten pool settled over avatar + name, corners in shadow, slow opacity breathing (the CSS gradient is the fallback) | `FollowSpot` |
+| Profile velvet header | **Follow spot**: elliptical tungsten pool settled over avatar + name, corners in shadow, slow opacity breathing (the CSS gradient is the fallback) | `FollowSpot` |
 | Rush closes-soon chips | **Marquee pulse**: warm gold chip + pulsing halo — glow as live urgency signal, not decoration (CSS, not WebGL: many small chips would exhaust GL contexts) | `.marquee-pulse` |
 | Cream page background | Static inline-SVG noise at 3.5% opacity under content — cards stay clean paper on grainy stock without a global WebGL bundle/context | `body::before` in `globals.css` |
 
@@ -296,28 +288,26 @@ Rules:
 
 ## 12. House Velvet — the theme
 
-Chosen 2026-07-16 (replacing the espresso feel Charlie wasn't sold on), and
-extended to **both layout modes** later the same day: the app wears **the
-inside of a Broadway house** — ivory program pages for commerce, crimson
-velvet for identity, gold leaf where espresso had gold. The reference
-espresso palette survives only as documentation (§1) and screenshots.
+Chosen 2026-07-16 for every layout: the app wears **the inside of a
+Broadway house** — ivory program pages for commerce, crimson velvet for
+identity, gold leaf for praise and light.
 
 **Mechanism:** design tokens are *semantic roles*, valued once in
-`globals.css` `@theme`. Utilities like `bg-espresso` read as "dark identity
+`globals.css` `@theme`. Utilities like `bg-velvet` read as "dark identity
 surface" — velvet-colored everywhere. Never hardcode a theme hex in a
 component; JS-side colors (shaders, share cards) use the same velvet hexes.
 
-| Role token | Espresso (retired reference) | Current (velvet, both modes) |
-|---|---|---|
-| `cream` | `#F4F3F2` cream | `#F5EFE3` ivory |
-| `ink` | `#200604` espresso ink | `#241418` wine ink |
-| `espresso` / `-glow` / `-raised` | `#220C06` / `#43230C` / `#4E3D38` | `#3A0D19` / `#5A1A2A` / `#6B2A3A` velvet |
-| `vermilion` / `-pressed` | `#D7492B` / `#BC3C21` | `#A61E33` / `#8C1729` crimson |
-| `ink-soft` / `ink-faint` | `#8A8380` / `#B9B4B1` | `#746267` / `#78676B` (both WCAG AA on ivory) |
-| `gold` / `gold-ink` | `#F4AA1B` / `#8F6600` | `#C9A227` gilt / `#7D6415` |
-| `line` / `inset` / `blush` | cool-cream tints | ivory-warm tints (`#E6DECF` / `#ECE4D4` / `#F6E7E3`) |
+| Role token | Value |
+|---|---|
+| `cream` | `#F5EFE3` ivory |
+| `ink` | `#241418` wine ink |
+| `velvet` / `-glow` / `-raised` | `#3A0D19` / `#5A1A2A` / `#6B2A3A` |
+| `crimson` / `-pressed` | `#A61E33` / `#8C1729` |
+| `ink-soft` / `ink-faint` | `#746267` / `#78676B` (both WCAG AA on ivory) |
+| `gold` / `gold-ink` | `#C9A227` gilt / `#7D6415` |
+| `line` / `inset` / `blush` | ivory-warm tints (`#E6DECF` / `#ECE4D4` / `#F6E7E3`) |
 
-**Type:** two serif tiers in both modes. Bodoni Moda (`--font-display`,
+**Type:** two serif tiers in every layout. Bodoni Moda (`--font-display`,
 Didot fallback) on `.text-display`, the big page titles, and on the
 wordmark. Fraunces (`--font-heading`) on `.text-title`, show titles, section
 heads, the profile name and Discover's open count (`font-heading`): chosen

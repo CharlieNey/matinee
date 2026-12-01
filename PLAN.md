@@ -1,4 +1,4 @@
-# Plan: Matinee — from design study to portfolio product
+# Plan: Matinee
 
 *Working plan, revised 2026-07-16. Grounded in RESEARCH.md (feasibility/APIs), MARKET.md (market & sentiment), and DATA.md (public data inventory). Portfolio piece, web-first.*
 
@@ -9,7 +9,7 @@ Keep the design language; make four things real, in this order of importance:
 1. A **curated rush/lottery layer** with live open/closed statuses, deadline countdowns, and deep links — the differentiator no competitor does well.
 2. **Real show data** — Ticketmaster Discovery API where it has coverage, curated data everywhere else.
 3. **Working notifications** for lottery/rush deadlines.
-4. **A standout presentation layer** (added 2026-07-16): theater-district map, responsive web mode, and colophon — the reframe from "clone with extras" to "the live board for Broadway rush & lotteries, in a design shell I reverse-engineered."
+4. **A standout presentation layer** (added 2026-07-16): theater-district map, responsive web mode, and colophon: "the live board for Broadway rush & lotteries."
 
 All purchasing happens via deep links out. We are the index, never the checkout.
 
@@ -65,7 +65,7 @@ Freshness mechanics (portfolio-visible honesty):
 
 **Built 2026-07-16.** Remaining is one-time provisioning only (Supabase project + migration, Vercel env vars, GitHub Actions secrets) — steps in README §Notifications. Email fallback (Resend) not built; still optional.
 
-Success bar (added 2026-07-16): **real users.** Even ~30 theatergoers relying on deadline alerts is what separates "portfolio demo" from "product with users" — no clone has that story. Requires the public-deploy blockers resolved (open questions 4–5).
+Success bar (added 2026-07-16): **real users.** Even ~30 theatergoers relying on deadline alerts is what separates "portfolio demo" from "product with users". Requires the public-deploy blockers resolved (open questions 4–5).
 
 - Web push via service worker + PWA manifest (iOS requires installed PWA): "lottery opens/closes soon" for followed shows.
 - Requires minimal persistence for push subscriptions + a cron to evaluate schedules: Vercel KV or Supabase, whichever is less ceremony.
@@ -82,7 +82,7 @@ Free-tier findings (verified 2026-07-16):
 
 **Built 2026-07-16; the switch was removed 2026-12-01, and the layout now follows the screen width (DESIGN.md §10).** Pre-paint `html[data-layout]` script + `web:`/`mobile:` Tailwind variants; WebNav top bar; floating Phone/Web pill (≥1024px); inventory pages wide (1160px, grids 2→4 col), identity pages narrow (560px). DESIGN.md §10 defines both modes. Gotcha for posterity: Turbopack's persistent cache served stale Tailwind output after `@custom-variant` was added — `rm -rf .next` fixed it.
 
-- **Mobile mode**: the current experience — centered 430px phone column, floating tab bar. Stays pixel-faithful to the reference screenshots.
+- **Mobile mode**: the current experience — centered 430px phone column, floating tab bar.
 - **Web mode**: a real responsive web app — nav rail/top bar, multi-column feeds, poster-hero show pages.
 - Toggle is a persistent UI control (and remembered per visitor); components and tokens are shared, only layout shells differ.
 - Rewrite DESIGN.md's viewport section ("this is a phone product…") to define both modes and the toggle.
@@ -95,7 +95,7 @@ prototype history. The notes below document the experiment, not current UI.
 
 *Added 2026-07-16. The rush layer is invisible outside program windows — a visitor landing at 3pm sees a dead board. Fix: let them move the clock.*
 
-**Built 2026-07-16.** `DemoTimeProvider` holds one `offsetMs` (sessionStorage, per-tab); `useNow()` carries it, so RushBanner/RushFeed/ShowPrograms re-derive instantly. Floating bottom-left control: live pill (clock + time) → card with 7 day chips + 5-min slider + "Back to live"; simulated state = espresso pill + gold dot + "· demo" label. Verified: 50 open at 12:32 PM → 2 open at 11:55 PM (only the genuinely overnight windows), persistence across reload, reset to live. Server-side push pipeline intentionally unaffected.
+**Built 2026-07-16.** `DemoTimeProvider` holds one `offsetMs` (sessionStorage, per-tab); `useNow()` carries it, so RushBanner/RushFeed/ShowPrograms re-derive instantly. Floating bottom-left control: live pill (clock + time) → card with 7 day chips + 5-min slider + "Back to live"; simulated state = velvet pill + gold dot + "· demo" label. Verified: 50 open at 12:32 PM → 2 open at 11:55 PM (only the genuinely overnight windows), persistence across reload, reset to live. Server-side push pipeline intentionally unaffected.
 
 - **Global `now` override**: a demo-time control (a draggable "It's 9:47 AM" pill / day scrubber) that feeds `useNow()`. Every status, countdown, and feed section re-derives instantly because the status engine is already a pure function of `now` — this is the payoff of that design.
 - Scrubbing across a day flips the whole board open → closes-soon → closed: the demo moment for screen recordings and portfolio visitors.
@@ -159,7 +159,7 @@ prototype history. The notes below document the experiment, not current UI.
 
 ## Phase 10 — True-cost fee transparency
 
-*Added 2026-07-16, from MARKET.md: fees are the #1 complaint against every platform (Telecharge ~$13.25/ticket + $3/order; the real Theatr's fee creep is its top user gripe). The FTC Junk Fees Rule (May 2025) made all-in pricing the industry norm — we match it.*
+*Added 2026-07-16, from MARKET.md: fees are the #1 complaint against every platform (Telecharge ~$13.25/ticket + $3/order; on the resale apps, fee creep is the top user gripe). The FTC Junk Fees Rule (May 2025) made all-in pricing the industry norm — we match it.*
 
 - **Curated fee table** (`src/lib/fees.ts`): per-platform fee schedules as ranges where they vary, `lastVerified`-stamped, always labeled *approximate*.
 - **UI**: all-in estimates on official-ticketer cards and program cards — "$49 + ~$16 fees ≈ $65 at Telecharge" — degrading to face value where fee data is unknown. Never present an estimate as a quote.
@@ -168,7 +168,7 @@ prototype history. The notes below document the experiment, not current UI.
 
 ## Phase 11 — Diary artifacts & sharing
 
-*Added 2026-07-16. The Goodreads/Letterboxd question, answered: **single-player diary + shareable artifacts, zero accounts.** The sharing impulse is real (win screenshots get posted to r/Broadway; Instagram is the #1 theater info source; personal recommendation is the top show-choice factor — MARKET.md), but a follow-graph social network is rejected: the diary niche is crowded (Show-Score, Mezzanine, StagePort, the real Theatr's own community layer), a network at n≈0 demos as a ghost town, and accounts/moderation/persistent user data break the project's near-zero-ops shape.*
+*Added 2026-07-16. The Goodreads/Letterboxd question, answered: **single-player diary + shareable artifacts, zero accounts.** The sharing impulse is real (win screenshots get posted to r/Broadway; Instagram is the #1 theater info source; personal recommendation is the top show-choice factor — MARKET.md), but a follow-graph social network is rejected: the diary niche is crowded (Show-Score, Mezzanine, StagePort, Theatr's own community layer), a network at n≈0 demos as a ghost town, and accounts/moderation/persistent user data break the project's near-zero-ops shape.*
 
 - **Win card**: tapping "I won" (Phase 8 substrate) generates a share image — poster tile, "$10 lottery · face value $189", date. The artifact people already screenshot into group chats and stories; the app's only organic growth mechanism.
 - **Ticket-stub share images**: the diary's existing stub cards get "share as image."
@@ -215,7 +215,7 @@ Follow-ups (researched 2026-07-16, DATA.md §TKTS alternatives — no third part
 
 ## Phase 14 — Retire the marketplace (the pivot)
 
-*Added 2026-07-16. The last vestige of the clone era goes: no in-app buying or selling, at all. The Goal section's architecture ("we are the index, never the checkout") already governs everything built since Phase 1 — the P2P marketplace is the one surface that contradicts it, and the only surface that can never run on real data (every listing is seed fiction; every "sale" a simulate button). For the intended audience it's also the weakest exhibit: it re-shows Theatr's founder her own product — including the fee surface her users complain about most (MARKET.md) — instead of the layer her app is missing. With the Matinee rename and House Velvet already shipped, this completes the clone→product arc: Matinee becomes purely the companion — discovery, rush/lottery, official-ticketer clarity, TKTS, diary.*
+*Added 2026-07-16. No in-app buying or selling, at all. The Goal section's architecture ("we are the index, never the checkout") already governs everything built since Phase 1 — the P2P marketplace is the one surface that contradicts it, and the only surface that can never run on real data (every listing is seed fiction; every "sale" a simulate button). It is also the weakest exhibit: resale is a crowded, fee-heavy business (MARKET.md), and the layer nobody offers is the one Matinee is for. With the Matinee rename and House Velvet already shipped, Matinee becomes purely the companion — discovery, rush/lottery, official-ticketer clarity, TKTS, diary.*
 
 **A. IA — Discover becomes home**
 - The merged Discover page lives at `/` (move `discover/page.tsx` content into `(tabs)/page.tsx`); the Marketplace home and its `SellingFastShelf` are deleted.
@@ -260,7 +260,7 @@ Follow-ups (researched 2026-07-16, DATA.md §TKTS alternatives — no third part
 - `/about` colophon: the "deliberately didn't build" section gains its fourth rejection — the resale marketplace itself, with one honest line about why the demo dropped it (couldn't be real; the reference app already does it well — attribution stays).
 
 **H. Docs & follow-through**
-- README + DESIGN.md: prune marketplace-page references (the espresso reference-screens section in DESIGN.md §1 stays — it documents the starting point, which is now part of the story).
+- README + DESIGN.md: prune marketplace-page references.
 - This file: Notes section's seller-pipeline caveat superseded (done below); open question 2 resolved (Rush has held a tab since the redesign; the *Marketplace* slot is what changes hands).
 
 **Sequencing** (each step leaves the app building and clickable):
@@ -314,5 +314,5 @@ Anti-features (won't build): AI-written show synopses or editorial (hallucinatio
 1. Phase order — does the web-first layout rework (Phase 4) move before Phases 2–3?
 2. Does `/rush` deserve a tab-bar slot? **RESOLVED**: yes. Current mobile tabs are Discover · Log · Rush · Profile; District and Trip live on Discover.
 3. **TKTS daily board — RESOLVED 2026-07-16 (DATA.md).** The live board is server-rendered HTML (show, % off, price range, curtain time, `Updated:` stamp per board, both booths, Broadway + Off-Broadway), robots-clean, trivially parseable. Adopt as the app's second automated feed. Successor question: where does live TKTS surface first — the trip-day fallback card, a `/rush` section, or the district map?
-4. **Rename before public deploy?** Carrying the cloned app's name reads as a clone regardless of what's inside. Theater-slang candidates: *Half Hour*, *Standby*, *Rush*, *Cheap Seats*. *Update 2026-07-16: the real Theatr announced 2026 expansion to major US/UK cities (MARKET.md) — recommendation: treat as decided-yes.*
+4. **Rename before public deploy?** Resolved 2026-07-16: the app is Matinee.
 5. **Poster art for public deploy** — current images are copyrighted marketing material (README warning). Lean into the generated typographic tiles as the visual identity, or replace/license. Decide before Phases 6–7 ship publicly, since it shapes the map and hero pages.

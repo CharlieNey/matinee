@@ -95,8 +95,8 @@ function FollowCard({
 
 /**
  * Following (Phase 14): the shows you follow and what their rush/lottery
- * windows are doing next. Replaces the marketplace-era price alerts — the
- * push backend only ever knew program windows; now the page tells the truth.
+ * windows are doing next: the push backend knows program windows, so that
+ * is what the page shows.
  */
 export default function FollowingPage() {
   const {
