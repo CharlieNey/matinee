@@ -122,7 +122,7 @@ The big card the Marketplace grid pioneered, now answering with curated data (`S
 > Retired with the marketplace (Phase 14, 2026-07-17): the listing card, the perforated ticket stub ("Below face" chip, sold scrims), the seller status pipeline, and the Orders accordion. Their specs live in this file's git history.
 
 ### Tab bar
-White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush, Profile. Log is an action that opens the diary show picker; the other three are destinations. All four are flush, with the same icon and label anatomy. Active destination: `ink`; inactive destinations and Log at rest: `ink-faint`. District and Trip remain prominent Discover quick links instead of permanent tabs. No badges.
+White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush, Profile. Log is an action that opens the diary show picker; the other three are destinations. All four are flush, with the same icon and label anatomy. Active destination: `ink`; inactive destinations and Log at rest: `ink-faint`. District and Trip remain Discover quick links instead of permanent tabs, in both layouts; About links Trip too. No badges.
 
 ### Banner (tinted info)
 `blush` fill, `r-card`, 20px padding: title 22/700 `ink`, sub 17/400 `ink-soft`. Informational only — whole banner may be tappable but contains no buttons.
@@ -255,7 +255,7 @@ The app has **two presentations**, switched by a visitor-facing toggle (floating
 - Started from the design-study screenshots and keeps that structural DNA, but evolves with the product.
 
 **Web mode** (the product):
-- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Trip / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
+- Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a vermilion "Log a show" action.
 - **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog grid steps 2 → 3 (≥768px) → 4 (≥1024px) columns, rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a poster hero (230px art + tier·genre·venue, display title, face value).
 - **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the espresso header reads as a card, not a banner.
 - The rule of thumb when adding screens: *commerce breathes, identity stays intimate.*

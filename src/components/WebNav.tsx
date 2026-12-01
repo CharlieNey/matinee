@@ -8,12 +8,13 @@ import { Sheet } from "./Sheet";
 import { ShowPicker } from "./ShowPicker";
 import { allShows } from "@/lib/shows";
 
-/* Top-level only. District was pulled from the bar to de-emphasize it — it
-   now lives as a quick-link on Discover — leaving four primary destinations. */
+/* Top-level only, matching the phone tab bar. District and Trip were pulled
+   from the bar to de-emphasize them: both live as quick links on Discover,
+   and About links Trip too. Matinee is for people who enter often; Trip
+   serves visitors, a nice-to-have (docs/LAUNCH-PLAN.md). */
 const LINKS = [
   { href: "/", label: "Discover" },
   { href: "/rush", label: "Rush & Lottery" },
-  { href: "/trip", label: "Trip" },
   { href: "/profile", label: "Profile" },
 ];
 
