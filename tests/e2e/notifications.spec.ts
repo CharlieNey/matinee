@@ -11,7 +11,9 @@ test("following from a show page lands on /notify, with an honest device state",
   await page.getByRole("button", { name: "Follow", exact: true }).click();
   await expect(page.getByText("Following this show")).toBeVisible();
   await expect(
-    page.getByText("This browser can’t receive alerts. The windows below stay live."),
+    page.getByText(
+      "This browser can’t receive alerts. The windows on this page stay live.",
+    ),
   ).toBeVisible();
 
   await page.goto("/notify");
