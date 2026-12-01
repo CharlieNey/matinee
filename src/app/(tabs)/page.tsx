@@ -236,7 +236,13 @@ export default function DiscoverPage() {
         <>
           <RushBanner />
 
-          <p className="mt-4 flex gap-6 px-1 text-body">
+          <p className="mt-4 flex flex-wrap gap-x-6 gap-y-2 px-1 text-body">
+            <Link
+              href="/closing"
+              className="font-semibold text-ink underline underline-offset-4 transition-opacity active:opacity-60"
+            >
+              Closing soon
+            </Link>
             <Link
               href="/district"
               className="font-semibold text-ink underline underline-offset-4 transition-opacity active:opacity-60"
