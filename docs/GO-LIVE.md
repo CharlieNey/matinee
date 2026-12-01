@@ -253,6 +253,10 @@ call. It keeps watching if `production-health.yml` stops (step 10).
 
 ### 9. Hand-check the unverified rows (optional, about 20 minutes)
 
+**Superseded on 2026-12-01:** the current list is section 2 of
+`docs/data-check-2026-12-01.md`. It has 18 rows (these 17 plus
+Downstate's lottery), each with the link to open.
+
 These 17 rows couldn't be confirmed on the show's own site on 2026-11-27,
 neither by a reader nor on a second pass in a real browser. Usually only a
 seller's page (which the checker doesn't open, because of the sellers'
@@ -286,8 +290,9 @@ To confirm a row:
 
 ### 10. Dated follow-ups
 
-- **After Sunday Nov 29: mark Two Strangers closed.** In `src/lib/shows.ts`,
-  add `closedOn: "2026-11-29",` to the `two-strangers` entry.
+- **Done 2026-12-01 on branch `data-check-2`:** ~~After Sunday Nov 29: mark
+  Two Strangers closed.~~ In `src/lib/shows.ts`, add
+  `closedOn: "2026-11-29",` to the `two-strangers` entry.
   - **Check:** `/shows/two-strangers` reads "Two Strangers … (closed)" and
     says it closed.
   - **Undo:** revert the commit.
