@@ -134,26 +134,6 @@
   border-block: 1px solid var(--color-line);
 }
 
-/* Ticket tear (DESIGN.md §13) — the diary ticket's perforation, cut for
-   real. A paper strip masked away at the sides (12px semicircular notches)
-   and along the middle (3px punch holes every 9px), so whatever sits behind
-   the ticket shows through actual holes — the card genuinely has the shape
-   of a torn ticket. Body and stub carry the paper above and below. */
-.ticket-tear {
-  height: 14px;
-  background: var(--color-paper);
-  mask-image:
-    radial-gradient(circle at 0 50%, transparent 6px, #000 6.5px),
-    radial-gradient(circle at 100% 50%, transparent 6px, #000 6.5px),
-    radial-gradient(circle at 50% 50%, transparent 1.5px, #000 2px);
-  mask-size:
-    100% 100%,
-    100% 100%,
-    9px 100%;
-  mask-repeat: no-repeat, no-repeat, repeat-x;
-  mask-composite: intersect;
-}
-
 body {
   background: var(--color-cream);
   color: var(--color-ink);

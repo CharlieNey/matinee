@@ -2,16 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import {
-  ArrowLeft,
-  Armchair,
-  Calendar,
-  Eye,
-  EyeOff,
-  Plus,
-  X,
-} from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import { Poster } from "@/components/Poster";
+import { ProgramHead } from "@/components/ProgramHead";
 import { useToast } from "@/components/Toast";
 import { useApp } from "@/lib/store";
 import { Show } from "@/lib/shows";
@@ -77,7 +70,7 @@ export function LogScreen({
   if (!hydrated) {
     return (
       <main className="px-4 pt-16 web:mx-auto web:max-w-[560px]">
-        <div className="h-40 animate-pulse rounded-card bg-paper" aria-label="Loading diary" />
+        <div className="h-40 animate-pulse border-y border-line" aria-label="Loading diary" />
       </main>
     );
   }
@@ -216,10 +209,16 @@ function LogEditor({
     router.push("/profile");
   };
 
-  const fieldCard = "rounded-card bg-paper";
+  const field =
+    "h-11 w-full border-b border-ink/25 bg-transparent text-body text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink";
+  const fieldLabel = "block text-caption text-ink-soft";
+  const word =
+    "underline-offset-[6px] transition-[color,opacity] duration-150 active:opacity-60";
 
   return (
-    <main className="px-4 pb-12 web:mx-auto web:max-w-[560px]">
+    // The log screen as a printed form (DESIGN.md §5): the show, then three
+    // short sections on the page — no cards, no icons in front of fields.
+    <main className="px-4 pb-14 web:mx-auto web:max-w-[640px] web:px-6">
       <header className="flex h-14 items-center justify-between">
         <button
           type="button"
@@ -239,75 +238,77 @@ function LogEditor({
       </header>
 
       {persistenceError && (
-        <p role="alert" className="mb-3 rounded-card bg-blush p-4 text-caption text-ink">
+        <p role="alert" className="mb-4 border-y border-crimson/40 py-3 text-caption text-ink">
           This browser can’t save changes right now. Keep this tab open and
           export your diary from Profile settings before you leave.
         </p>
       )}
 
       {/* What you saw */}
-      <section className={`${fieldCard} mt-2 divide-y divide-line px-4`}>
-        <div className="flex items-center gap-4 py-4">
-          <Poster show={show} shape="wide" className="w-[88px] rounded-[3px]" />
-          <div className="min-w-0">
-            <h1 className="truncate text-[20px] font-bold tracking-tight">
-              {show.title}
-            </h1>
-            <p className="truncate text-body text-ink-soft">{show.venue}</p>
-          </div>
+      <div className="mt-1 flex items-center gap-4 web:gap-5">
+        <Poster
+          show={show}
+          shape="wide"
+          className="w-[120px] shrink-0 rounded-[3px] web:w-[160px]"
+          sizes="(min-width: 768px) 160px, 120px"
+        />
+        <div className="min-w-0">
+          <h1 className="text-balance font-heading text-[24px] font-bold leading-tight">
+            {show.title}
+          </h1>
+          <p className="mt-1 text-caption text-ink-soft">{show.venue}</p>
         </div>
-        <label className="flex items-center gap-4 py-4">
-          <Calendar className="size-6 shrink-0" strokeWidth={1.8} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-label font-medium text-ink-soft">
-              Performance date
-            </span>
-            <input
-              ref={dateInputRef}
-              type="date"
-              required
-              max={localDay()}
-              value={performanceDate}
-              aria-invalid={Boolean(dateError)}
-              aria-describedby={dateError ? "performance-date-error" : undefined}
-              onChange={(event) => {
-                setPerformanceDate(event.target.value);
-                setDateError(null);
-              }}
-              className="mt-0.5 w-full bg-transparent text-body text-ink outline-none"
-            />
-          </span>
-        </label>
-        {dateError && (
-          <p id="performance-date-error" role="alert" className="py-3 text-caption text-crimson">
-            {dateError}
-          </p>
-        )}
-        <label className="flex items-center gap-4 py-4">
-          <Armchair className="size-6 shrink-0" strokeWidth={1.8} />
-          <span className="min-w-0 flex-1">
-            <span className="block text-label font-medium text-ink-soft">
-              Seat or section <span className="font-normal">(optional)</span>
-            </span>
-            <input
-              value={seat}
-              maxLength={TEXT_LIMITS.seat}
-              onChange={(event) => setSeat(event.target.value)}
-              placeholder="Orchestra · Row B · Seat 102"
-              className="mt-0.5 w-full bg-transparent text-body text-ink outline-none placeholder:text-ink-faint"
-            />
-          </span>
-        </label>
+      </div>
+
+      <section className="mt-9">
+        <ProgramHead title="The performance" />
+        <div className="mt-4">
+          <label htmlFor="log-date" className={fieldLabel}>
+            Performance date
+          </label>
+          <input
+            id="log-date"
+            ref={dateInputRef}
+            type="date"
+            required
+            max={localDay()}
+            value={performanceDate}
+            aria-invalid={Boolean(dateError)}
+            aria-describedby={dateError ? "performance-date-error" : undefined}
+            onChange={(event) => {
+              setPerformanceDate(event.target.value);
+              setDateError(null);
+            }}
+            className={field}
+          />
+          {dateError && (
+            <p id="performance-date-error" role="alert" className="mt-2 text-caption text-crimson">
+              {dateError}
+            </p>
+          )}
+        </div>
+        <div className="mt-5">
+          <label htmlFor="log-seat" className={fieldLabel}>
+            Seat or section (optional)
+          </label>
+          <input
+            id="log-seat"
+            value={seat}
+            maxLength={TEXT_LIMITS.seat}
+            onChange={(event) => setSeat(event.target.value)}
+            placeholder="Orchestra · Row B · Seat 102"
+            className={field}
+          />
+        </div>
       </section>
 
-      <h2 className="mt-8 text-title">What you thought</h2>
-
-      <section className={`${fieldCard} mt-4`}>
+      <section className="mt-10">
+        <ProgramHead title="What you thought" />
         {/* Sentiment: three words, the chosen one in ink and underlined. */}
         <div
           role="group"
           aria-label="How was it?"
-          className="flex justify-around border-b border-line px-2 py-4"
+          className="mt-3 flex flex-wrap gap-x-6"
         >
           {SENTIMENTS.map((key) => {
             const active = sentiment === key;
@@ -317,7 +318,7 @@ function LogEditor({
                 type="button"
                 onClick={() => setSentiment(key)}
                 aria-pressed={active}
-                className={`min-h-11 whitespace-nowrap px-2 text-body underline-offset-[6px] transition-[color,transform] duration-150 active:scale-[0.96] ${
+                className={`min-h-11 whitespace-nowrap text-body ${word} ${
                   active
                     ? "font-semibold text-ink underline decoration-2"
                     : "text-ink-soft"
@@ -329,38 +330,36 @@ function LogEditor({
           })}
         </div>
 
-        <div className="p-4">
-          <textarea
-            value={thoughts}
-            maxLength={TEXT_LIMITS.thoughts}
-            onChange={(e) => setThoughts(e.target.value)}
-            aria-label="Your thoughts"
-            placeholder="Write something..."
-            rows={5}
-            className="w-full resize-none bg-transparent text-body text-ink outline-none placeholder:text-ink-faint"
-          />
+        <textarea
+          value={thoughts}
+          maxLength={TEXT_LIMITS.thoughts}
+          onChange={(e) => setThoughts(e.target.value)}
+          aria-label="Your thoughts"
+          placeholder="Write something..."
+          rows={4}
+          className="mt-3 w-full resize-none border-b border-ink/25 bg-transparent py-2 text-body text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink"
+        />
 
-          {/* Tags */}
-          <div className="mt-2 flex flex-wrap gap-2">
-            {[...PRESET_TAGS, ...customTags].map((tag) => {
-              const selected = tags.includes(tag);
-              return (
-                <button
-                  key={tag}
-                  type="button"
-                  onClick={() => toggleTag(tag)}
-                  aria-pressed={selected}
-                  className={`h-9 rounded-lg border px-3 text-body transition-[background-color,color,border-color,transform] duration-200 active:scale-[0.97] ${
-                    selected
-                      ? "border-velvet bg-velvet text-white"
-                      : "border-line text-ink-faint"
-                  }`}
-                >
-                  # {tag}
-                </button>
-              );
-            })}
-          </div>
+        {/* Tags: words; the chosen ones in ink. */}
+        <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1">
+          {[...PRESET_TAGS, ...customTags].map((tag) => {
+            const selected = tags.includes(tag);
+            return (
+              <button
+                key={tag}
+                type="button"
+                onClick={() => toggleTag(tag)}
+                aria-pressed={selected}
+                className={`min-h-9 text-body ${word} ${
+                  selected
+                    ? "font-semibold text-ink underline"
+                    : "text-ink-soft"
+                }`}
+              >
+                #{tag}
+              </button>
+            );
+          })}
           {addingTag ? (
             <input
               ref={tagInputRef}
@@ -375,102 +374,102 @@ function LogEditor({
                   setAddingTag(false);
                 }
               }}
+              aria-label="New tag"
               placeholder="Tag name"
-              className="mt-3 h-9 w-40 rounded-lg bg-inset px-3 text-body text-ink outline-none placeholder:text-ink-faint"
+              className="h-9 w-40 border-b border-ink/25 bg-transparent text-body text-ink outline-none placeholder:text-ink-faint focus:border-ink"
             />
           ) : (
             <button
               type="button"
               onClick={() => setAddingTag(true)}
-              className="mt-3 block text-body text-ink-faint transition-opacity active:opacity-60"
+              className={`min-h-9 text-body font-semibold text-ink underline ${word}`}
             >
-              + Add Tag
+              Add a tag
             </button>
           )}
-
-          {/* Photo */}
-          <div className="mt-4">
-            {photo ? (
-              <div className="relative w-[130px]">
-                {/* data: URL preview — next/image can't optimize data URLs */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={photo}
-                  alt="Your photo from the show"
-                  className="aspect-[3/4] w-full rounded-2xl object-cover"
-                />
-                <button
-                  type="button"
-                  aria-label="Remove photo"
-                  onClick={() => setPhoto(null)}
-                  className="absolute right-1.5 top-1.5 rounded-full bg-velvet/60 p-1 text-white transition-transform active:scale-90"
-                >
-                  <X className="size-4" strokeWidth={2.4} />
-                </button>
-              </div>
-            ) : (
-              <div>
-                <button
-                  type="button"
-                  onClick={() => photoInputRef.current?.click()}
-                  className="flex aspect-[3/4] w-[130px] flex-col items-center justify-center gap-2 rounded-2xl border border-line text-ink transition-transform duration-150 active:scale-[0.98]"
-                >
-                  <Plus className="size-6" strokeWidth={2} />
-                  <span className="px-3 text-center text-body font-semibold leading-snug">
-                    Upload Photo
-                  </span>
-                </button>
-                <input
-                  ref={photoInputRef}
-                  type="file"
-                  accept="image/*"
-                  aria-label="Upload a photo from the show"
-                  className="hidden"
-                  onChange={(e) => {
-                    const file = e.target.files?.[0];
-                    if (!file) return;
-                    void downscalePhoto(file).then((dataUrl) => {
-                      if (dataUrl) setPhoto(dataUrl);
-                      else toast({ message: "Couldn't read that photo" });
-                    });
-                  }}
-                />
-              </div>
-            )}
-          </div>
-
-          {/* Visibility. Nothing is posted anywhere: "shown" means these
-              thoughts appear on your own diary card and in any profile link
-              or image you choose to share. */}
-          <button
-            type="button"
-            onClick={() =>
-              setVisibility((v) => (v === "public" ? "private" : "public"))
-            }
-            className={`mt-5 flex h-9 items-center gap-1.5 rounded-lg px-3 text-[15px] font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.97] ${
-              visibility === "public"
-                ? "bg-sage text-sage-ink"
-                : "bg-inset text-ink-soft"
-            }`}
-          >
-            {visibility === "public" ? (
-              <Eye className="size-[18px]" strokeWidth={2} />
-            ) : (
-              <EyeOff className="size-[18px]" strokeWidth={2} />
-            )}
-            {visibility === "public"
-              ? "Shown on your profile"
-              : "Hidden on your profile"}
-          </button>
-          <p className="mt-2 text-caption text-ink-faint">
-            Saved on this device. Others see your profile only through a link
-            you choose to share.
-          </p>
         </div>
+
+        {/* Photo */}
+        <div className="mt-5">
+          {photo ? (
+            <div>
+              {/* data: URL preview — next/image can't optimize data URLs */}
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={photo}
+                alt="Your photo from the show"
+                className="aspect-[3/4] w-[160px] rounded-[3px] object-cover"
+              />
+              <button
+                type="button"
+                onClick={() => setPhoto(null)}
+                className={`mt-2 min-h-9 text-caption font-semibold text-ink underline ${word}`}
+              >
+                Remove photo
+              </button>
+            </div>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => photoInputRef.current?.click()}
+                className={`min-h-9 text-body font-semibold text-ink underline ${word}`}
+              >
+                Add a photo
+              </button>
+              <input
+                ref={photoInputRef}
+                type="file"
+                accept="image/*"
+                aria-label="Upload a photo from the show"
+                className="hidden"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (!file) return;
+                  void downscalePhoto(file).then((dataUrl) => {
+                    if (dataUrl) setPhoto(dataUrl);
+                    else toast({ message: "Couldn't read that photo" });
+                  });
+                }}
+              />
+            </>
+          )}
+        </div>
+
+        {/* Visibility. Nothing is posted anywhere: "shown" means these
+            thoughts appear on your own diary entry and in any profile link
+            or image you choose to share. */}
+        <div
+          role="group"
+          aria-label="Show them on your profile?"
+          className="mt-5 flex flex-wrap items-baseline gap-x-5 text-body"
+        >
+          <span className="text-ink-soft">On your profile:</span>
+          {(["public", "private"] as const).map((value) => {
+            const active = visibility === value;
+            return (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setVisibility(value)}
+                aria-pressed={active}
+                className={`min-h-9 ${word} ${
+                  active ? "font-semibold text-ink underline decoration-2" : "text-ink-soft"
+                }`}
+              >
+                {value === "public" ? "Shown" : "Hidden"}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-2 text-caption text-ink-faint">
+          Saved on this device. Others see your profile only through a link
+          you choose to share.
+        </p>
       </section>
 
-      <h2 className="mt-8 text-title">Private note</h2>
-      <section className={`${fieldCard} mt-4 p-4`}>
+      <section className="mt-10">
+        <ProgramHead title="Private note" detail="Only you" />
         <textarea
           value={note}
           maxLength={TEXT_LIMITS.note}
@@ -478,12 +477,10 @@ function LogEditor({
           aria-label="Private note"
           placeholder="Something to remember..."
           rows={3}
-          className="w-full resize-none bg-transparent text-body text-ink outline-none placeholder:text-ink-faint"
+          className="mt-3 w-full resize-none border-b border-ink/25 bg-transparent py-2 text-body text-ink outline-none transition-colors placeholder:text-ink-faint focus:border-ink"
         />
       </section>
-      <p className="mt-2 text-caption text-ink-faint">
-        Only you can see your private note.
-      </p>
+
     </main>
   );
 }

@@ -5,8 +5,10 @@ import { Forward } from "lucide-react";
 /** THE share action — one anatomy everywhere: the Forward glyph plus a
  *  verb-first "Share …" label. Three placements (DESIGN.md §9):
  *  `primary` = the full-width crimson CTA (Wrapped, win card);
- *  `quiet` = the keepsake-corner text action (diary stub);
- *  `icon` = the top utility row, label becomes the aria-label. */
+ *  `quiet` = a caption text action with the glyph;
+ *  `word` = one underlined word in a printed row of actions (Profile, the
+ *  diary), no glyph;
+ *  `icon` = a lone icon, label becomes the aria-label. */
 export function ShareButton({
   label,
   onShare,
@@ -16,7 +18,7 @@ export function ShareButton({
 }: {
   label: string;
   onShare: () => void;
-  variant?: "primary" | "quiet" | "icon";
+  variant?: "primary" | "quiet" | "word" | "icon";
   disabled?: boolean;
   className?: string;
 }) {
@@ -33,6 +35,17 @@ export function ShareButton({
     );
   }
 
+  if (variant === "word") {
+    return (
+      <button
+        type="button"
+        onClick={onShare}
+        className={`underline underline-offset-4 transition-opacity active:opacity-60 ${className}`}
+      >
+        {label}
+      </button>
+    );
+  }
   if (variant === "quiet") {
     return (
       <button

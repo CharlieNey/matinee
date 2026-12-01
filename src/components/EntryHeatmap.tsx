@@ -158,14 +158,14 @@ export function EntryHeatmap({
         <button
           type="button"
           onClick={() => setFilterOpen(true)}
-          className="flex h-9 max-w-[55%] items-center gap-1.5 rounded-full bg-paper px-3.5 text-caption font-semibold transition-transform duration-150 active:scale-[0.97]"
+          className="flex min-h-9 max-w-[55%] items-center gap-1 text-caption font-semibold text-ink transition-opacity duration-150 active:opacity-60"
         >
-          <span className="truncate">{filterLabel}</span>
+          <span className="truncate underline underline-offset-4">{filterLabel}</span>
           <ChevronDown className="size-4 shrink-0 text-ink-soft" strokeWidth={2} />
         </button>
       </div>
 
-      <div ref={wrapRef} className="relative mt-2.5 rounded-card bg-paper p-4">
+      <div ref={wrapRef} className="relative mt-3 border-y border-line py-4">
         <div className="flex gap-2">
           {/* Mon/Wed/Fri gutter, GitHub-style */}
           <div

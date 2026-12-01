@@ -36,7 +36,7 @@ Values live once in `globals.css` `@theme` as semantic roles (House Velvet, §12
 
 - **One accent.** Crimson appears at most twice per screen (usually one primary CTA plus one urgent state). Everything else earns attention through type weight and poster art.
 - **Warm grays only.** Every neutral carries a brown/red cast. No cool grays, no blue-grays.
-- **Dark surfaces are wine, not black.** The profile header is *top-lit*: a vertical gradient from `velvet-glow` at the very top down to `velvet` where the light sheet begins — like stage lighting falling off. White text at 100%, secondary at 60% white.
+- **Dark surfaces are wine, not black.** Where velvet appears (the win card), white text at 100%, secondary at 60% white.
 - **Poster art is the color system.** UI chrome stays quiet so show art (any palette) never clashes.
 - **Poster art is never cropped** (2026-12-01). Most art is a 1200x630 share image whose title spans the width, so a crop cuts the title. Every frame shows the whole image (`object-contain`) and paints any bare edge in that edge's own colour (`src/lib/posterArt.json`, from `scripts/poster-art.mjs`). Frames come in three shapes: **wide** (1.91:1; Discover rows and shelves, Trip, Log, the map sheet, the diary ticket), **square** (small fixed slots, share images) and **own** (the show page). A show without art gets its title in Fraunces on a flat colour from its palette.
 
@@ -76,7 +76,7 @@ Rules:
 | `r-thumb` | 12px | Poster thumbnails |
 | `r-card` | 20px | Cards, banners, list containers |
 | `r-pill` | 999px | Buttons, filter chips, toggles, Edit Profile |
-| `r-sheet` | 24px top corners | Bottom sheets, and the light sheet over the velvet header |
+| `r-sheet` | 24px top corners | Bottom sheets |
 
 Elevation: essentially **flat**. Cards separate from cream by being white, not by shadow. Max allowed: `0 1px 3px rgb(43 29 22 / 0.06)` on floating navigation and dialogs. Never stack shadows.
 
@@ -88,7 +88,7 @@ Elevation: essentially **flat**. Cards separate from cream by being white, not b
 - 24px default, 20px inside pills, 28px in tab bar.
 - Icons always accompany their label in buttons (plus + "Follow a show"); icons stand alone only in the top utility row (gear, share) and card action corners (trash, pencil, bookmark).
 - The phone tab bar is one outline set (theatre masks, notebook, bolt, person); the active tab draws a heavier stroke.
-- The ticket is the brand's glyph: the wordmark and the diary ticket.
+- The ticket is the brand's glyph: the wordmark and the share images.
 
 ---
 
@@ -120,20 +120,23 @@ White floating bar, hairline top edge. Four equal slots: Discover, **Log**, Rush
 ### Banner (tinted info)
 `blush` fill, `r-card`, 20px padding: title 22/700 `ink`, sub 17/400 `ink-soft`. Informational only — whole banner may be tappable but contains no buttons.
 
-### Tabs (in-page: Activity · Record · Collection)
-17/600, active `ink` with 2px `ink` underline sitting on the container's hairline; inactive `ink-soft`. 32px gaps, left-aligned.
+### Profile (a printed page, 2026-12-01)
+Set like the top of a programme page, then sections, with no card, avatar, sliding sheet or tabs. Your name is the page title (`text-display`; "Your diary" until you add one), then your line about yourself, then **one caption line** of what there is: seen, lottery entries, wins, days in a row and following. Only non-zero values show; each count jumps to its section, and "following" goes to Watches. Below that is a row of **word actions**: Edit profile (or Add your name), Share profile, Settings, Following (when you follow nothing yet) and Wrapped (once there's something to recap). Then five sections, each under a `ProgramHead` with its action word on the right:
+1. **Diary**: every logged show, the latest performance first (see Diary entry).
+2. **Lottery record**: the entry heatmap, By show, and Wins, in hairline rows.
+3. **Want to see** ("Edit list") and 4. **Seen** ("Edit list"): a wall of up to nine whole posters (three across, four on the web layout), with "and N more" opening the full list editor.
+5. **Favourites** ("Rank"): your seen shows in your order, numbered, built by quick "which did you like more?" matchups.
 
-### Timeline (activity feed)
-Left rail: 10px dot + 1.5px vertical line in `line` color. Entries: date 20/700 → action line ("Seen · Loved it" 17 `ink-soft`; the sentiment word in `gold-ink` when it's praise) → the diary ticket. Year marker 17 `ink-faint` when it changes.
+### Log screen (a printed form, 2026-12-01)
+Back arrow left, **Save** as bare crimson text top-right. The show (whole poster and title), then three sections under `ProgramHead`s on the page, with no cards and no icons in front of fields:
+- **The performance**: performance date, then seat or section, each on an underlined line.
+- **What you thought**: the sentiment as three words (Loved it / It was fine / Not for me, the chosen one underlined in ink), your thoughts, tags as "#words" (chosen ones in ink, then "Add a tag"), "Add a photo", and "On your profile: Shown / Hidden".
+- **Private note** (only you).
 
-### Empty state
-A plain line in `ink-soft` (default "Nothing to show.") and one underlined `ink` way forward ("Find a show"). No default icon, no ellipsis, no illustrations or mascots.
+Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
 
-### Log screen (diary entry)
-Back arrow left, **Save** as bare crimson text top-right. Stacked white cards with hairline-divided rows: what-you-saw (88px wide poster + title + venue; editable performance date; optional seat/section). "What you thought" holds the sentiment (three words, Loved it / It was fine / Not for me, the chosen one underlined in ink), free text, outlined `# Tag` chips, photo upload, and whether the thoughts show on your profile. A separate Private note card stays local. Existing entries reopen through `/log/[slug]?entry=<id>`; storage failures render an explicit recovery warning.
-
-### Diary ticket (timeline entry — reshaped 2026-07-17)
-Diary-logged attendance renders as a **ticket**, not a card-in-a-card: white `r-card` with everything typeset flat on the paper. **Body**: poster, title, `Tier · Genre · Venue`, public thoughts, optional photo, and tags. **Tear line** (§13): the `.ticket-tear` strip is CSS-masked so its edge notches and punch holes reveal the page beneath. **Stub**: seat (or “Seat not recorded”), private note, then quiet Share / Edit / Delete actions. Delete is reversible through the toast Undo action. Sentiment sits on the “Seen” line. Timeline order follows performance date rather than publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
+### Diary entry (printed, 2026-12-01)
+One entry per row on the page, with a hairline under each: the whole poster (wide frame) and the title (Fraunces), then the date line ("November 28, 2026 · Loved it", the sentiment word in `gold-ink` when it's praise). Then your thoughts in italics (when shown), the photo, the tags as "#words", the seat ("Seat · Orchestra · Row F" or "Seat not recorded"), the private note ("Only you · …"), and the actions as underlined words: Share as image · Edit · Delete (with Undo). No card, no tear line, no icons. The share image keeps the ticket silhouette (§13). Order follows performance date, not publish time. State is schema-versioned and validated; photo payloads live in IndexedDB. Settings supports versioned JSON export plus validated merge/replace restore.
 
 ### Want to see control (standardized 2026-07-17; renamed 2026-12-01)
 One component (`InterestedButton`; the stored key is still `saved`), one vocabulary: the state is **"Want to see"** everywhere — button label, section heads, collection row, Trip — and a show you've logged or added is **"Seen"**. The word "saved" is reserved for money ("saved $18 vs face"). Anatomy: Bookmark glyph, filled when active. Two placements: **pill** (show page — idle `velvet` fill/white text inviting the action, active quiet `inset`/`ink`, the follow button's grammar; never crimson) and **icon** (card action corner, `ink-soft`, fill = state). Counts read "N shows" for both.
@@ -141,8 +144,8 @@ One component (`InterestedButton`; the stored key is still `saved`), one vocabul
 ### Share action (standardized 2026-07-17)
 One component (`ShareButton`): Forward glyph + a verb-first "Share …" label, always. **primary** = the full-width crimson CTA (Wrapped, win card); **quiet** = caption text action on keepsakes (diary stub); **icon** = top utility row, label becomes the aria-label.
 
-### Collection tab (live data, 2026-07-17)
-The Collection tab is state-backed: **Your ranking** is user-curated (binary matchups place new shows, then drag handles fine-tune the order), **Want to see** is the bookmark set, and **Seen** combines editable diary entries with pre-app history. Ranking persists as slugs. Wrapped lives in the profile header.
+### The lists (live data)
+**Want to see** is the bookmark set; **Seen** combines editable diary entries with shows added by hand; **Favourites** is user-curated (binary matchups place new shows, then drag handles fine-tune the order) and persists as slugs. Each opens a search-and-add editor sheet.
 
 ---
 
@@ -151,7 +154,7 @@ The Collection tab is state-backed: **Your ranking** is user-curated (binary mat
 1. **Poster-first.** Every show reference carries its art. Text-only show mentions are a bug.
 2. **Outcomes as overlay.** State stamps itself on art (the Collection's bookmark/star covers, the win card's price-vs-face) — the app brags in place, not in copy.
 3. **Warm authority, light celebration.** Copy is plain and warm ("Nothing to show.", "Seen · Loved it"). At most one emoji per screen, and only for a won lottery.
-4. **Dark = identity, light = commerce.** Velvet surfaces frame *you* (profile); cream/white frames *inventory*. Keep that split when inventing screens.
+4. **One paper.** Every page, the profile included, is printed on the same ivory; velvet is for the rare dark moment, not for framing you. Keep that split when inventing screens.
 5. **Controls are pills, content is cards.** If it's tappable chrome it's a pill; if it's a thing it's a rounded card.
 6. **One thumb, one action.** A screen gets at most one full-width crimson CTA, always reachable one-handed.
 7. **State lives in color, not layout.** Active/inactive never reflows — only ink shifts (see tabs, filter chips).
@@ -249,7 +252,7 @@ The app has **two layouts, chosen by the screen width alone**: the phone layout 
 **Web layout** (768px and up):
 - Sticky top bar on `cream/95` + blur: ticket mark + wordmark, Discover / Rush & Lottery / Profile links (active = `ink` + 2px underline; inactive `ink-soft`), About icon, and a crimson "Log a show" action.
 - **Inventory pages are wide** (max 1160px): Discover / Rush / show pages. Grids widen instead of stretching: the catalog list goes to two columns (≥1024px), rush feed sections 2 columns, shelves show more posters. Show pages swap `BackHeader` for a hero: the art at its own shape (440px wide; 300px high at most on a phone, where it sits above the title), then the display title and house.
-- **Identity & utility pages stay narrow** (560px centered): Profile / Watches / log. Dark = identity keeps its phone proportions on purpose — the velvet header reads as a card, not a banner.
+- **Personal and utility pages stay narrow** (about 640–760px centered): Profile / Watches / Log, one printed column.
 - The rule of thumb when adding screens: *commerce breathes, identity stays intimate.*
 
 ---
@@ -265,7 +268,6 @@ gradient / plain cream) when WebGL is missing. Library:
 | Surface | Treatment | Component |
 |---|---|---|
 | Show hero (web) | Show's key art behind fluted glass; palette mesh for typographic tiles; cream wash keeps ink readable | `HeroBackdrop` |
-| Profile velvet header | **Follow spot**: elliptical tungsten pool settled over avatar + name, corners in shadow, slow opacity breathing (the CSS gradient is the fallback) | `FollowSpot` |
 | Rush closes-soon chips | **Marquee pulse**: warm gold chip + pulsing halo — glow as live urgency signal, not decoration (CSS, not WebGL: many small chips would exhaust GL contexts) | `.marquee-pulse` |
 | Cream page background | Static inline-SVG noise at 3.5% opacity under content — cards stay clean paper on grainy stock without a global WebGL bundle/context | `body::before` in `globals.css` |
 
@@ -273,9 +275,8 @@ Rules:
 - Poster `bg` values may be CSS gradients — always extract hex stops before
   feeding shader color props (see `hexStops` in `HeroBackdrop`).
 - Stage light is *directional*, not ambient: it has a source and a subject
-  (the follow spot frames the user; the hero backdrop diffuses the show's
-  own art). Ambient color-drift reads as generic gradient mush — avoid.
-- Ambient loops (spot breathing, marquee pulse) are the sanctioned exception
+  (the hero backdrop diffuses the show's own art). Ambient color-drift reads as generic gradient mush — avoid.
+- Ambient loops (the marquee pulse) are the sanctioned exception
   to §7's no-loop rule; they must be slow (≥ 2s cycles) and stop entirely
   under `prefers-reduced-motion`. Static shaders use `speed 0`, which kills
   the render loop — no recurring cost after first paint.
@@ -332,14 +333,13 @@ decoration. All primitives live in `globals.css`.
 | **Eyebrow** (`.eyebrow`) | 13px / 600 / +0.08em, uppercase, `ink-soft` | Content-section heads on browse/editorial surfaces: Discover shelves, Rush feed sections, show-page sections ("Ways to save", "The house"), Record wins, Follows lists. Never buttons, tabs, badges, or page titles (§2 exception). |
 | **Dot leader** (`.dot-leader`) | 2px dotted `ink-faint` fill between label and value in an `items-baseline` flex row | Fact rows only — the show page's "The house" block (theater / operated by / box office / seats / address). Never navigation, never lists of tappable rows. |
 | **Double rule** (`.rule-double`) | Two 1px `line` hairlines, 2px apart, standalone element | Major editorial section breaks (show-page sections, About page), replacing the single `border-t`. Inset within the text measure, not full-bleed. |
-| **Gilt rail** | 1px solid `gold` top edge on the light sheet where it meets the velvet header | Profile, mobile mode only — the box-seat rail. **The one gilt line in the app**; it does not extend the §12 gilt roles (praise/light/urgency) anywhere else. |
-| **Ticket silhouette** (`.ticket-tear` in-app; `ticketBase()` twin in `shareCards.ts`) | 14px paper strip, CSS-masked: 12px semicircular edge notches + 3px punch holes every 9px — real cutouts, the background shows through. Share PNGs draw the same geometry ×~2.8 into the canvas | Exactly two states, nowhere else: **torn** (notches + perforation) = attended — the diary ticket (§5) and its share PNG; **untorn** (side notches only, no perforation) = a ticket in hand, not yet used — the lottery win share card. **The app's single skeuomorphic flourish**; no perforations, staples, folds, or third states anywhere else. |
+| **Ticket silhouette** (`ticketBase()` in `shareCards.ts`, share images only) | 12px semicircular edge notches + 3px punch holes every 9px, drawn ×~2.8 into the 1080px canvas | Exactly two states: **torn** (notches + perforation) = attended, the diary share image; **untorn** (side notches only) = a ticket in hand, not yet used, the lottery win share card. Nowhere in the app's pages. |
 
 Rules:
 - These are *print* conventions: they belong on paper surfaces (cream/white).
-  None of them appear on velvet except the gilt rail that borders it.
+  None of them appear on velvet.
 - The eyebrow demotes what used to be `heading`-size section heads on browse
   surfaces; screen titles and card titles keep their type scale.
-- One perforation per card, one gilt line per app. Restraint is the point —
+- One perforation per share card. Restraint is the point —
   a convention repeated everywhere stops reading as print and starts
   reading as theme-park.
