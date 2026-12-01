@@ -1,54 +1,44 @@
 import { ViewTransition, type CSSProperties } from "react";
 import { PosterImage } from "@/components/PosterImage";
+import {
+  isPale,
+  POSTER_ART,
+  POSTER_SRC,
+  posterGround,
+  showColor,
+  showTitleColor,
+  WIDE,
+} from "@/lib/posterStyle";
 import { Show } from "@/lib/shows";
-import posterImages from "@/lib/posters.json";
 
-const POSTER_SRC: Record<string, string> = posterImages;
+/**
+ * - `square`: a square slot (small thumbnails).
+ * - `wide`: the share-image shape (Discover rows and shelves, list rows).
+ * - `own`: the art's own shape (the show page).
+ */
+export type PosterShape = "square" | "wide" | "own";
 
-/** Crop tuning for key art whose focal point isn't centered (landscape →
- *  "X% center", portrait → "center Y%"). Full-catalog audit 2026-07-17. */
-const POSTER_POSITION: Record<string, string> = {
-  "little-shop-of-horrors": "35% center",
-  "the-gin-game": "30% center",
-  "the-lion-king": "20% center",
-  "buena-vista-social-club": "22% center",
-  "joe-turners-come-and-gone": "30% center",
-  "broad-strokes": "62% center",
-  "the-potluck": "center 18%",
-  "shifters": "center 35%",
-  "the-outsiders": "0% center",
-  "heathers": "70% center",
-  "the-lost-boys": "80% center",
-  "two-strangers": "0% center",
-  "maybe-happy-ending": "0% center",
-  "death-of-a-salesman": "0% center",
-  "aladdin": "90% center",
-  "just-in-time": "0% center",
-  "stranger-things-first-shadow": "85% center",
-  "spelling-bee": "25% center",
-  "the-saviors": "center 15%",
-  "a-walk-on-the-moon": "65% center",
-};
-
-const STYLE_CLASSES: Record<Show["poster"]["style"], string> = {
-  brush: "italic font-extrabold tracking-tight",
-  serif: "font-serif font-bold",
-  sans: "font-extrabold tracking-tight",
-  condensed: "font-extrabold uppercase tracking-tighter",
-};
-
-function titleSize(title: string): string {
+/** Lettering size: by length, but never wider than the tile. */
+function titleSize(title: string, ratio: number): string {
   const len = title.length;
-  if (len <= 8) return "23cqw";
-  if (len <= 14) return "18cqw";
-  if (len <= 22) return "14.5cqw";
-  return "11cqw";
+  const longest = Math.max(...title.split(/\s+/).map((w) => w.length));
+  const byLength =
+    len <= 6 ? 22 : len <= 10 ? 17 : len <= 16 ? 14 : len <= 24 ? 12 : 10;
+  // Fraunces bold runs about 0.6em a letter; 84cqw is the width inside the padding.
+  const byWord = 84 / (longest * 0.6);
+  // A wide tile is half as tall, but two or three lines still fit.
+  const size = Math.min(byLength, byWord, ratio > 1 ? 12 : Infinity);
+  return `${size.toFixed(2)}cqw`;
 }
 
 /**
- * Show poster: real key art from /public/posters when available (see
- * src/lib/posters.json), otherwise a typographic tile derived from the
- * show's palette. Square, scales with its container (cqw units).
+ * Show poster. The art is never cropped: it sits whole in its frame, and any
+ * edge it leaves bare is painted in that edge's own colour. A show without
+ * art gets its title set in Fraunces on a colour from its palette.
+ *
+ * Callers size the frame by width; `shape` sets its proportions. `own` (the
+ * show page) takes the art's shape: full width on a phone up to 300px high,
+ * 440px wide on desktop. Without art it falls back to a square title tile.
  *
  * `name` opts the poster into a shared-element morph across navigations
  * (view transitions). Names must be unique per page — callers that can
@@ -60,6 +50,7 @@ export function Poster({
   name,
   sizes = "96px",
   priority = false,
+  shape = "square",
 }: {
   show: Show;
   className?: string;
@@ -67,9 +58,10 @@ export function Poster({
   /** Responsive rendered width for Next's image optimizer. */
   sizes?: string;
   priority?: boolean;
+  shape?: PosterShape;
 }) {
-  const { poster } = show;
   const src = POSTER_SRC[show.slug];
+  const art = POSTER_ART[show.slug];
 
   const withMorph = (tile: React.ReactNode) =>
     name ? (
@@ -80,70 +72,69 @@ export function Poster({
       tile
     );
 
-  if (src) {
+  if (src && art && shape === "own") {
+    const ratio = art.w / art.h;
     return withMorph(
       <div
         aria-hidden
-        className={`relative aspect-square shrink-0 overflow-hidden ${className}`}
-        style={{ background: poster.bg }}
+        className={`relative shrink-0 overflow-hidden w-[min(100%,var(--own-phone))] web:w-[var(--own-web)] ${className}`}
+        style={
+          {
+            aspectRatio: `${art.w} / ${art.h}`,
+            background: art.top.color,
+            "--own-phone": `${Math.round(300 * ratio)}px`,
+            "--own-web": `${Math.round(Math.min(440, 440 * ratio))}px`,
+          } as CSSProperties
+        }
       >
-        <PosterImage
-          src={src}
-          position={POSTER_POSITION[show.slug]}
-          sizes={sizes}
-          priority={priority}
-        />
+        <PosterImage src={src} sizes={sizes} priority={priority} />
       </div>,
     );
   }
-  const lettering = poster.displayTitle ?? show.title;
-  const titleStyle: CSSProperties = {
-    color: poster.fg,
-    fontSize: titleSize(lettering),
-    lineHeight: 1.02,
-    transform: [
-      poster.tilt ? `rotate(${poster.tilt}deg)` : "",
-      poster.style === "condensed" ? "scaleY(1.12)" : "",
-    ]
-      .filter(Boolean)
-      .join(" ") || undefined,
-  };
 
+  const ratio = shape === "wide" ? WIDE : 1;
+
+  if (src && art) {
+    return withMorph(
+      <div
+        aria-hidden
+        className={`relative shrink-0 overflow-hidden ${className}`}
+        style={{ aspectRatio: ratio, background: posterGround(show.slug, ratio) }}
+      >
+        <PosterImage src={src} sizes={sizes} priority={priority} />
+      </div>,
+    );
+  }
+
+  const color = showColor(show);
   return withMorph(
     <div
       aria-hidden
-      className={`relative aspect-square shrink-0 overflow-hidden ${className}`}
-      style={{ background: poster.bg, containerType: "inline-size" }}
+      className={`relative shrink-0 overflow-hidden ${className}`}
+      style={{
+        aspectRatio: ratio,
+        background: color,
+        containerType: "inline-size",
+        boxShadow: isPale(color) ? "inset 0 0 0 1px var(--color-line)" : undefined,
+      }}
     >
-      {/* stage-light sheen + floor vignette for depth */}
+      {/* The padding lives inside the container so its cqw are the tile's. */}
       <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(120% 70% at 22% 0%, rgb(255 255 255 / 0.16), transparent 55%), linear-gradient(to top, rgb(0 0 0 / 0.18), transparent 40%)",
-        }}
-      />
-      <div className="absolute inset-0 flex flex-col items-center justify-center gap-[3cqw] p-[9cqw] text-center">
+        className="absolute inset-0 flex items-end"
+        style={{ padding: ratio > 1 ? "5cqw 8cqw" : "8cqw" }}
+      >
         <span
-          className={`text-balance ${STYLE_CLASSES[poster.style]}`}
-          style={titleStyle}
+          className="text-balance font-heading font-bold"
+          style={{
+            color: showTitleColor(show),
+            fontSize: titleSize(show.title, ratio),
+            lineHeight: 1.02,
+            letterSpacing: "-0.01em",
+          }}
         >
-          {lettering}
+          {show.title}
         </span>
-        {poster.caption && (
-          <span
-            className="font-medium uppercase"
-            style={{
-              color: poster.captionColor ?? poster.fg,
-              fontSize: "5cqw",
-              letterSpacing: "0.14em",
-              opacity: 0.85,
-            }}
-          >
-            {poster.caption}
-          </span>
-        )}
       </div>
-    </div>
+    </div>,
   );
 }

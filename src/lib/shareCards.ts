@@ -1,6 +1,11 @@
 "use client";
 
-import posterImages from "./posters.json";
+import {
+  POSTER_SRC,
+  posterBands,
+  showColor,
+  showTitleColor,
+} from "./posterStyle";
 import { Show } from "./shows";
 
 /**
@@ -8,8 +13,6 @@ import { Show } from "./shows";
  * language — cream paper, espresso ink, one vermilion moment, poster art
  * doing the decorating. 1080×1350 (4:5), the format people actually post.
  */
-
-const POSTER_SRC: Record<string, string> = posterImages;
 
 const W = 1080;
 const H = 1350;
@@ -38,10 +41,6 @@ function loadImage(src: string): Promise<HTMLImageElement | null> {
 }
 
 /** First hex color in a CSS color/gradient string (poster bg gotcha). */
-function firstHex(value: string, fallback: string): string {
-  return value.match(/#[0-9a-fA-F]{3,8}/)?.[0] ?? fallback;
-}
-
 function roundRectPath(
   ctx: CanvasRenderingContext2D,
   x: number,
@@ -54,7 +53,25 @@ function roundRectPath(
   ctx.roundRect(x, y, w, h, r);
 }
 
-/** Poster tile: real art when we have it, typographic tile when we don't. */
+/** The title face (Fraunces) as the page loaded it, for the title tiles. */
+async function titleFamily(): Promise<string> {
+  const family =
+    getComputedStyle(document.documentElement)
+      .getPropertyValue("--font-fraunces")
+      .trim() || "Georgia";
+  try {
+    await document.fonts.load(`700 40px ${family}`);
+  } catch {
+    // The serif fallback below still draws.
+  }
+  return `${family}, Georgia, serif`;
+}
+
+/**
+ * Poster tile, as in the app: the whole art, never cropped, on the colours
+ * of the edges it leaves bare; or, without art, the title in Fraunces on a
+ * colour from the show's palette.
+ */
 async function drawPoster(
   ctx: CanvasRenderingContext2D,
   show: Show,
@@ -69,21 +86,62 @@ async function drawPoster(
   roundRectPath(ctx, x, y, size, size, size * 0.07);
   ctx.clip();
   if (img) {
-    // Cover-fit the square tile.
-    const scale = Math.max(size / img.width, size / img.height);
+    const bands = posterBands(show.slug, 1);
+    if (bands) {
+      const [a, b] = bands.colors;
+      ctx.fillStyle = a;
+      if (bands.direction === "vertical") {
+        ctx.fillRect(x, y, size, size / 2);
+        ctx.fillStyle = b;
+        ctx.fillRect(x, y + size / 2, size, size / 2);
+      } else {
+        ctx.fillRect(x, y, size / 2, size);
+        ctx.fillStyle = b;
+        ctx.fillRect(x + size / 2, y, size / 2, size);
+      }
+    }
+    // Contain-fit: the whole image, centred.
+    const scale = Math.min(size / img.width, size / img.height);
     const dw = img.width * scale;
     const dh = img.height * scale;
     ctx.drawImage(img, x + (size - dw) / 2, y + (size - dh) / 2, dw, dh);
   } else {
-    ctx.fillStyle = firstHex(show.poster.bg, "#3A0D19");
+    ctx.fillStyle = showColor(show);
     ctx.fillRect(x, y, size, size);
-    ctx.fillStyle = show.poster.fg;
-    ctx.font = font(800, size * 0.11);
-    ctx.textAlign = "center";
-    const title = show.poster.displayTitle ?? show.title;
-    wrapText(ctx, title, x + size / 2, y + size / 2 - size * 0.05, size * 0.8, size * 0.13, 3);
+    ctx.fillStyle = showTitleColor(show);
+    ctx.font = `700 ${Math.round(size * 0.12)}px ${await titleFamily()}`;
+    ctx.textAlign = "left";
+    // Set bottom-left like the app's tile: wrap, then lift by the line count.
+    const pad = size * 0.08;
+    const lineHeight = size * 0.125;
+    const lines = measureLines(ctx, show.title, size - pad * 2, 4);
+    const top = y + size - pad - (lines.length - 1) * lineHeight;
+    lines.forEach((line, i) => ctx.fillText(line, x + pad, top + i * lineHeight));
   }
   ctx.restore();
+}
+
+/** Greedy word wrap into at most `maxLines` lines no wider than `maxWidth`. */
+function measureLines(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  maxWidth: number,
+  maxLines: number,
+): string[] {
+  const lines: string[] = [];
+  let line = "";
+  for (const word of text.split(" ")) {
+    const probe = line ? `${line} ${word}` : word;
+    if (ctx.measureText(probe).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+      if (lines.length === maxLines) return lines;
+    } else {
+      line = probe;
+    }
+  }
+  if (line) lines.push(line);
+  return lines.slice(0, maxLines);
 }
 
 function wrapText(

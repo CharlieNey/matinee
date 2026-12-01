@@ -102,7 +102,11 @@ export default function SharedProfilePage() {
                 className="rounded-card bg-paper p-4"
               >
                 <div className="flex items-center gap-3.5">
-                  <Poster show={show} className="w-14 shrink-0 rounded-thumb" />
+                  <Poster
+                    show={show}
+                    shape="wide"
+                    className="w-[96px] shrink-0 rounded-[3px]"
+                  />
                   <div className="min-w-0 flex-1">
                     <h2 className="truncate text-body font-semibold">
                       {show.title}

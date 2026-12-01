@@ -8,9 +8,11 @@ import { closingLabel, Show } from "@/lib/shows";
 import { Poster } from "./Poster";
 
 /**
- * Catalog card (Phase 14): one show and the cheapest verified way in.
- * The answer line is schedule-agnostic by design — it says a $40 door
- * exists; whether it's open right now is /rush's job.
+ * Catalog row (Phase 14; a programme listing since 2026-12-01): one show and
+ * the cheapest verified way in. The whole art on the left, never cropped;
+ * the title and the answer line beside it; a hairline under each row, as on
+ * the board. The answer line is schedule-agnostic by design — it says a $40
+ * door exists; whether it's open right now is /rush's job.
  */
 export function ShowCard({
   show,
@@ -33,20 +35,21 @@ export function ShowCard({
   return (
     <Link
       href={`/shows/${show.slug}`}
-      className="group block transition-opacity duration-150 active:opacity-70"
+      className="group flex items-center gap-3.5 border-b border-line py-3 transition-opacity duration-150 active:opacity-70 web:gap-5 web:py-4"
     >
-      {/* The poster and its caption, printed on the page: no card, no shadow. */}
-      <div className="overflow-hidden rounded-[4px]">
+      {/* The art and its caption, printed on the page: no card, no shadow. */}
+      <div className="w-[148px] shrink-0 overflow-hidden rounded-[3px] web:w-[220px]">
         <Poster
           show={show}
+          shape="wide"
           className="w-full web:transition-transform web:duration-200 web:ease-out web:group-hover:scale-[1.03]"
           name={posterName}
-          sizes="(min-width: 1024px) 272px, (min-width: 768px) 33vw, 50vw"
+          sizes="(min-width: 1024px) 220px, 148px"
           priority={priority}
         />
       </div>
-      <div className="pt-2.5">
-        <h3 className="truncate font-heading text-[20px] font-bold leading-tight">
+      <div className="min-w-0 flex-1">
+        <h3 className="line-clamp-2 text-balance font-heading text-[20px] font-bold leading-tight web:text-[22px]">
           {show.title}
         </h3>
         <p className="mt-1 flex items-baseline gap-1.5">

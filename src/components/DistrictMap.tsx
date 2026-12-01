@@ -533,7 +533,9 @@ export function DistrictMap() {
                 <div className="mt-4 flex items-center gap-4">
                   <Poster
                     show={selectedEntry.show}
-                    className="w-[72px] rounded-thumb"
+                    shape="wide"
+                    className="w-[120px] rounded-[3px]"
+                    sizes="120px"
                   />
                   <div className="min-w-0">
                     <h3 className="text-title">{selectedEntry.show.title}</h3>

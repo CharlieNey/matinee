@@ -11,6 +11,7 @@ import { FollowShowCard } from "@/components/FollowShowCard";
 import { ReportLink } from "@/components/ReportLink";
 import { SITE_URL } from "@/lib/contact";
 import { officialTicketsForShow } from "@/lib/officialTickets";
+import { hasPosterArt } from "@/lib/posterStyle";
 import { programsForShow } from "@/lib/programs";
 import { showAnswer, showSearchTitle } from "@/lib/showAnswer";
 import {
@@ -105,6 +106,9 @@ export default async function ShowPage({
   // Broadway houses only — Off-Broadway venues aren't in the theater data,
   // so the house section simply doesn't render for them.
   const theater = allTheaters().find((t) => t.name === show.venue);
+  // Key art shows whole at its own shape; a show without art keeps a small
+  // title tile beside its name.
+  const art = hasPosterArt(show);
 
   return (
     <main className="pb-10 web:mx-auto web:max-w-[1160px]">
@@ -118,14 +122,26 @@ export default async function ShowPage({
         <div className="web:hidden">
           <BackHeader />
         </div>
-        {/* The title block of a program page: poster, title, house. No
-            backdrop card; the page itself is the paper. */}
-        <div className="mt-2 flex items-start gap-4 web:mt-6 web:gap-8">
+        {/* The title block of a program page: the art (above the title on a
+            phone, beside it on desktop), title, house. No backdrop card; the
+            page itself is the paper. */}
+        <div
+          className={`mt-2 flex gap-4 web:mt-6 web:flex-row web:items-start web:gap-8 ${
+            art ? "flex-col" : "items-start"
+          }`}
+        >
           <Poster
             show={show}
-            className="w-[88px] shrink-0 rounded-[4px] web:w-[200px]"
+            shape={art ? "own" : "square"}
+            className={
+              art ? "rounded-[4px]" : "w-[88px] rounded-[4px] web:w-[200px]"
+            }
             name={`poster-${show.slug}`}
-            sizes="(min-width: 1024px) 200px, 88px"
+            sizes={
+              art
+                ? "(min-width: 1024px) 440px, 100vw"
+                : "(min-width: 1024px) 200px, 88px"
+            }
             priority
           />
           <div className="min-w-0">
