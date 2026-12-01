@@ -95,8 +95,8 @@ function FollowCard({
 
 /**
  * Following (Phase 14): the shows you follow and what their rush/lottery
- * windows are doing next. Replaces the marketplace-era price alerts — the
- * push backend only ever knew program windows; now the page tells the truth.
+ * windows are doing next: the push backend knows program windows, so that
+ * is what the page shows.
  */
 export default function FollowingPage() {
   const {
@@ -175,7 +175,7 @@ export default function FollowingPage() {
       <button
         type="button"
         onClick={() => setAddOpen(true)}
-        className="mt-7 flex h-14 w-full items-center justify-center gap-2.5 rounded-md bg-vermilion text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-vermilion-pressed"
+        className="mt-7 flex h-14 w-full items-center justify-center gap-2.5 rounded-md bg-crimson text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-crimson-pressed"
       >
         <Plus className="size-6" strokeWidth={2.2} />
         Follow a show

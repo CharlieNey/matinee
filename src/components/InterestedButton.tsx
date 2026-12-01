@@ -9,8 +9,8 @@ import { useApp } from "@/lib/store";
  *  the word "Interested" wherever there's room, same aria language
  *  everywhere. Two anatomies (DESIGN.md §5/§9): `pill` for page-level
  *  placement (show page), `icon` for card action corners (inset rows).
- *  Idle invites in espresso, active settles into quiet inset — the follow
- *  button's grammar; never vermilion, state lives in color. */
+ *  Idle invites in velvet, active settles into quiet inset — the follow
+ *  button's grammar; never crimson, state lives in color. */
 export function InterestedButton({
   show,
   variant = "pill",

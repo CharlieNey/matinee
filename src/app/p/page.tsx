@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { ThumbsUp } from "lucide-react";
 import { Poster } from "@/components/Poster";
+import { SENTIMENT_LABELS } from "@/lib/persistence";
 import { decodeSharedProfile, SharedProfile } from "@/lib/shareProfile";
 import { getShow } from "@/lib/shows";
 
@@ -70,7 +70,7 @@ export default function SharedProfilePage() {
         className="px-4 pb-8 pt-8 text-white web:mt-8 web:rounded-card"
         style={{
           background:
-            "linear-gradient(180deg, var(--color-espresso-glow) 0%, var(--color-espresso) 55%)",
+            "linear-gradient(180deg, var(--color-velvet-glow) 0%, var(--color-velvet) 55%)",
         }}
       >
         <p className="text-caption font-semibold uppercase tracking-wide text-white/50">
@@ -118,13 +118,8 @@ export default function SharedProfilePage() {
                     </p>
                   </div>
                   {entry.sentiment === "recommend" && (
-                    <span className="flex shrink-0 items-center gap-1.5 text-caption font-semibold text-gold">
-                      <ThumbsUp
-                        className="size-4"
-                        strokeWidth={2}
-                        fill="currentColor"
-                      />
-                      Recommends
+                    <span className="shrink-0 text-caption font-semibold text-gold-ink">
+                      {SENTIMENT_LABELS.recommend}
                     </span>
                   )}
                 </div>

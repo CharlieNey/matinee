@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { ChevronDown } from "lucide-react";
 
 /** White pill on cream — separation is the fill alone, no border.
- *  Applied filters flip to espresso (state lives in color, DESIGN.md §6). */
+ *  Applied filters flip to velvet (state lives in color, DESIGN.md §6). */
 export function FilterChip({
   icon,
   label,
@@ -43,7 +43,7 @@ export function FilterChip({
       onClick={onClick}
       aria-pressed={active}
       className={`flex h-12 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3.5 text-body font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.98] ${
-        active ? "bg-espresso text-white" : "bg-paper text-ink"
+        active ? "bg-velvet text-white" : "bg-paper text-ink"
       }`}
     >
       {icon}

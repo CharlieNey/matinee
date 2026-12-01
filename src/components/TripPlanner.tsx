@@ -146,7 +146,7 @@ function PlanAction({
         data-platform={slot.program.platform}
         className="flex items-center gap-3.5 rounded-card bg-paper p-3.5 transition-transform duration-150 active:scale-[0.985]"
       >
-        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-espresso text-caption font-semibold text-white">
+        <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-velvet text-caption font-semibold text-white">
           {index + 1}
         </span>
         <Poster
@@ -263,7 +263,7 @@ export function TripPlanner() {
               }}
               className={`h-9 shrink-0 rounded-full px-3.5 text-caption font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
                 startOffset === i
-                  ? "bg-espresso text-white"
+                  ? "bg-velvet text-white"
                   : "bg-paper text-ink-soft"
               }`}
             >

@@ -1,6 +1,6 @@
 # Market & sentiment research — Broadway ticketing
 
-*Compiled 2026-07-16 from four parallel research passes: the real Theatr app, TodayTix sentiment, the wider buying landscape + how lottery/rush hunters track programs today, and Broadway market context. Complements RESEARCH.md (API/feasibility). Source URLs inline; Reddit quotes via pullpush archive (dates approximate, permalinks exact).*
+*Compiled 2026-07-16 from four parallel research passes: one resale app (Theatr), TodayTix sentiment, the wider buying landscape + how lottery/rush hunters track programs today, and Broadway market context. Complements RESEARCH.md (API/feasibility). Source URLs inline; Reddit quotes via pullpush archive (dates approximate, permalinks exact).*
 
 ## Headline conclusions
 
@@ -31,7 +31,7 @@
 
 ## Sentiment: resale apps
 
-- Notes on individual resale apps (including Theatr, this project's original design reference) are kept in local, uncommitted notes.
+- Notes on individual resale apps (including Theatr) are kept in local, uncommitted notes.
 - **Implication for this project**: Matinee stays an index of official discount programs, not a marketplace, and carries its own name.
 
 ## Sentiment: the rest of the landscape
@@ -41,7 +41,7 @@
 - **Broadway Direct**: claim window "too short"; Disney lottery prices rose (Lion King $35→$60); promo-code bugs.
 - **LuckySeat**: 60-minute claim clock starts on send; occasional box-office-pickup-only fulfillment; seat-quality roulette both ways (Row BB front-row wins and "worse than any obstructed view" losses).
 - **TKTS/TDF**: TKTS = best *discount* on good seats, not lowest price; discounts shrinking on hits; recurring mechanics confusion. TDF beloved but eligibility-gated.
-- **Resale**: wheelchair-seat surprises, fake-ticket anxiety, scam PSAs — trust is the resale problem, which is exactly the real Theatr's wedge.
+- **Resale**: wheelchair-seat surprises, fake-ticket anxiety, scam PSAs — trust is the resale problem, and the resale apps compete on it.
 
 ## How hunters track programs today (the competitive set)
 

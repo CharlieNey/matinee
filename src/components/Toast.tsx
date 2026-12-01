@@ -54,7 +54,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: 8, scale: 0.98 }}
               transition={{ duration: 0.2, ease: "easeOut" }}
-              className="pointer-events-auto flex items-center gap-3 rounded-full bg-espresso py-2.5 pl-4 pr-3 text-caption font-medium text-white shadow-float"
+              className="pointer-events-auto flex items-center gap-3 rounded-full bg-velvet py-2.5 pl-4 pr-3 text-caption font-medium text-white shadow-float"
             >
               {toast.message}
               {toast.action ? (

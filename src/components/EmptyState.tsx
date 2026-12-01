@@ -4,7 +4,7 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 export function EmptyState({
-  text = "Nothing here yet.",
+  text = "Nothing to show.",
   actionLabel,
   actionHref,
   onAction,

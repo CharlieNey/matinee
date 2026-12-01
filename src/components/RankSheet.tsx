@@ -59,7 +59,7 @@ function AddRow({ show, onAdd }: { show: Show; onAdd: () => void }) {
           {show.tier} · {show.genre}
         </p>
       </div>
-      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-espresso text-white">
+      <span className="grid size-8 shrink-0 place-items-center rounded-full bg-velvet text-white">
         <Plus className="size-4" strokeWidth={2.4} />
       </span>
     </button>
@@ -202,7 +202,7 @@ export function RankSheet({
           </p>
           <div className="mt-4 h-1 overflow-hidden rounded-full bg-inset">
             <div
-              className="h-full rounded-full bg-espresso transition-[width] duration-300 ease-out"
+              className="h-full rounded-full bg-velvet transition-[width] duration-300 ease-out"
               style={{ width: `${Math.round(progress * 100)}%` }}
             />
           </div>
@@ -210,7 +210,7 @@ export function RankSheet({
           <div className="relative mt-5 grid grid-cols-2 gap-3">
             <DuelCard show={current} onPick={() => answer(true)} />
             <DuelCard show={opponent} onPick={() => answer(false)} />
-            <span className="pointer-events-none absolute left-1/2 top-[calc(50%-24px)] grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-espresso text-caption font-semibold text-white shadow-float">
+            <span className="pointer-events-none absolute left-1/2 top-[calc(50%-24px)] grid size-9 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-velvet text-caption font-semibold text-white shadow-float">
               vs
             </span>
           </div>
@@ -237,7 +237,7 @@ export function RankSheet({
 
       {unranked.length > 0 && (
         <section className="mt-5">
-          <div className="flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-espresso/15">
+          <div className="flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-velvet/15">
             <Search
               className="size-5 shrink-0 text-ink-soft"
               strokeWidth={1.9}

@@ -71,9 +71,8 @@ function SectionHead({ title, detail }: { title: string; detail?: string }) {
 }
 
 /**
- * Discover, now the home page (Phase 14): the whole catalog and the cheapest
- * way into each show — the browse grid the Marketplace tab used to fake with
- * seed listings, now answered from the curated programs dataset.
+ * Discover, the home page (Phase 14): the whole catalog and the cheapest
+ * way into each show, answered from the curated programs dataset.
  */
 export default function DiscoverPage() {
   const { savedShows, attended, follows } = useApp();

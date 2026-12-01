@@ -5,14 +5,13 @@ import {
   Armchair,
   EyeOff,
   Pencil,
-  ThumbsDown,
-  ThumbsUp,
   Trash2,
 } from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { Poster } from "@/components/Poster";
 import { ShareButton } from "@/components/ShareButton";
 import { useToast } from "@/components/Toast";
+import { SENTIMENT_LABELS } from "@/lib/persistence";
 import { renderStubCard, shareImage } from "@/lib/shareCards";
 import { DiaryEntry, useApp } from "@/lib/store";
 
@@ -20,33 +19,20 @@ function performanceDate(date: string): Date {
   return new Date(`${date}T12:00:00`);
 }
 
-/** Sentiment suffix on the "Marked as attended" line. Recommend keeps its
- *  gold chip; disliked mirrors it with a quiet-ink thumbs-down (gold stays
- *  praise-only); mixed stays the quiet pill — never vermilion. */
-function SentimentChip({
+/** How the show landed, after "Seen" on the entry's line: praise in gilt
+ *  ink (gold stays praise-only), the rest quiet. Words only, no icons. */
+function SentimentNote({
   sentiment,
 }: {
   sentiment: DiaryEntry["sentiment"];
 }) {
-  if (sentiment === "recommend") {
-    return (
-      <span className="flex items-center gap-1.5 text-[15px] font-semibold text-gold-ink">
-        <ThumbsUp className="size-4" strokeWidth={2} fill="currentColor" />
-        Recommend it
-      </span>
-    );
-  }
-  if (sentiment === "disliked") {
-    return (
-      <span className="flex items-center gap-1.5 text-[15px] font-semibold text-ink-soft">
-        <ThumbsDown className="size-4" strokeWidth={2} fill="currentColor" />
-        Didn&apos;t like it
-      </span>
-    );
-  }
   return (
-    <span className="rounded-full bg-inset px-2.5 py-1 text-caption font-medium text-ink-soft">
-      Mixed feelings
+    <span
+      className={`font-semibold ${
+        sentiment === "recommend" ? "text-gold-ink" : "text-ink-soft"
+      }`}
+    >
+      {SENTIMENT_LABELS[sentiment]}
     </span>
   );
 }
@@ -60,12 +46,7 @@ function DiaryCard({ entry }: { entry: DiaryEntry }) {
   const handleShare = async () => {
     const blob = await renderStubCard({
       show: entry.show,
-      sentimentLine:
-        entry.sentiment === "recommend"
-          ? "👍 Recommend it"
-          : entry.sentiment === "mixed"
-            ? "Mixed feelings"
-            : "Didn't like it",
+      sentimentLine: SENTIMENT_LABELS[entry.sentiment],
       thoughts: entry.visibility === "public" ? entry.thoughts : null,
       date: performanceDate(entry.performanceDate),
     });
@@ -214,7 +195,7 @@ export function ActivityTab() {
           {i < sorted.length - 1 && (
             <span className="absolute left-[4px] top-4 bottom-[-8px] w-[1.5px] bg-line" />
           )}
-          <span className="absolute left-0 top-1.5 size-2.5 rounded-full bg-espresso-raised" />
+          <span className="absolute left-0 top-1.5 size-2.5 rounded-full bg-velvet-raised" />
           <h2 className="text-heading">
             {performanceDate(entry.performanceDate).toLocaleDateString("en-US", {
               month: "short",
@@ -222,8 +203,9 @@ export function ActivityTab() {
             })}
           </h2>
           <p className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 text-body text-ink-soft">
-            Marked as attended
-            <SentimentChip sentiment={entry.sentiment} />
+            Seen
+            <span aria-hidden>·</span>
+            <SentimentNote sentiment={entry.sentiment} />
           </p>
           <DiaryCard entry={entry} />
         </li>

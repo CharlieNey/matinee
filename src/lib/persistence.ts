@@ -5,7 +5,6 @@
  */
 
 export const STORAGE_KEY = "matinee-state-v1";
-export const LEGACY_STORAGE_KEY = "theatr-state-v1";
 export const PERSISTENCE_VERSION = 2 as const;
 export const BACKUP_FORMAT = "matinee-diary" as const;
 export const TEXT_LIMITS = {
@@ -19,6 +18,16 @@ export const TEXT_LIMITS = {
 } as const;
 export const MAX_DIARY_TAGS = 12;
 
+/** How a show landed, as stored; the words are SENTIMENT_LABELS. */
+export type Sentiment = "recommend" | "mixed" | "disliked";
+
+/** What the diary says for each sentiment, everywhere it appears. */
+export const SENTIMENT_LABELS: Record<Sentiment, string> = {
+  recommend: "Loved it",
+  mixed: "It was fine",
+  disliked: "Not for me",
+};
+
 export type PersistedProfile = {
   name: string;
   handle: string;
@@ -31,7 +40,7 @@ export type PersistedDiaryEntry = {
   loggedAt: string;
   performanceDate: string;
   seat: string;
-  sentiment: "recommend" | "mixed" | "disliked";
+  sentiment: Sentiment;
   thoughts: string | null;
   tags: string[];
   visibility: "public" | "private";
@@ -223,12 +232,10 @@ export function createPersistedStateStorage(
 ) {
   let readSucceeded = false;
   const backedUp = new Map<string, string>();
-  const storedValue = () => {
-    const current = storage.getItem(STORAGE_KEY);
-    return current !== null
-      ? { key: STORAGE_KEY, raw: current }
-      : { key: LEGACY_STORAGE_KEY, raw: storage.getItem(LEGACY_STORAGE_KEY) };
-  };
+  const storedValue = () => ({
+    key: STORAGE_KEY,
+    raw: storage.getItem(STORAGE_KEY),
+  });
 
   return {
     read(): ParsedPersistedState | null {

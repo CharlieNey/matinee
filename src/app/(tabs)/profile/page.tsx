@@ -75,7 +75,7 @@ export default function ProfilePage() {
         onRecord={() => setTab("record")}
       />
 
-      {/* Light = commerce: sheet slides over the espresso header. The 1px
+      {/* Light = commerce: sheet slides over the velvet header. The 1px
           gold top edge is the box-seat rail — the one gilt line in the app,
           where velvet meets ivory (DESIGN.md §13). Web mode: no overlap, no
           rail — it's the right column beside the card. */}
@@ -180,7 +180,7 @@ export default function ProfilePage() {
           value={draftName}
           maxLength={TEXT_LIMITS.name}
           onChange={(e) => setDraftName(e.target.value)}
-          className="h-12 w-full rounded-2xl bg-paper px-4 text-body text-ink outline-none transition-shadow focus:ring-2 focus:ring-espresso/15"
+          className="h-12 w-full rounded-2xl bg-paper px-4 text-body text-ink outline-none transition-shadow focus:ring-2 focus:ring-velvet/15"
         />
         <label htmlFor="profile-bio" className="mb-2 mt-5 block text-caption font-medium text-ink-soft">
           About you
@@ -190,14 +190,14 @@ export default function ProfilePage() {
           value={draftBio}
           maxLength={TEXT_LIMITS.bio}
           onChange={(e) => setDraftBio(e.target.value)}
-          placeholder="Add a few words about yourself"
+          placeholder="What do you like to see?"
           rows={3}
-          className="w-full resize-none rounded-2xl bg-paper px-4 py-3 text-body text-ink outline-none transition-shadow placeholder:text-ink-faint focus:ring-2 focus:ring-espresso/15"
+          className="w-full resize-none rounded-2xl bg-paper px-4 py-3 text-body text-ink outline-none transition-shadow placeholder:text-ink-faint focus:ring-2 focus:ring-velvet/15"
         />
         <button
           type="button"
           onClick={saveProfile}
-          className="mt-7 flex h-14 w-full items-center justify-center rounded-full bg-vermilion text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-vermilion-pressed"
+          className="mt-7 flex h-14 w-full items-center justify-center rounded-full bg-crimson text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.98] active:bg-crimson-pressed"
         >
           Save changes
         </button>

@@ -2,7 +2,6 @@ import { describe, expect, it, vi } from "vitest";
 import {
   BACKUP_FORMAT,
   createPersistedStateStorage,
-  LEGACY_STORAGE_KEY,
   parseDiaryBackup,
   parsePersistedState,
   PERSISTENCE_VERSION,
@@ -127,7 +126,6 @@ describe("safe diary storage", () => {
     [STORAGE_KEY, "{broken diary JSON"],
     [STORAGE_KEY, JSON.stringify({ ...baseState, version: 99 })],
     [STORAGE_KEY, JSON.stringify({ ...baseState, profile: null })],
-    [LEGACY_STORAGE_KEY, "{broken legacy diary JSON"],
     [STORAGE_KEY, ""],
   ])("backs up unreadable %s data without overwriting it", (key, raw) => {
     const storage = memoryStorage(key, raw);

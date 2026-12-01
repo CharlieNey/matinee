@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from "motion/react";
 import { useWebGL } from "@/lib/useWebGL";
 
 /**
- * Follow spot for the espresso identity header (DESIGN.md §11): an
+ * Follow spot for the velvet identity header (DESIGN.md §11): an
  * elliptical pool of tungsten light settled over the avatar + name, corners
  * falling to shadow — "dark frames you" made literal. The pool breathes via
  * a slow opacity cycle (ambient-shader exception to the no-loop rule);

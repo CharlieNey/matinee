@@ -183,7 +183,7 @@ export function DiarySettingsSheets({
             type="button"
             disabled={diary.length === 0}
             onClick={() => setSheet("reset-diary")}
-            className="flex w-full items-center gap-3 border-t border-line py-4 text-left text-vermilion transition-opacity active:opacity-70 disabled:text-ink-faint"
+            className="flex w-full items-center gap-3 border-t border-line py-4 text-left text-crimson transition-opacity active:opacity-70 disabled:text-ink-faint"
           >
             <Trash2 className="size-5 shrink-0" strokeWidth={1.8} />
             <span className="text-body font-semibold">Clear diary</span>
@@ -222,7 +222,7 @@ export function DiarySettingsSheets({
           <button
             type="button"
             onClick={() => importDiary("replace")}
-            className="h-12 rounded-full bg-vermilion text-body font-semibold text-white"
+            className="h-12 rounded-full bg-crimson text-body font-semibold text-white"
           >
             Replace
           </button>
@@ -253,7 +253,7 @@ export function DiarySettingsSheets({
               setSheet(null);
               toast({ message: "Diary cleared" });
             }}
-            className="h-12 rounded-full bg-vermilion text-body font-semibold text-white"
+            className="h-12 rounded-full bg-crimson text-body font-semibold text-white"
           >
             Clear diary
           </button>

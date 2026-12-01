@@ -2,7 +2,7 @@
 
 import { Check } from "lucide-react";
 
-/** Filter-sheet option: full-width pill, selected = espresso, count when
+/** Filter-sheet option: full-width pill, selected = velvet, count when
  *  idle (faceted — computed with the *other* filters applied). Shared by
  *  Discover and Rush filter sheets. */
 export function OptionRow({
@@ -21,7 +21,7 @@ export function OptionRow({
       type="button"
       onClick={onSelect}
       className={`flex h-13 w-full items-center justify-between rounded-full px-5 text-body font-semibold transition-[background-color,color,transform] duration-200 active:scale-[0.98] ${
-        selected ? "bg-espresso text-white" : "bg-paper text-ink"
+        selected ? "bg-velvet text-white" : "bg-paper text-ink"
       }`}
     >
       {label}

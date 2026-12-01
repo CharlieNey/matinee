@@ -10,7 +10,7 @@ import { Show } from "./shows";
 
 /**
  * Client-side share images (Phase 11): canvas-rendered PNGs in the DESIGN.md
- * language — cream paper, espresso ink, one vermilion moment, poster art
+ * language — cream paper, velvet ink, one crimson moment, poster art
  * doing the decorating. 1080×1350 (4:5), the format people actually post.
  */
 
@@ -21,7 +21,7 @@ const CREAM = "#F5EFE3";
 const PAPER = "#FFFFFF";
 const INK = "#241418";
 const INK_SOFT = "#8C7A7E";
-const VERMILION = "#A61E33";
+const CRIMSON = "#A61E33";
 const GOLD = "#C9A227";
 
 const SANS =
@@ -180,7 +180,7 @@ function drawBrand(ctx: CanvasRenderingContext2D, y: number) {
   ctx.textAlign = "left";
   // Center the whole glyph + wordmark lockup as one unit.
   const tx = (W - (glyphW + gap + ctx.measureText(WORDMARK).width)) / 2;
-  ctx.fillStyle = VERMILION;
+  ctx.fillStyle = CRIMSON;
   roundRectPath(ctx, tx, y - 26, glyphW, 42, 10);
   ctx.fill();
   ctx.fillStyle = CREAM;

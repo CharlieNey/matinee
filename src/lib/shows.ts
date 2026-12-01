@@ -16,7 +16,7 @@ export type Show = {
    */
   closedOn?: string;
   /**
-   * A typical full price, from the clone-era seed data. NOT SHOWN to
+   * A typical full price, from the July 2026 seed data. NOT SHOWN to
    * visitors since 2026-12-01: no row has a per-show source or check date
    * (the fall 2026 batch below names TDF, but no page or date per show).
    * Kept only so data branches merge cleanly; show it again only with a

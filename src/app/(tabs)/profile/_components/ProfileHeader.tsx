@@ -29,7 +29,7 @@ function entryStreak(log: LotteryEntry[], now: Date): number {
   return streak;
 }
 
-/** The espresso identity header: name, record stats, share and settings. */
+/** The velvet identity header: name, record stats, share and settings. */
 export function ProfileHeader({
   onEdit,
   onSettings,
@@ -96,16 +96,16 @@ export function ProfileHeader({
   const iconBtn =
     "transition-transform duration-150 active:scale-90";
 
-  // Dark = identity: espresso header with a follow spot settled over the
+  // Dark = identity: velvet header with a follow spot settled over the
   // avatar + name; the gradient is the no-WebGL fallback. Web mode: the
   // header becomes a sticky identity card in the left rail (DESIGN.md §10 —
-  // the espresso header reads as a card).
+  // the velvet header reads as a card).
   return (
     <header
       className="relative min-w-0 overflow-hidden px-4 pb-12 pt-4 text-white web:sticky web:top-24 web:rounded-card web:px-6 web:pb-8"
       style={{
         background:
-          "linear-gradient(180deg, var(--color-espresso-glow) 0%, var(--color-espresso) 45%)",
+          "linear-gradient(180deg, var(--color-velvet-glow) 0%, var(--color-velvet) 45%)",
       }}
     >
       <FollowSpot />
@@ -115,7 +115,7 @@ export function ProfileHeader({
           <button
             type="button"
             onClick={onEdit}
-            className="flex h-10 items-center gap-2 rounded-full bg-espresso-raised px-4 text-body font-medium transition-transform duration-150 active:scale-[0.97]"
+            className="flex h-10 items-center gap-2 rounded-full bg-velvet-raised px-4 text-body font-medium transition-transform duration-150 active:scale-[0.97]"
           >
             <SquarePen className="size-[18px]" strokeWidth={1.8} />
             Edit profile
@@ -141,7 +141,7 @@ export function ProfileHeader({
           type="button"
           onClick={onEdit}
           aria-label="Edit profile photo"
-          className="flex size-[88px] shrink-0 items-center justify-center rounded-full bg-espresso-raised text-[40px] font-semibold transition-transform duration-150 active:scale-[0.97]"
+          className="flex size-[88px] shrink-0 items-center justify-center rounded-full bg-velvet-raised text-[40px] font-semibold transition-transform duration-150 active:scale-[0.97]"
         >
           {profile.name ? (
             profile.name[0]
@@ -230,7 +230,7 @@ export function ProfileHeader({
         onClick={onEdit}
         className="mt-4 block max-w-full text-left text-body text-white/60 [overflow-wrap:anywhere] transition-opacity active:opacity-70"
       >
-        {profile.bio ?? "Add a few words about yourself"}
+        {profile.bio ?? "What do you like to see?"}
       </button>
 
       {/* "Following" only when the stats line has no "N following" link to

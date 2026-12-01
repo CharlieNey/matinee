@@ -1,7 +1,6 @@
 import { ViewTransition } from "react";
 import type { Metadata } from "next";
 import { Bodoni_Moda, Fraunces, Schibsted_Grotesk } from "next/font/google";
-import { LayoutToggle } from "@/components/LayoutToggle";
 import { PageCounter } from "@/components/PageCounter";
 import { Providers } from "@/components/Providers";
 import { WebNav } from "@/components/WebNav";
@@ -12,7 +11,7 @@ const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
 });
 
-/* House Velvet display face (web mode only — see globals.css §12 rules). */
+/* House Velvet display face: the big page titles and the wordmark. */
 const bodoni = Bodoni_Moda({
   variable: "--font-bodoni",
   subsets: ["latin"],
@@ -42,52 +41,28 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-/**
- * Stamps html[data-layout] before first paint so mode styling never flashes:
- * the visitor's saved choice on desktop; phone below the switch's breakpoint.
- * Resizing preserves the saved preference so widening restores their choice.
- */
-const LAYOUT_MODE_SCRIPT = `(function(){
-  var desktop = matchMedia("(min-width:1024px)");
-  function applyLayout() {
-    var mode = "mobile";
-    try {
-      var preferred = localStorage.getItem("matinee-layout-v1") || localStorage.getItem("theatr-layout-v1");
-      if (desktop.matches) mode = preferred === "mobile" ? "mobile" : "web";
-    } catch (e) {}
-    document.documentElement.setAttribute("data-layout", mode);
-  }
-  applyLayout();
-  desktop.addEventListener("change", applyLayout);
-})()`;
-
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: the pre-paint script stamps data-layout on
-    // html before React hydrates, which React would otherwise flag.
     <html
       lang="en"
       className={`${schibsted.variable} ${bodoni.variable} ${fraunces.variable} h-full antialiased`}
-      suppressHydrationWarning
     >
       <body className="min-h-full">
-        <script dangerouslySetInnerHTML={{ __html: LAYOUT_MODE_SCRIPT }} />
         <Providers>
           <WebNav />
-          {/* Mobile mode: single centered phone column, hairline edges on
-              desktop. Web mode: pages set their own width (DESIGN.md §10).
-              ViewTransition: every navigation crossfades the page shell;
-              named posters morph above it (globals.css). */}
+          {/* The layout follows the screen (DESIGN.md §10): below 768px the
+              phone layout fills the width; from 768px pages set their own
+              width. ViewTransition: every navigation crossfades the page
+              shell; named posters morph above it (globals.css). */}
           <ViewTransition default="page-cross">
-            <div className="relative mx-auto min-h-dvh max-w-[430px] sm:border-x sm:border-line web:max-w-none web:border-x-0">
+            <div className="relative min-h-dvh">
               {children}
             </div>
           </ViewTransition>
-          <LayoutToggle />
         </Providers>
         <PageCounter />
       </body>

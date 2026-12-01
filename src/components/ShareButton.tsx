@@ -4,7 +4,7 @@ import { Forward } from "lucide-react";
 
 /** THE share action — one anatomy everywhere: the Forward glyph plus a
  *  verb-first "Share …" label. Three placements (DESIGN.md §9):
- *  `primary` = the full-width vermilion CTA (Wrapped, win card);
+ *  `primary` = the full-width crimson CTA (Wrapped, win card);
  *  `quiet` = the keepsake-corner text action (diary stub);
  *  `icon` = the top utility row, label becomes the aria-label. */
 export function ShareButton({
@@ -51,7 +51,7 @@ export function ShareButton({
       type="button"
       disabled={disabled}
       onClick={onShare}
-      className={`flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-vermilion text-body font-semibold text-white transition-[background-color,transform,opacity] duration-150 active:scale-[0.98] active:bg-vermilion-pressed disabled:opacity-40 ${className}`}
+      className={`flex h-14 w-full items-center justify-center gap-2.5 rounded-full bg-crimson text-body font-semibold text-white transition-[background-color,transform,opacity] duration-150 active:scale-[0.98] active:bg-crimson-pressed disabled:opacity-40 ${className}`}
     >
       <Forward className="size-5" strokeWidth={2} />
       {label}

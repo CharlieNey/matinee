@@ -1,29 +1,37 @@
 @import "tailwindcss";
 
 /*
- * Layout modes (DESIGN.md §10): a pre-paint script stamps
- * html[data-layout="mobile"|"web"]; these variants let components style per
- * mode (`web:grid-cols-4`) without any hydration dance.
+ * Layouts (DESIGN.md §10) follow the screen: the phone layout below 768px,
+ * the web layout (top bar, wider pages) from 768px up. Pure CSS, so there is
+ * nothing to decide before paint and nothing to flash. 768px is the narrowest
+ * width where the web layout's top bar and the show page's art-beside-title
+ * hero both fit; keep it in step with WEB_LAYOUT_QUERY (src/lib/useLayoutMode.ts).
  */
-@custom-variant web (&:where([data-layout="web"] *));
-@custom-variant mobile (&:where([data-layout="mobile"] *));
+@custom-variant web {
+  @media (min-width: 768px) {
+    @slot;
+  }
+}
+@custom-variant mobile {
+  @media (max-width: 767.98px) {
+    @slot;
+  }
+}
 
-/* Matinee design tokens — see DESIGN.md (source of truth).
- * Values are House Velvet (§12) in BOTH layout modes (unified 2026-07-16;
- * the espresso clone palette is retired). Token names stay semantic roles:
- * `espresso` = dark identity surface, `vermilion` = the accent — even though
- * their values are now velvet and crimson. */
+/* Matinee design tokens — see DESIGN.md (source of truth): House Velvet
+ * (§12), ivory paper and wine ink, `velvet` for the dark identity surface and
+ * `crimson` for the one accent. */
 @theme {
   --color-cream: #f5efe3; /* ivory program paper */
   --color-paper: #ffffff;
   --color-ink: #241418; /* wine-cast near-black */
   --color-ink-soft: #746267; /* 4.98:1 on cream */
   --color-ink-faint: #78676b; /* 4.64:1 on cream */
-  --color-espresso: #3a0d19; /* velvet */
-  --color-espresso-glow: #5a1a2a; /* velvet, house-lit */
-  --color-espresso-raised: #6b2a3a;
-  --color-vermilion: #a61e33; /* crimson CTA */
-  --color-vermilion-pressed: #8c1729;
+  --color-velvet: #3a0d19; /* the dark identity surface */
+  --color-velvet-glow: #5a1a2a; /* velvet, house-lit */
+  --color-velvet-raised: #6b2a3a;
+  --color-crimson: #a61e33; /* the one accent */
+  --color-crimson-pressed: #8c1729;
   --color-blush: #f6e7e3;
   --color-inset: #ece4d4;
   --color-gold: #c9a227; /* gilt */
@@ -178,7 +186,7 @@ button:not(:disabled),
  * browser outline to make room for custom field styling. The paper halo keeps
  * the crimson ring legible on both ivory and velvet surfaces. */
 :where(a, button, input, textarea, select, [tabindex]):focus-visible {
-  outline: 3px solid var(--color-vermilion);
+  outline: 3px solid var(--color-crimson);
   outline-offset: 3px;
   box-shadow: 0 0 0 2px var(--color-paper);
 }

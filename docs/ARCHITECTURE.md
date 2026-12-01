@@ -158,8 +158,6 @@ stale upstream board reads as stale.
 | Push subscriptions, delivery ledger, run heartbeat, rate limits | Supabase Postgres | The only state a server must hold |
 
 Import and restore treat backups as untrusted input and validate every field.
-The `theatr-*` keys are read once as a fallback from before the July 2026
-rename, so early visitors' diaries migrate instead of vanishing.
 
 ## Push notifications
 

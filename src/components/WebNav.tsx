@@ -27,7 +27,7 @@ function isActive(pathname: string, href: string): boolean {
 
 function TicketMark() {
   return (
-    <svg viewBox="0 0 24 24" className="size-6 text-vermilion" aria-hidden>
+    <svg viewBox="0 0 24 24" className="size-6 text-crimson" aria-hidden>
       <path
         d="M5.5 5.5h13A2.5 2.5 0 0 1 21 8v1.55a2.6 2.6 0 0 0 0 4.9V16a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 16v-1.55a2.6 2.6 0 0 0 0-4.9V8a2.5 2.5 0 0 1 2.5-2.5Z"
         fill="currentColor"
@@ -98,7 +98,7 @@ export function WebNav() {
         <button
           type="button"
           onClick={() => setLogOpen(true)}
-          className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-vermilion px-5 text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.97] active:bg-vermilion-pressed"
+          className="flex h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-full bg-crimson px-5 text-body font-semibold text-white transition-[background-color,transform] duration-150 active:scale-[0.97] active:bg-crimson-pressed"
         >
           <NotebookPen className="size-5" strokeWidth={2} aria-hidden />
           Log a show

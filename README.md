@@ -23,7 +23,7 @@ material and are not distributed with this repo.)
 
 ## Screenshots
 
-Phone layout. A desktop layout is one toggle away on wide screens.
+The phone layout. Screens 768px and wider get the web layout automatically.
 
 <p>
   <img src="docs/screenshots/01-discover.png" width="23%" alt="Discover: rush banner and the show catalog" />

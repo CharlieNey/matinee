@@ -24,7 +24,7 @@ export default function ErrorPage({
         <button
           type="button"
           onClick={() => unstable_retry()}
-          className="h-12 rounded-full bg-vermilion px-6 text-body font-semibold text-white"
+          className="h-12 rounded-full bg-crimson px-6 text-body font-semibold text-white"
         >
           Try again
         </button>

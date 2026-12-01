@@ -55,7 +55,7 @@ export function CollectionEditorSheet({
         more.
       </p>
 
-      <div className="mt-4 flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-espresso/15">
+      <div className="mt-4 flex h-12 items-center gap-2.5 rounded-full bg-paper px-4 focus-within:ring-2 focus-within:ring-velvet/15">
         <Search className="size-5 shrink-0 text-ink-soft" strokeWidth={1.9} />
         <input
           type="search"
@@ -100,7 +100,7 @@ export function CollectionEditorSheet({
                     {show.tier} · {show.genre}
                   </p>
                 </div>
-                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-espresso text-white">
+                <span className="grid size-8 shrink-0 place-items-center rounded-full bg-velvet text-white">
                   <Plus className="size-4" strokeWidth={2.4} />
                 </span>
               </button>
@@ -131,7 +131,7 @@ export function CollectionEditorSheet({
                 type="button"
                 onClick={() => onRemove(show)}
                 aria-label={`Remove ${show.title}`}
-                className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-espresso/90 text-white shadow-float transition-transform duration-150 active:scale-90"
+                className="absolute right-1 top-1 grid size-6 place-items-center rounded-full bg-velvet/90 text-white shadow-float transition-transform duration-150 active:scale-90"
               >
                 <X className="size-3.5" strokeWidth={2.4} />
               </button>
