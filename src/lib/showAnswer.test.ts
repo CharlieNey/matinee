@@ -15,7 +15,7 @@ describe("show page answers", () => {
 
   it("answers with each checked program's price and where to get it", () => {
     expect(answerFor("wicked")).toBe(
-      "Wicked has a $45 rush at the box office and a $55 digital lottery on Broadway Direct. Checked November 27 against the show's own site.",
+      "Wicked has a $45 rush at the box office and a $55 digital lottery on Broadway Direct. Checked December 1 against the show's own site.",
     );
   });
 

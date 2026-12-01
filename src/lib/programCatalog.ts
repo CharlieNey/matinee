@@ -14,10 +14,17 @@ import type {
 const TIMEZONE = "America/New_York" as const;
 
 /**
- * Date of the latest full catalog check. checked() and unverified() stamp it
- * on every row unless a row was checked on another day.
+ * Date of the latest full catalog check. checked() stamps it on every row an
+ * official page confirmed that day, unless a row was checked on another day.
  */
-export const LAST_VERIFIED = "2026-11-27";
+export const LAST_VERIFIED = "2026-12-01";
+/**
+ * The date unverified() stamps. Every unverified row was re-read on
+ * 2026-12-01 and still couldn't be confirmed, so it keeps the date of the
+ * check that last stood behind it. A row's date moves only when a source
+ * confirms it.
+ */
+const UNVERIFIED_AS_OF = "2026-11-27";
 const MONDAY_TO_FRIDAY: readonly Weekday[] = [1, 2, 3, 4, 5];
 const MONDAY_TO_SATURDAY: readonly Weekday[] = [1, 2, 3, 4, 5, 6];
 const TUESDAY_TO_SATURDAY: readonly Weekday[] = [2, 3, 4, 5, 6];
@@ -42,7 +49,7 @@ function unverified(
   source: string,
   why: string,
   draft: Draft,
-  on = LAST_VERIFIED,
+  on = UNVERIFIED_AS_OF,
 ): Program {
   return { ...draft, source, lastVerified: on, unverified: why };
 }
@@ -271,10 +278,11 @@ function todayTixRush(
 }
 
 /**
- * Checked 2026-11-27 against each show's official site: its tickets, lottery,
- * rush or FAQ page, which is each row's `source`. TDF's show pages were read
- * as a cross-check only; where TDF is a row's only source, the row is
- * unverified. Broadway Direct, Telecharge, Lucky Seat and TodayTix are linked
+ * Checked 2026-11-27 and again 2026-12-01 against each show's official site:
+ * its tickets, lottery, rush or FAQ page, which is each row's `source`
+ * (docs/data-check-2026-12-01.md has the Dec 1 results). TDF's show pages
+ * were read as a cross-check only; where TDF is a row's only source, the row
+ * is unverified. Broadway Direct, Telecharge, Lucky Seat and TodayTix are linked
  * to, never fetched, and playbill.com's robots.txt disallows Anthropic's
  * agents, so it isn't read.
  *
@@ -1114,14 +1122,14 @@ export const PROGRAMS: readonly Program[] = [
     ),
   ),
 
-  // wickedthemusical.com/faq: rush "$45 per ticket when the Gershwin Theatre
+  // wickedthemusical.com/faqs (was /faq): rush "$45 per ticket when the Gershwin Theatre
   // box office opens. The box office opens Monday through Saturday at 10am
   // and Sunday at 12pm. Maximum of two ... A $2 facility fee is included";
   // /tickets: "a digital lottery for select performances ... $55, including
   // all fees ... open the day before at 9am and close the day before at 3PM
   // ... 1 hour to purchase".
   checked(
-    "https://wickedthemusical.com/faq/",
+    "https://wickedthemusical.com/faqs/",
     boxOfficeProgram(
       "wicked",
       "rush",
