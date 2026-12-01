@@ -3,59 +3,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { NotebookPen } from "lucide-react";
+import { CircleUserRound, Drama, NotebookPen, Zap, type LucideIcon } from "lucide-react";
 import { Sheet } from "./Sheet";
 import { ShowPicker } from "./ShowPicker";
 import { allShows } from "@/lib/shows";
 
-function CompassGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-7" aria-hidden>
-      <circle cx="12" cy="12" r="9" fill="currentColor" />
-      <path
-        d="m15.5 8.5-2 5-5 2 2-5Z"
-        fill="var(--color-paper)"
-      />
-    </svg>
-  );
-}
-
-function ProfileGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-7" aria-hidden>
-      <circle cx="12" cy="12" r="9" fill="currentColor" />
-      <path
-        d="M8 13.5a5.5 5.5 0 0 0 9.2 1.6"
-        stroke="var(--color-paper)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        fill="none"
-      />
-    </svg>
-  );
-}
-
-function BoltGlyph() {
-  return (
-    <svg viewBox="0 0 24 24" className="size-7" aria-hidden>
-      <path
-        d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"
-        fill="currentColor"
-      />
-    </svg>
-  );
-}
-
-type Tab = { href: string; label: string; Icon: () => React.JSX.Element };
+/* One outline icon set, drawn like the Log action beside them. */
+type Tab = { href: string; label: string; Icon: LucideIcon };
 
 /* Four flat, evenly spaced tabs — Discover, Log, Rush, Profile. Log opens the
    diary sheet instead of navigating; it sits flush (no raised FAB) and is
    styled like the other tabs. District was pulled from the bar to
    de-emphasize it — it lives as a quick-link on Discover now. */
 const TABS: Tab[] = [
-  { href: "/", label: "Discover", Icon: CompassGlyph },
-  { href: "/rush", label: "Rush", Icon: BoltGlyph },
-  { href: "/profile", label: "Profile", Icon: ProfileGlyph },
+  { href: "/", label: "Discover", Icon: Drama },
+  { href: "/rush", label: "Rush", Icon: Zap },
+  { href: "/profile", label: "Profile", Icon: CircleUserRound },
 ];
 
 function TabLink({ tab, active }: { tab: Tab; active: boolean }) {
@@ -66,7 +29,11 @@ function TabLink({ tab, active }: { tab: Tab; active: boolean }) {
         active ? "text-ink" : "text-ink-faint"
       }`}
     >
-      <tab.Icon />
+      <tab.Icon
+        className="size-7"
+        strokeWidth={active ? 2.2 : 1.9}
+        aria-hidden
+      />
       <span className={`truncate text-label ${active ? "font-semibold" : ""}`}>
         {tab.label}
       </span>
