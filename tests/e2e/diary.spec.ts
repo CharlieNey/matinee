@@ -20,8 +20,10 @@ test("creates, edits, deletes, and restores a diary entry", async ({ page }) => 
   await page.goto("/log/the-outsiders");
   await page.getByLabel("Performance date").fill("2026-07-16");
   await page.getByPlaceholder(/Orchestra/).fill("Orchestra Row B Seat 8");
-  await page.getByLabel("Public thoughts").fill("Electric staging.");
-  await page.getByRole("button", { name: "Publish" }).click();
+  await page.getByLabel("Your thoughts").fill("Electric staging.");
+  // Nothing is posted: the form says where the entry lives.
+  await expect(page.getByText(/^Saved on this device\./)).toBeVisible();
+  await page.getByRole("button", { name: "Save", exact: true }).click();
 
   await expect(page).toHaveURL(/\/profile$/);
   await expect(page.getByText("Electric staging.")).toBeVisible();
